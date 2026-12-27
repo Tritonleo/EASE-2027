@@ -8,6 +8,8 @@
 
 从三个新项目纳入六项公开需求。两项在原版已经满足，四项配对比较源码编辑和调用端适配。源码分支实际尝试 21 次升级，其中 1 次合并冲突、20 次干净合并，另有 3 个后继未执行。20 次干净合并均通过约定的行为检查，调用端适配的 24 次升级均通过。四项定制的原版探针输出在整个窗口内都没有变化，现有数据尚不足以判断静默丢失有多常见。
 
+事后另取 Markdown 3.4.4 的上游测试，发现图片路径能区分新旧版。两项 Markdown 定制在修复后都正确保留了路径和偏好。该输入只用于补测。
+
 [新批次结果与局限](validation/REPORT.md) · [逐项需求](validation/tasks.md) · [复算与原始记录](validation/README.md)
 
 ## 一个容易漏掉的回归
@@ -28,6 +30,7 @@
 ```powershell
 py -3.12 -B -X utf8 study/short.py --check
 py -3.12 -B -X utf8 validation/audit_v1.py
+py -3.12 -B -X utf8 validation/release_check.py
 ```
 
 要实际回放 Click 的两种实现和三条维护路径，需要 Git、Python 3.12 及所列依赖。下面的 PowerShell 命令会把新结果放入 `.work/`，保留已提交的结果。

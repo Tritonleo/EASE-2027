@@ -4,10 +4,11 @@
 
 ## 快速核验
 
-在仓库根目录执行。第一条检查 V1，第二条检查单独的 Click 机制案例。只需要 Python 3.12 标准库。
+在仓库根目录执行。前两条检查 V1 及补测，最后一条检查单独的 Click 机制案例。只需要 Python 3.12 标准库。
 
 ~~~powershell
 py -3.12 -B -X utf8 validation/audit_v1.py
+py -3.12 -B -X utf8 validation/release_check.py
 py -3.12 -B -X utf8 study/short.py --check
 ~~~
 
@@ -25,9 +26,10 @@ $python = '.\.venv-v1\Scripts\python.exe'
 & $python -B -X utf8 validation/run.py .work/cache .work/run-v1
 & $python -B -X utf8 validation/followup.py .work/cache .work/extra-v1.json
 & $python -B -X utf8 validation/audit_v1.py --run .work/run-v1 --extra .work/extra-v1.json
+& $python -B -X utf8 validation/release_check.py .work/cache .work/release-check.json
 ~~~
 
-最后一步重新评分并逐字节比较八个主实验文件和一个补充文件。运行器也可加 --probes-only 快速调试，这种输出不含上游测试，不能通过完整核验。生成器通过 --write-summary 指定新表路径。复现请使用已提交的版本清单，无需重新选样。
+最后两步重新评分并逐字节比较八个主实验文件和两个补充文件。release_check.py 从已校验的 3.4.4 发行包读取图片路径用例，比较 3.4.3 和 3.4.4。运行器也可加 --probes-only 快速调试，这种输出不含上游测试，不能通过完整核验。生成器通过 --write-summary 指定新表路径。复现请使用已提交的版本清单，无需重新选样。
 
 ## 可选来源核查
 

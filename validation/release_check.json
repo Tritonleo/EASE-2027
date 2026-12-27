@@ -1,0 +1,67 @@
+{
+  "expectations": {
+    "M1": [
+      "<img src=\"..\\..\\foo.png\">",
+      "# <strong>Photo</strong> <img src=\"..\\..\\foo.png\">"
+    ],
+    "M2": [
+      "<p><img src=\"..\\..\\foo.png\"></p>",
+      "<p>Photo<br />\n<img src=\"..\\..\\foo.png\"></p>"
+    ]
+  },
+  "expected": "<p><img src=\"..\\..\\foo.png\"></p>",
+  "input": "<img src=\"..\\..\\foo.png\">",
+  "outputs": {
+    "M1-1-adapter": [
+      "<img src=\"..\\\u000246\u0003.\\foo.png\">",
+      "# <strong>Photo</strong> <img src=\"..\\\u000246\u0003.\\foo.png\">"
+    ],
+    "M1-1-official": [
+      "<p><img src=\"..\\\u000246\u0003.\\foo.png\"></p>",
+      "<h1><strong>Photo</strong> <img src=\"..\\\u000246\u0003.\\foo.png\"></h1>"
+    ],
+    "M1-1-source": [
+      "<img src=\"..\\\u000246\u0003.\\foo.png\">",
+      "# <strong>Photo</strong> <img src=\"..\\\u000246\u0003.\\foo.png\">"
+    ],
+    "M1-2-adapter": [
+      "<img src=\"..\\..\\foo.png\">",
+      "# <strong>Photo</strong> <img src=\"..\\..\\foo.png\">"
+    ],
+    "M1-2-official": [
+      "<p><img src=\"..\\..\\foo.png\"></p>",
+      "<h1><strong>Photo</strong> <img src=\"..\\..\\foo.png\"></h1>"
+    ],
+    "M1-2-source": [
+      "<img src=\"..\\..\\foo.png\">",
+      "# <strong>Photo</strong> <img src=\"..\\..\\foo.png\">"
+    ],
+    "M2-1-adapter": [
+      "<p><img src=\"..\\\u000246\u0003.\\foo.png\"></p>",
+      "<p>Photo<br />\n<img src=\"..\\\u000246\u0003.\\foo.png\"></p>"
+    ],
+    "M2-1-official": [
+      "<p><img src=\"..\\\u000246\u0003.\\foo.png\"></p>",
+      "<p>Photo\\\n<img src=\"..\\\u000246\u0003.\\foo.png\"></p>"
+    ],
+    "M2-1-source": [
+      "<p><img src=\"..\\\u000246\u0003.\\foo.png\"></p>",
+      "<p>Photo<br />\n<img src=\"..\\\u000246\u0003.\\foo.png\"></p>"
+    ],
+    "M2-2-adapter": [
+      "<p><img src=\"..\\..\\foo.png\"></p>",
+      "<p>Photo<br />\n<img src=\"..\\..\\foo.png\"></p>"
+    ],
+    "M2-2-official": [
+      "<p><img src=\"..\\..\\foo.png\"></p>",
+      "<p>Photo\\\n<img src=\"..\\..\\foo.png\"></p>"
+    ],
+    "M2-2-source": [
+      "<p><img src=\"..\\..\\foo.png\"></p>",
+      "<p>Photo<br />\n<img src=\"..\\..\\foo.png\"></p>"
+    ]
+  },
+  "path": "tests/test_syntax/inline/test_raw_html.py",
+  "sha256": "998dc8ba08777ecb93bad3903390d023424aeece55a4cb6b703793e54695b0f7",
+  "test": "test_inline_html_backslashes"
+}
