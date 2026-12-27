@@ -1,0 +1,394 @@
+{
+  "I1": {
+    "different": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "trailing": false,
+        "vertical": false
+      },
+      "raw": "import os\nimport sys\n"
+    },
+    "grid": {
+      "fields": {
+        "bindings": [
+          [
+            "xxx",
+            "aaaaa",
+            null
+          ],
+          [
+            "xxx",
+            "bbbbb",
+            null
+          ],
+          [
+            "xxx",
+            "ccccc",
+            null
+          ],
+          [
+            "xxx",
+            "ddddd",
+            null
+          ],
+          [
+            "xxx",
+            "eeeee",
+            null
+          ]
+        ],
+        "trailing": false,
+        "vertical": false
+      },
+      "raw": "from xxx import aaaaa, bbbbb, ccccc, ddddd, eeeee\n"
+    },
+    "off": {
+      "fields": {
+        "bindings": [
+          [
+            "abc",
+            "alpha",
+            null
+          ],
+          [
+            "abc",
+            "beta",
+            null
+          ]
+        ],
+        "trailing": false,
+        "vertical": false
+      },
+      "raw": "from abc import alpha, beta\n"
+    },
+    "pair": {
+      "fields": {
+        "bindings": [
+          [
+            "abc",
+            "alpha",
+            null
+          ],
+          [
+            "abc",
+            "beta",
+            null
+          ]
+        ],
+        "trailing": false,
+        "vertical": false
+      },
+      "raw": "from abc import alpha, beta\n"
+    },
+    "single": {
+      "fields": {
+        "bindings": [
+          [
+            "xxx",
+            "item",
+            null
+          ]
+        ],
+        "trailing": false,
+        "vertical": false
+      },
+      "raw": "from xxx import item\n"
+    }
+  },
+  "I2": {
+    "build": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "sort": false
+      },
+      "raw": "import sys\nimport os\n"
+    },
+    "env": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "sort": true
+      },
+      "raw": "import os\nimport sys\n"
+    },
+    "environment": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "sort": false
+      },
+      "raw": "import sys\nimport os\n"
+    },
+    "explicit": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "sort": false
+      },
+      "raw": "import sys\nimport os\n"
+    },
+    "library": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "sort": true
+      },
+      "raw": "import os\nimport sys\n"
+    },
+    "module": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "sort": false
+      },
+      "raw": "import sys\nimport os\n"
+    },
+    "nested": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "sort": false
+      },
+      "raw": "import sys\nimport os\n"
+    },
+    "off": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "sort": false
+      },
+      "raw": "import sys\nimport os\n"
+    },
+    "ordinary": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "sort": true
+      },
+      "raw": "import os\nimport sys\n"
+    },
+    "vendor": {
+      "fields": {
+        "bindings": [
+          [
+            null,
+            "os",
+            null
+          ],
+          [
+            null,
+            "sys",
+            null
+          ]
+        ],
+        "sort": true
+      },
+      "raw": "import os\nimport sys\n"
+    }
+  },
+  "I3": {
+    "mixed": {
+      "fields": {
+        "bindings": [
+          [
+            "app.models",
+            "Alpha",
+            null
+          ],
+          [
+            "app.models",
+            "Beta",
+            "Other"
+          ],
+          [
+            "app.models",
+            "Beta2",
+            "Name"
+          ],
+          [
+            "app.models",
+            "Delta",
+            null
+          ],
+          [
+            "app.models",
+            "Gamma",
+            null
+          ],
+          [
+            "app.models",
+            "Zebra",
+            null
+          ]
+        ],
+        "groups": 4,
+        "plain_groups": 2
+      },
+      "raw": "from app.models import Alpha\nfrom app.models import Beta as Other\nfrom app.models import Beta2 as Name\nfrom app.models import Delta, Gamma, Zebra\n"
+    },
+    "off": {
+      "fields": {
+        "bindings": [
+          [
+            "app.models",
+            "Alpha",
+            null
+          ],
+          [
+            "app.models",
+            "Beta",
+            "Other"
+          ],
+          [
+            "app.models",
+            "Zebra",
+            null
+          ]
+        ],
+        "groups": 3,
+        "plain_groups": 2
+      },
+      "raw": "from app.models import Alpha\nfrom app.models import Beta as Other\nfrom app.models import Zebra\n"
+    },
+    "plain": {
+      "fields": {
+        "bindings": [
+          [
+            "lib",
+            "a",
+            null
+          ],
+          [
+            "lib",
+            "z",
+            null
+          ]
+        ],
+        "groups": 1,
+        "plain_groups": 1
+      },
+      "raw": "from lib import a, z\n"
+    },
+    "short": {
+      "fields": {
+        "bindings": [
+          [
+            "lib",
+            "a",
+            null
+          ],
+          [
+            "lib",
+            "z",
+            "k"
+          ]
+        ],
+        "groups": 2,
+        "plain_groups": 1
+      },
+      "raw": "from lib import a\nfrom lib import z as k\n"
+    }
+  }
+}

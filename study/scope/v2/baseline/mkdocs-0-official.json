@@ -1,0 +1,170 @@
+{
+  "M1": {
+    "off": {
+      "fields": {
+        "description": true,
+        "name": true,
+        "type": null
+      },
+      "raw": "<h2 id=\"count\">count</h2>\n<p>int: Current count.</p>"
+    },
+    "regular": {
+      "fields": {
+        "description": true,
+        "name": true,
+        "type": null
+      },
+      "raw": "<h2 id=\"count\">count</h2>\n<p>Normal prose.</p>"
+    },
+    "second": {
+      "fields": {
+        "description": true,
+        "name": true,
+        "type": null
+      },
+      "raw": "<h2 id=\"title\">title</h2>\n<p>str: Display name.</p>"
+    },
+    "typed": {
+      "fields": {
+        "description": true,
+        "name": true,
+        "type": null
+      },
+      "raw": "<h2 id=\"count\">count</h2>\n<p>int: Current count.</p>"
+    }
+  },
+  "M2": {
+    "flat": {
+      "fields": {
+        "depths": [
+          1,
+          1
+        ],
+        "items": [
+          "Item",
+          "End"
+        ]
+      },
+      "raw": "<ul>\n<li>Item</li>\n<li>End</li>\n</ul>"
+    },
+    "four": {
+      "fields": {
+        "depths": [
+          1,
+          2,
+          1
+        ],
+        "items": [
+          "Parent",
+          "Child",
+          "End"
+        ]
+      },
+      "raw": "<ul>\n<li>Parent<ul>\n<li>Child</li>\n</ul>\n</li>\n<li>End</li>\n</ul>"
+    },
+    "off": {
+      "fields": {
+        "depths": [
+          1,
+          1,
+          1
+        ],
+        "items": [
+          "Parent",
+          "Child",
+          "End"
+        ]
+      },
+      "raw": "<ul>\n<li>Parent</li>\n<li>Child</li>\n<li>End</li>\n</ul>"
+    },
+    "pair": {
+      "fields": {
+        "depths": [
+          1,
+          1,
+          1
+        ],
+        "items": [
+          "Parent",
+          "Child",
+          "End"
+        ]
+      },
+      "raw": "<ul>\n<li>Parent</li>\n<li>Child</li>\n<li>End</li>\n</ul>"
+    },
+    "two_children": {
+      "fields": {
+        "depths": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "items": [
+          "Parent",
+          "A",
+          "B",
+          "End"
+        ]
+      },
+      "raw": "<ul>\n<li>Parent</li>\n<li>A</li>\n<li>B</li>\n<li>End</li>\n</ul>"
+    }
+  },
+  "M3": {
+    "ascii": {
+      "fields": {
+        "disk": true,
+        "label": [
+          "Open"
+        ],
+        "literal": false,
+        "target": "chapter/"
+      },
+      "raw": "<p><a href=\"chapter/\">Open</a></p>"
+    },
+    "both": {
+      "fields": {
+        "disk": true,
+        "label": [
+          "Open"
+        ],
+        "literal": false,
+        "target": "قسم/سلام/"
+      },
+      "raw": "<p><a href=\"%D9%82%D8%B3%D9%85/%D8%B3%D9%84%D8%A7%D9%85/\">Open</a></p>"
+    },
+    "file": {
+      "fields": {
+        "disk": true,
+        "label": [
+          "Open"
+        ],
+        "literal": false,
+        "target": "سلام/"
+      },
+      "raw": "<p><a href=\"%D8%B3%D9%84%D8%A7%D9%85/\">Open</a></p>"
+    },
+    "folder": {
+      "fields": {
+        "disk": true,
+        "label": [
+          "Open"
+        ],
+        "literal": false,
+        "target": "قسم/topic/"
+      },
+      "raw": "<p><a href=\"%D9%82%D8%B3%D9%85/topic/\">Open</a></p>"
+    },
+    "off": {
+      "fields": {
+        "disk": true,
+        "label": [
+          "Open"
+        ],
+        "literal": false,
+        "target": "سلام/"
+      },
+      "raw": "<p><a href=\"%D8%B3%D9%84%D8%A7%D9%85/\">Open</a></p>"
+    }
+  }
+}
