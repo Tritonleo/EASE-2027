@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "@babel/parser": "7.26.10",
+    "new-prettier": "npm:prettier@3.0.0",
     "old-prettier": "npm:prettier@2.8.8"
   }
 }
