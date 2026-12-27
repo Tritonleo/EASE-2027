@@ -1,0 +1,34 @@
+table,field,meaning,rule
+task,task_id,独立任务标识,项目名与 issue 编号
+task,source,公开请求链接和当期正文摘要,保留哈希和出处，正文留在本地
+task,screen,资格决定与首要理由,选入、排除、未评估三选一
+task,rank,候选次序,按协议中哈希排序
+task,workflow,可复现的用户操作,固定输入、环境和入口
+task,implementation,实现方式与代码散列,默认、选项、适配器、源码、不可实现
+task,rules,解释 A 和 B 的条件与范围,注明文字、显式设置、代码各自支持或未定
+task,inputs,正反例与验收集合标识,检测、保留、上游补充集合分开
+task,fields,独立字段及提取规则,记录解析器版本和多字段不相容条件
+task,freeze_commit,冻结时点,写入当期 Git 提交号
+step,task_id,任务标识,与任务表一致
+step,checkpoint,窗口序号和版本对,0 为起点，1 至 6 为半年检查
+step,exposure_id,上游变更标识,项目、转换及同一上游改动来源去重
+step,arm,实现与候选来源,自然路径和人工修复分开
+step,stage,流程状态,无新版本、已尝试、冲突、执行、环境故障、后继停止
+step,evidence,环境和文件证据路径,版本摘要、依赖、测试名、失败名、跳过和重复结果
+step,withdrawal,同版撤销结果,一致、不一致、不可测
+cell,key,输入观察标识,任务、检查点、入口、设置来源、输入、字段、候选
+cell,origin,输入来源,原始探针、保留验收或上游补充
+cell,O_P_U_C,四份观察的记录路径,旧官方、旧个人、新官方、新候选，缺失另列原因
+cell,history_match,旧历史是否同时符合两种解释,必须保存逐版本依据
+cell,policy_a_b,两份解释分别预测的目标值,给定新官方输出即可计算，不读取候选
+cell,changed,旧新官方字段是否有差异,等值、不等、不可比
+cell,divergence,两种解释是否首次产生不同裁决,首次、持续、无、不可比
+cell,owner,谁决定该字段,用户、显式设置、当版官方、未定
+decision,key,观察标识,与逐字段记录一致
+decision,method,规则与对照编号,B0 至 B4、S、普通示例、固定旧值、固定新值
+decision,outcome,决定及证据路径,放行、拒绝、需裁决、不可执行
+decision,clarifications,额外信息成本,次数、展示的输入、回答来源及时间
+decision,judgments,裁决者原始判断,独立保留分歧和争议理由
+decision,truth,真值类型,独立选择、文本支持、条件模拟、缺证据
+decision,held_result,未展示入口的验收结果,通过、失败、无证据
+decision,first_event,进入主统计的标记,每条需求最多一条首次分歧

@@ -1,0 +1,21 @@
+--- wide/src/click/core.py
++++ narrow/src/click/core.py
+@@ -2662,7 +2662,8 @@
+         if self.hidden:
+             return None
+ 
+-        if self.show_default is None and ctx.show_default is None:
++        personal_fallback = self.show_default is None and ctx.show_default is None
++        if personal_fallback:
+             from copy import copy
+             ctx = copy(ctx)
+             ctx.show_default = True
+@@ -2745,7 +2746,7 @@
+                     (self.opts if self.default else self.secondary_opts)[0]
+                 )[1]
+             elif self.is_bool_flag and not self.secondary_opts and not default_value:
+-                default_string = str(default_value) if self.show_default is None else ''
++                default_string = str(default_value) if personal_fallback else ''
+             else:
+                 default_string = str(default_value)
+ 

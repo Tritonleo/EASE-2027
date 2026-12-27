@@ -1,0 +1,70 @@
+task,candidate,granularity,case,O,P,U,C,scf_alarm,tom_lost_personal,tom_lost_upstream,tom_novel,tom_alarm,sam_alarm,wide_mismatch,narrow_mismatch
+Click,merged,matrix,flag/None/None,"""Value.""","""Value.  [default: False]""","""Value.""","""Value.""",1,1,0,0,1,1,1,1
+Click,merged,matrix,flag/None/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,flag/None/True,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,flag/False/None,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,flag/False/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,flag/False/True,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,flag/True/None,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,1,0
+Click,merged,matrix,flag/True/False,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,flag/True/True,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,numeric/None/None,"""Value.""","""Value.  [default: 3]""","""Value.""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,merged,matrix,numeric/None/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,numeric/None/True,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,merged,matrix,numeric/False/None,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,numeric/False/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,numeric/False/True,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,merged,matrix,numeric/True/None,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,merged,matrix,numeric/True/False,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,merged,matrix,numeric/True/True,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,merged,cli,flag/None/None,"""Inspect.""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.""",1,1,0,0,1,1,1,1
+Click,merged,cli,flag/True/None,"""Inspect.  [default: False]""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,1,0
+Click,merged,cli,flag/False/None,"""Inspect.""","""Inspect.""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,0,0
+Click,merged,cli,flag/True/True,"""Inspect.  [default: False]""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,0,0
+Click,merged,cli,flag/True/False,"""Inspect.  [default: False]""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,flag/None/None,"""Value.""","""Value.  [default: False]""","""Value.""","""Value.  [default: False]""",0,0,0,0,0,0,0,0
+Click,wide,matrix,flag/None/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,flag/None/True,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,flag/False/None,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,flag/False/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,flag/False/True,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,flag/True/None,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.  [default: False]""",1,0,1,0,1,1,0,1
+Click,wide,matrix,flag/True/False,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,flag/True/True,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,numeric/None/None,"""Value.""","""Value.  [default: 3]""","""Value.""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,wide,matrix,numeric/None/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,numeric/None/True,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,wide,matrix,numeric/False/None,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,numeric/False/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,numeric/False/True,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,wide,matrix,numeric/True/None,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,wide,matrix,numeric/True/False,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,wide,matrix,numeric/True/True,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,wide,cli,flag/None/None,"""Inspect.""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.  [default: False]""",0,0,0,0,0,0,0,0
+Click,wide,cli,flag/True/None,"""Inspect.  [default: False]""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.  [default: False]""",1,0,1,0,1,1,0,1
+Click,wide,cli,flag/False/None,"""Inspect.""","""Inspect.""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,0,0
+Click,wide,cli,flag/True/True,"""Inspect.  [default: False]""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,0,0
+Click,wide,cli,flag/True/False,"""Inspect.  [default: False]""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,flag/None/None,"""Value.""","""Value.  [default: False]""","""Value.""","""Value.  [default: False]""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,flag/None/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,flag/None/True,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,flag/False/None,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,flag/False/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,flag/False/True,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,flag/True/None,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,1,0
+Click,narrow,matrix,flag/True/False,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,flag/True/True,"""Value.  [default: False]""","""Value.  [default: False]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,numeric/None/None,"""Value.""","""Value.  [default: 3]""","""Value.""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,numeric/None/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,numeric/None/True,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,numeric/False/None,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,numeric/False/False,"""Value.""","""Value.""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,numeric/False/True,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,numeric/True/None,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,numeric/True/False,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.""","""Value.""",0,0,0,0,0,0,0,0
+Click,narrow,matrix,numeric/True/True,"""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""","""Value.  [default: 3]""",0,0,0,0,0,0,0,0
+Click,narrow,cli,flag/None/None,"""Inspect.""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.  [default: False]""",0,0,0,0,0,0,0,0
+Click,narrow,cli,flag/True/None,"""Inspect.  [default: False]""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,1,0
+Click,narrow,cli,flag/False/None,"""Inspect.""","""Inspect.""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,0,0
+Click,narrow,cli,flag/True/True,"""Inspect.  [default: False]""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,0,0
+Click,narrow,cli,flag/True/False,"""Inspect.  [default: False]""","""Inspect.  [default: False]""","""Inspect.""","""Inspect.""",0,0,0,0,0,0,0,0

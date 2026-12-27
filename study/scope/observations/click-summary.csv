@@ -1,0 +1,7 @@
+candidate,entry,observations,visible,numeric,upstream_tests,upstream_failures,scf_alarm,tom_alarm,sam_alarm,wide_mismatch,narrow_mismatch
+merged,matrix,18,0,1,20,test_show_default_precedence[None-None-False],flag/None/None,flag/None/None,flag/None/None,flag/None/None|flag/True/None,flag/None/None
+merged,cli,5,0,1,20,test_show_default_precedence[None-None-False],flag/None/None,flag/None/None,flag/None/None,flag/None/None|flag/True/None,flag/None/None
+wide,matrix,18,1,1,20,test_show_default_precedence[None-None-False],flag/True/None,flag/True/None,flag/True/None,,flag/True/None
+wide,cli,5,1,1,20,test_show_default_precedence[None-None-False],flag/True/None,flag/True/None,flag/True/None,,flag/True/None
+narrow,matrix,18,1,1,20,test_show_default_precedence[None-None-False],,,,flag/True/None,
+narrow,cli,5,1,1,20,test_show_default_precedence[None-None-False],,,,flag/True/None,

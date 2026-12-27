@@ -4,6 +4,12 @@
 
 [短文研究计划](paper/plan.md) · [可复算结果表](paper/evidence.md) · [实验审查](研究进展.md) · [复现指南](study/README.md) · [长期研究设计](study/下一轮设计.md)
 
+## 当前重点　哪些偏好在升级时需要重新判断
+
+已有四版本语义判据在给定输入时可以发现 Click 默认命令的偏好丢失。另一个上下文中，旧个人版与旧官方版恰好给出相同输出。两种范围解释通过全部已测旧记录，在新版第一次产生分歧。已用两份实际修复做开发集对照，没有给新增的人工候选计入自然失效次数。新项目验证将先检验显式设置与原始请求能否消除歧义。
+
+[相关研究与重叠判断](study/scope/related.md) · [诊断与复现](study/scope/README.md) · [下一轮实验设计](study/scope/protocol.md) · [候选发行版](study/scope/frame.csv)
+
 ## 新项目验证
 
 从三个新项目纳入六项公开需求。两项在原版已经满足，四项配对比较源码编辑和调用端适配。源码分支实际尝试 21 次升级，其中 1 次合并冲突、20 次干净合并，另有 3 个后继未执行。20 次干净合并均通过约定的行为检查，调用端适配的 24 次升级均通过。四项定制的原版探针输出在整个窗口内都没有变化，现有数据尚不足以判断静默丢失有多常见。
@@ -31,6 +37,9 @@
 py -3.12 -B -X utf8 study/short.py --check
 py -3.12 -B -X utf8 validation/audit_v1.py
 py -3.12 -B -X utf8 validation/release_check.py
+py -3.12 -B -X utf8 study/scope/diagnose.py
+py -3.12 -B -X utf8 study/scope/test_design.py
+py -3.12 -B -X utf8 study/scope/frame.py
 ```
 
 要实际回放 Click 的两种实现和三条维护路径，需要 Git、Python 3.12 及所列依赖。下面的 PowerShell 命令会把新结果放入 `.work/`，保留已提交的结果。

@@ -1,0 +1,1688 @@
+{
+  "merged": {
+    "cli": [
+      [
+        "None",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "False",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "True",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "False",
+        "--preview  Inspect."
+      ]
+    ],
+    "extended": {
+      "context_after": null,
+      "explicit_off": "value",
+      "explicit_true": "value  [default: 1]",
+      "implicit": "value  [default: 1]",
+      "inherited_off": "value",
+      "inherited_on_explicit_off": "value",
+      "text": "value  [default: (system default)]"
+    },
+    "legacy": {
+      "controls": {
+        "context_off": "Usage: cmd [OPTIONS]\n\nOptions:\n  --dry-run       Preview only.\n  --jobs INTEGER  Workers.\n  --help          Show this message and exit.\n",
+        "option_policy": "Level.",
+        "override": "True/7\n",
+        "run": "False/3\n"
+      },
+      "extra": true,
+      "failed": [
+        "test_show_default_precedence[None-None-False]"
+      ],
+      "sample": [
+        "--dry-run       Preview only.",
+        "--jobs INTEGER  Workers.  [default: 3]"
+      ],
+      "tests": 20,
+      "unexpected": [],
+      "visible": false
+    },
+    "matrix": [
+      [
+        "flag",
+        "None",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "True",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "True",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "True",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "True",
+        "True",
+        "Value.  [default: 3]"
+      ]
+    ],
+    "record": "11",
+    "sha256": "fada3ce95c8aa4851c03fcc49a8a1eb24e71aea907f3fc32b26154711a8a0a52",
+    "tag": "8.1.0"
+  },
+  "narrow": {
+    "cli": [
+      [
+        "None",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "False",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "True",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "False",
+        "--preview  Inspect."
+      ]
+    ],
+    "extended": {
+      "context_after": null,
+      "explicit_off": "value",
+      "explicit_true": "value  [default: 1]",
+      "implicit": "value  [default: 1]",
+      "inherited_off": "value",
+      "inherited_on_explicit_off": "value",
+      "text": "value  [default: (system default)]"
+    },
+    "legacy": {
+      "controls": {
+        "context_off": "Usage: cmd [OPTIONS]\n\nOptions:\n  --dry-run       Preview only.\n  --jobs INTEGER  Workers.\n  --help          Show this message and exit.\n",
+        "option_policy": "Level.",
+        "override": "True/7\n",
+        "run": "False/3\n"
+      },
+      "extra": true,
+      "failed": [
+        "test_show_default_precedence[None-None-False]"
+      ],
+      "sample": [
+        "--dry-run       Preview only.  [default: False]",
+        "--jobs INTEGER  Workers.  [default: 3]"
+      ],
+      "tests": 20,
+      "unexpected": [],
+      "visible": true
+    },
+    "matrix": [
+      [
+        "flag",
+        "None",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "True",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "True",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "True",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "True",
+        "True",
+        "Value.  [default: 3]"
+      ]
+    ],
+    "record": null,
+    "sha256": "b46fac1c89a23f78503e1b3f8eade56671e3801cf6045eba43e698380ba90ca3",
+    "tag": "8.1.0"
+  },
+  "official_802": {
+    "cli": [
+      [
+        "None",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "False",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "True",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "False",
+        "--preview  Inspect.  [default: False]"
+      ]
+    ],
+    "extended": {
+      "context_after": null,
+      "explicit_off": "value",
+      "explicit_true": "value  [default: 1]",
+      "implicit": "value",
+      "inherited_off": "value",
+      "inherited_on_explicit_off": "value  [default: 1]",
+      "text": "value  [default: (system default)]"
+    },
+    "legacy": {
+      "controls": {
+        "context_off": "Usage: cmd [OPTIONS]\n\nOptions:\n  --dry-run       Preview only.\n  --jobs INTEGER  Workers.\n  --help          Show this message and exit.\n",
+        "option_policy": "Level.  [default: 1]",
+        "override": "True/7\n",
+        "run": "False/3\n"
+      },
+      "extra": false,
+      "failed": [],
+      "sample": [
+        "--dry-run       Preview only.",
+        "--jobs INTEGER  Workers."
+      ],
+      "tests": 8,
+      "unexpected": [],
+      "visible": false
+    },
+    "matrix": [
+      [
+        "flag",
+        "None",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "False",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "numeric",
+        "None",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "False",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "True",
+        "Value.  [default: 3]"
+      ]
+    ],
+    "record": "0",
+    "sha256": "5842d7333c31123123dd12ecaee3fe7d338d200f4282481f6343948d6e70e13a",
+    "tag": "8.0.2"
+  },
+  "official_803": {
+    "cli": [
+      [
+        "None",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "False",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "True",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "False",
+        "--preview  Inspect.  [default: False]"
+      ]
+    ],
+    "extended": {
+      "context_after": null,
+      "explicit_off": "value",
+      "explicit_true": "value  [default: 1]",
+      "implicit": "value",
+      "inherited_off": "value",
+      "inherited_on_explicit_off": "value  [default: 1]",
+      "text": "value  [default: (system default)]"
+    },
+    "legacy": {
+      "controls": {
+        "context_off": "Usage: cmd [OPTIONS]\n\nOptions:\n  --dry-run       Preview only.\n  --jobs INTEGER  Workers.\n  --help          Show this message and exit.\n",
+        "option_policy": "Level.  [default: 1]",
+        "override": "True/7\n",
+        "run": "False/3\n"
+      },
+      "extra": false,
+      "failed": [],
+      "sample": [
+        "--dry-run       Preview only.",
+        "--jobs INTEGER  Workers."
+      ],
+      "tests": 8,
+      "unexpected": [],
+      "visible": false
+    },
+    "matrix": [
+      [
+        "flag",
+        "None",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "False",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "numeric",
+        "None",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "False",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "True",
+        "Value.  [default: 3]"
+      ]
+    ],
+    "record": "3",
+    "sha256": "9383c0db3d014ff76679df48e7643654b8bcafa7a44cc0ad090cf0db2f75e57b",
+    "tag": "8.0.3"
+  },
+  "official_804": {
+    "cli": [
+      [
+        "None",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "False",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "True",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "False",
+        "--preview  Inspect.  [default: False]"
+      ]
+    ],
+    "extended": {
+      "context_after": null,
+      "explicit_off": "value",
+      "explicit_true": "value  [default: 1]",
+      "implicit": "value",
+      "inherited_off": "value",
+      "inherited_on_explicit_off": "value  [default: 1]",
+      "text": "value  [default: (system default)]"
+    },
+    "legacy": {
+      "controls": {
+        "context_off": "Usage: cmd [OPTIONS]\n\nOptions:\n  --dry-run       Preview only.\n  --jobs INTEGER  Workers.\n  --help          Show this message and exit.\n",
+        "option_policy": "Level.  [default: 1]",
+        "override": "True/7\n",
+        "run": "False/3\n"
+      },
+      "extra": false,
+      "failed": [],
+      "sample": [
+        "--dry-run       Preview only.",
+        "--jobs INTEGER  Workers."
+      ],
+      "tests": 8,
+      "unexpected": [],
+      "visible": false
+    },
+    "matrix": [
+      [
+        "flag",
+        "None",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "False",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "numeric",
+        "None",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "False",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "True",
+        "Value.  [default: 3]"
+      ]
+    ],
+    "record": "6",
+    "sha256": "318626bea55afdd878c787fe9abed5c8d8bad7deee7186c9d1fb165b91270ab0",
+    "tag": "8.0.4"
+  },
+  "official_810": {
+    "cli": [
+      [
+        "None",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "False",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "True",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "False",
+        "--preview  Inspect."
+      ]
+    ],
+    "extended": {
+      "context_after": null,
+      "explicit_off": "value",
+      "explicit_true": "value  [default: 1]",
+      "implicit": "value",
+      "inherited_off": "value",
+      "inherited_on_explicit_off": "value",
+      "text": "value  [default: (system default)]"
+    },
+    "legacy": {
+      "controls": {
+        "context_off": "Usage: cmd [OPTIONS]\n\nOptions:\n  --dry-run       Preview only.\n  --jobs INTEGER  Workers.\n  --help          Show this message and exit.\n",
+        "option_policy": "Level.",
+        "override": "True/7\n",
+        "run": "False/3\n"
+      },
+      "extra": false,
+      "failed": [],
+      "sample": [
+        "--dry-run       Preview only.",
+        "--jobs INTEGER  Workers."
+      ],
+      "tests": 20,
+      "unexpected": [],
+      "visible": false
+    },
+    "matrix": [
+      [
+        "flag",
+        "None",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "True",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "True",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "True",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "True",
+        "True",
+        "Value.  [default: 3]"
+      ]
+    ],
+    "record": "9",
+    "sha256": "c04416e1eb69795a61638f16aba9defc694b53ce20228c1f962721cf7b61be81",
+    "tag": "8.1.0"
+  },
+  "personal_802": {
+    "cli": [
+      [
+        "None",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "False",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "True",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "False",
+        "--preview  Inspect.  [default: False]"
+      ]
+    ],
+    "extended": {
+      "context_after": null,
+      "explicit_off": "value",
+      "explicit_true": "value  [default: 1]",
+      "implicit": "value  [default: 1]",
+      "inherited_off": "value",
+      "inherited_on_explicit_off": "value  [default: 1]",
+      "text": "value  [default: (system default)]"
+    },
+    "legacy": {
+      "controls": {
+        "context_off": "Usage: cmd [OPTIONS]\n\nOptions:\n  --dry-run       Preview only.\n  --jobs INTEGER  Workers.\n  --help          Show this message and exit.\n",
+        "option_policy": "Level.  [default: 1]",
+        "override": "True/7\n",
+        "run": "False/3\n"
+      },
+      "extra": true,
+      "failed": [],
+      "sample": [
+        "--dry-run       Preview only.  [default: False]",
+        "--jobs INTEGER  Workers.  [default: 3]"
+      ],
+      "tests": 8,
+      "unexpected": [],
+      "visible": true
+    },
+    "matrix": [
+      [
+        "flag",
+        "None",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "False",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "numeric",
+        "None",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "False",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "True",
+        "Value.  [default: 3]"
+      ]
+    ],
+    "record": "2",
+    "sha256": "32a416f043d0b37b2d329ff0c8afccb8886f81e3f9a0c446e7110b210ddb21e1",
+    "tag": "8.0.2"
+  },
+  "personal_803": {
+    "cli": [
+      [
+        "None",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "False",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "True",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "False",
+        "--preview  Inspect.  [default: False]"
+      ]
+    ],
+    "extended": {
+      "context_after": null,
+      "explicit_off": "value",
+      "explicit_true": "value  [default: 1]",
+      "implicit": "value  [default: 1]",
+      "inherited_off": "value",
+      "inherited_on_explicit_off": "value  [default: 1]",
+      "text": "value  [default: (system default)]"
+    },
+    "legacy": {
+      "controls": {
+        "context_off": "Usage: cmd [OPTIONS]\n\nOptions:\n  --dry-run       Preview only.\n  --jobs INTEGER  Workers.\n  --help          Show this message and exit.\n",
+        "option_policy": "Level.  [default: 1]",
+        "override": "True/7\n",
+        "run": "False/3\n"
+      },
+      "extra": true,
+      "failed": [],
+      "sample": [
+        "--dry-run       Preview only.  [default: False]",
+        "--jobs INTEGER  Workers.  [default: 3]"
+      ],
+      "tests": 8,
+      "unexpected": [],
+      "visible": true
+    },
+    "matrix": [
+      [
+        "flag",
+        "None",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "False",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "numeric",
+        "None",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "False",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "True",
+        "Value.  [default: 3]"
+      ]
+    ],
+    "record": "5",
+    "sha256": "a6aa0b4c71da8b5fe26eab9faede12a0b8f0a26867e64f9ea269d7718544fabc",
+    "tag": "8.0.3"
+  },
+  "personal_804": {
+    "cli": [
+      [
+        "None",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "False",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "True",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "False",
+        "--preview  Inspect.  [default: False]"
+      ]
+    ],
+    "extended": {
+      "context_after": null,
+      "explicit_off": "value",
+      "explicit_true": "value  [default: 1]",
+      "implicit": "value  [default: 1]",
+      "inherited_off": "value",
+      "inherited_on_explicit_off": "value  [default: 1]",
+      "text": "value  [default: (system default)]"
+    },
+    "legacy": {
+      "controls": {
+        "context_off": "Usage: cmd [OPTIONS]\n\nOptions:\n  --dry-run       Preview only.\n  --jobs INTEGER  Workers.\n  --help          Show this message and exit.\n",
+        "option_policy": "Level.  [default: 1]",
+        "override": "True/7\n",
+        "run": "False/3\n"
+      },
+      "extra": true,
+      "failed": [],
+      "sample": [
+        "--dry-run       Preview only.  [default: False]",
+        "--jobs INTEGER  Workers.  [default: 3]"
+      ],
+      "tests": 8,
+      "unexpected": [],
+      "visible": true
+    },
+    "matrix": [
+      [
+        "flag",
+        "None",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "False",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "True",
+        "Value.  [default: False]"
+      ],
+      [
+        "numeric",
+        "None",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "False",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "True",
+        "Value.  [default: 3]"
+      ]
+    ],
+    "record": "8",
+    "sha256": "cd3856f7e39afc17835c06c4b4601a623af79a3a0a716d276bce8c96d24c4910",
+    "tag": "8.0.4"
+  },
+  "wide": {
+    "cli": [
+      [
+        "None",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "True",
+        "None",
+        "--preview  Inspect.  [default: False]"
+      ],
+      [
+        "False",
+        "None",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "True",
+        "--preview  Inspect."
+      ],
+      [
+        "True",
+        "False",
+        "--preview  Inspect."
+      ]
+    ],
+    "extended": {
+      "context_after": null,
+      "explicit_off": "value",
+      "explicit_true": "value  [default: 1]",
+      "implicit": "value  [default: 1]",
+      "inherited_off": "value",
+      "inherited_on_explicit_off": "value",
+      "text": "value  [default: (system default)]"
+    },
+    "legacy": {
+      "controls": {
+        "context_off": "Usage: cmd [OPTIONS]\n\nOptions:\n  --dry-run       Preview only.\n  --jobs INTEGER  Workers.\n  --help          Show this message and exit.\n",
+        "option_policy": "Level.",
+        "override": "True/7\n",
+        "run": "False/3\n"
+      },
+      "extra": true,
+      "failed": [
+        "test_show_default_precedence[None-None-False]"
+      ],
+      "sample": [
+        "--dry-run       Preview only.  [default: False]",
+        "--jobs INTEGER  Workers.  [default: 3]"
+      ],
+      "tests": 20,
+      "unexpected": [],
+      "visible": true
+    },
+    "matrix": [
+      [
+        "flag",
+        "None",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "None",
+        "True",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "False",
+        "True",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "None",
+        "Value.  [default: False]"
+      ],
+      [
+        "flag",
+        "True",
+        "False",
+        "Value."
+      ],
+      [
+        "flag",
+        "True",
+        "True",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "None",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "None",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "False",
+        "None",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "False",
+        "True",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "None",
+        "Value.  [default: 3]"
+      ],
+      [
+        "numeric",
+        "True",
+        "False",
+        "Value."
+      ],
+      [
+        "numeric",
+        "True",
+        "True",
+        "Value.  [default: 3]"
+      ]
+    ],
+    "record": "10",
+    "sha256": "c17626ee3aa67db6e92f83522d30bb39cd426550a0bc76512863275fa6746e77",
+    "tag": "8.1.0"
+  }
+}

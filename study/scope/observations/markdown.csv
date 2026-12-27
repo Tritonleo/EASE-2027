@@ -1,0 +1,25 @@
+task,candidate,granularity,case,O,P,U,C,scf_alarm,tom_lost_personal,tom_lost_upstream,tom_novel,tom_alarm,sam_alarm,expected_match
+M1,source,html,image,"""<p><img src=\""..\\\u000246\u0003.\\foo.png\""></p>""","""<img src=\""..\\\u000246\u0003.\\foo.png\"">""","""<p><img src=\""..\\..\\foo.png\""></p>""","""<img src=\""..\\..\\foo.png\"">""",1,1,1,1,1,1,1
+M1,source,src,image,"""..\\\u000246\u0003.\\foo.png""","""..\\\u000246\u0003.\\foo.png""","""..\\..\\foo.png""","""..\\..\\foo.png""",0,0,0,0,0,0,1
+M1,source,surroundings,image,"""<p><img></p>""","""<img>""","""<p><img></p>""","""<img>""",0,0,0,0,0,0,1
+M1,source,html,combined,"""<h1><strong>Photo</strong> <img src=\""..\\\u000246\u0003.\\foo.png\""></h1>""","""# <strong>Photo</strong> <img src=\""..\\\u000246\u0003.\\foo.png\"">""","""<h1><strong>Photo</strong> <img src=\""..\\..\\foo.png\""></h1>""","""# <strong>Photo</strong> <img src=\""..\\..\\foo.png\"">""",1,1,1,1,1,1,1
+M1,source,src,combined,"""..\\\u000246\u0003.\\foo.png""","""..\\\u000246\u0003.\\foo.png""","""..\\..\\foo.png""","""..\\..\\foo.png""",0,0,0,0,0,0,1
+M1,source,surroundings,combined,"""<h1><strong>Photo</strong> <img></h1>""","""# <strong>Photo</strong> <img>""","""<h1><strong>Photo</strong> <img></h1>""","""# <strong>Photo</strong> <img>""",0,0,0,0,0,0,1
+M1,adapter,html,image,"""<p><img src=\""..\\\u000246\u0003.\\foo.png\""></p>""","""<img src=\""..\\\u000246\u0003.\\foo.png\"">""","""<p><img src=\""..\\..\\foo.png\""></p>""","""<img src=\""..\\..\\foo.png\"">""",1,1,1,1,1,1,1
+M1,adapter,src,image,"""..\\\u000246\u0003.\\foo.png""","""..\\\u000246\u0003.\\foo.png""","""..\\..\\foo.png""","""..\\..\\foo.png""",0,0,0,0,0,0,1
+M1,adapter,surroundings,image,"""<p><img></p>""","""<img>""","""<p><img></p>""","""<img>""",0,0,0,0,0,0,1
+M1,adapter,html,combined,"""<h1><strong>Photo</strong> <img src=\""..\\\u000246\u0003.\\foo.png\""></h1>""","""# <strong>Photo</strong> <img src=\""..\\\u000246\u0003.\\foo.png\"">""","""<h1><strong>Photo</strong> <img src=\""..\\..\\foo.png\""></h1>""","""# <strong>Photo</strong> <img src=\""..\\..\\foo.png\"">""",1,1,1,1,1,1,1
+M1,adapter,src,combined,"""..\\\u000246\u0003.\\foo.png""","""..\\\u000246\u0003.\\foo.png""","""..\\..\\foo.png""","""..\\..\\foo.png""",0,0,0,0,0,0,1
+M1,adapter,surroundings,combined,"""<h1><strong>Photo</strong> <img></h1>""","""# <strong>Photo</strong> <img>""","""<h1><strong>Photo</strong> <img></h1>""","""# <strong>Photo</strong> <img>""",0,0,0,0,0,0,1
+M2,source,html,image,"""<p><img src=\""..\\\u000246\u0003.\\foo.png\""></p>""","""<p><img src=\""..\\\u000246\u0003.\\foo.png\""></p>""","""<p><img src=\""..\\..\\foo.png\""></p>""","""<p><img src=\""..\\..\\foo.png\""></p>""",0,0,0,0,0,0,1
+M2,source,src,image,"""..\\\u000246\u0003.\\foo.png""","""..\\\u000246\u0003.\\foo.png""","""..\\..\\foo.png""","""..\\..\\foo.png""",0,0,0,0,0,0,1
+M2,source,surroundings,image,"""<p><img></p>""","""<p><img></p>""","""<p><img></p>""","""<p><img></p>""",0,0,0,0,0,0,1
+M2,source,html,combined,"""<p>Photo\\\n<img src=\""..\\\u000246\u0003.\\foo.png\""></p>""","""<p>Photo<br />\n<img src=\""..\\\u000246\u0003.\\foo.png\""></p>""","""<p>Photo\\\n<img src=\""..\\..\\foo.png\""></p>""","""<p>Photo<br />\n<img src=\""..\\..\\foo.png\""></p>""",1,1,1,1,1,1,1
+M2,source,src,combined,"""..\\\u000246\u0003.\\foo.png""","""..\\\u000246\u0003.\\foo.png""","""..\\..\\foo.png""","""..\\..\\foo.png""",0,0,0,0,0,0,1
+M2,source,surroundings,combined,"""<p>Photo\\\n<img></p>""","""<p>Photo<br />\n<img></p>""","""<p>Photo\\\n<img></p>""","""<p>Photo<br />\n<img></p>""",0,0,0,0,0,0,1
+M2,adapter,html,image,"""<p><img src=\""..\\\u000246\u0003.\\foo.png\""></p>""","""<p><img src=\""..\\\u000246\u0003.\\foo.png\""></p>""","""<p><img src=\""..\\..\\foo.png\""></p>""","""<p><img src=\""..\\..\\foo.png\""></p>""",0,0,0,0,0,0,1
+M2,adapter,src,image,"""..\\\u000246\u0003.\\foo.png""","""..\\\u000246\u0003.\\foo.png""","""..\\..\\foo.png""","""..\\..\\foo.png""",0,0,0,0,0,0,1
+M2,adapter,surroundings,image,"""<p><img></p>""","""<p><img></p>""","""<p><img></p>""","""<p><img></p>""",0,0,0,0,0,0,1
+M2,adapter,html,combined,"""<p>Photo\\\n<img src=\""..\\\u000246\u0003.\\foo.png\""></p>""","""<p>Photo<br />\n<img src=\""..\\\u000246\u0003.\\foo.png\""></p>""","""<p>Photo\\\n<img src=\""..\\..\\foo.png\""></p>""","""<p>Photo<br />\n<img src=\""..\\..\\foo.png\""></p>""",1,1,1,1,1,1,1
+M2,adapter,src,combined,"""..\\\u000246\u0003.\\foo.png""","""..\\\u000246\u0003.\\foo.png""","""..\\..\\foo.png""","""..\\..\\foo.png""",0,0,0,0,0,0,1
+M2,adapter,surroundings,combined,"""<p>Photo\\\n<img></p>""","""<p>Photo<br />\n<img></p>""","""<p>Photo\\\n<img></p>""","""<p>Photo<br />\n<img></p>""",0,0,0,0,0,0,1

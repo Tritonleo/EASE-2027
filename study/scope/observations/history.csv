@@ -1,0 +1,70 @@
+tag,entry,case,actual,wide,narrow,policies_differ,agrees_both
+8.0.2,matrix,flag/None/None,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.2,matrix,flag/None/False,Value.,Value.,Value.,0,1
+8.0.2,matrix,flag/None/True,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.2,matrix,flag/False/None,Value.,Value.,Value.,0,1
+8.0.2,matrix,flag/False/False,Value.,Value.,Value.,0,1
+8.0.2,matrix,flag/False/True,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.2,matrix,flag/True/None,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.2,matrix,flag/True/False,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.2,matrix,flag/True/True,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.2,matrix,numeric/None/None,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.2,matrix,numeric/None/False,Value.,Value.,Value.,0,1
+8.0.2,matrix,numeric/None/True,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.2,matrix,numeric/False/None,Value.,Value.,Value.,0,1
+8.0.2,matrix,numeric/False/False,Value.,Value.,Value.,0,1
+8.0.2,matrix,numeric/False/True,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.2,matrix,numeric/True/None,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.2,matrix,numeric/True/False,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.2,matrix,numeric/True/True,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.2,cli,flag/None/None,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.2,cli,flag/True/None,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.2,cli,flag/False/None,Inspect.,Inspect.,Inspect.,0,1
+8.0.2,cli,flag/True/True,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.2,cli,flag/True/False,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.3,matrix,flag/None/None,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.3,matrix,flag/None/False,Value.,Value.,Value.,0,1
+8.0.3,matrix,flag/None/True,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.3,matrix,flag/False/None,Value.,Value.,Value.,0,1
+8.0.3,matrix,flag/False/False,Value.,Value.,Value.,0,1
+8.0.3,matrix,flag/False/True,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.3,matrix,flag/True/None,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.3,matrix,flag/True/False,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.3,matrix,flag/True/True,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.3,matrix,numeric/None/None,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.3,matrix,numeric/None/False,Value.,Value.,Value.,0,1
+8.0.3,matrix,numeric/None/True,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.3,matrix,numeric/False/None,Value.,Value.,Value.,0,1
+8.0.3,matrix,numeric/False/False,Value.,Value.,Value.,0,1
+8.0.3,matrix,numeric/False/True,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.3,matrix,numeric/True/None,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.3,matrix,numeric/True/False,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.3,matrix,numeric/True/True,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.3,cli,flag/None/None,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.3,cli,flag/True/None,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.3,cli,flag/False/None,Inspect.,Inspect.,Inspect.,0,1
+8.0.3,cli,flag/True/True,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.3,cli,flag/True/False,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.4,matrix,flag/None/None,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.4,matrix,flag/None/False,Value.,Value.,Value.,0,1
+8.0.4,matrix,flag/None/True,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.4,matrix,flag/False/None,Value.,Value.,Value.,0,1
+8.0.4,matrix,flag/False/False,Value.,Value.,Value.,0,1
+8.0.4,matrix,flag/False/True,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.4,matrix,flag/True/None,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.4,matrix,flag/True/False,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.4,matrix,flag/True/True,Value.  [default: False],Value.  [default: False],Value.  [default: False],0,1
+8.0.4,matrix,numeric/None/None,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.4,matrix,numeric/None/False,Value.,Value.,Value.,0,1
+8.0.4,matrix,numeric/None/True,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.4,matrix,numeric/False/None,Value.,Value.,Value.,0,1
+8.0.4,matrix,numeric/False/False,Value.,Value.,Value.,0,1
+8.0.4,matrix,numeric/False/True,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.4,matrix,numeric/True/None,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.4,matrix,numeric/True/False,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.4,matrix,numeric/True/True,Value.  [default: 3],Value.  [default: 3],Value.  [default: 3],0,1
+8.0.4,cli,flag/None/None,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.4,cli,flag/True/None,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.4,cli,flag/False/None,Inspect.,Inspect.,Inspect.,0,1
+8.0.4,cli,flag/True/True,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
+8.0.4,cli,flag/True/False,Inspect.  [default: False],Inspect.  [default: False],Inspect.  [default: False],0,1
