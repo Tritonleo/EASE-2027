@@ -1,0 +1,4 @@
+source,version,sha256,first,kind,rules,changed_records,state,B2,B3,keep_previous_satisfies_both,new_official_satisfies_both,candidate_satisfies_both
+1.35.1,1.37.1,7f7eab8045b9e33317a39e685d706382200dbb7c576ca1619a26581f352fbc2c,1,message,comments,1,eligible,review,pass,0,0,1
+1.35.1,1.37.1,80e55f1cf0553e88c74f176e69a9a90c8cae5200c4ff5be832fa0aa907f82812,1,message,comments,3,eligible,review,pass,0,0,1
+1.35.1,1.37.1,e7c317e45a3953966cc11d301309259da4562d15c4121b08671e9d5273d4d233,1,message,comments,3,eligible,review,pass,0,0,1

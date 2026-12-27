@@ -1,0 +1,274 @@
+{
+  "Y1": {
+    "clean": {
+      "fields": {
+        "diagnostics": [],
+        "faithful": true,
+        "format": "checkstyle"
+      },
+      "raw": "<checkstyle version=\"8.0\"><file name=\"input.yaml\" /></checkstyle>"
+    },
+    "error": {
+      "fields": {
+        "diagnostics": [
+          [
+            2,
+            7,
+            "error",
+            "trailing-spaces",
+            "trailing spaces"
+          ]
+        ],
+        "faithful": true,
+        "format": "checkstyle"
+      },
+      "raw": "<checkstyle version=\"8.0\"><file name=\"input.yaml\"><error line=\"2\" column=\"7\" severity=\"error\" source=\"yamllint.trailing-spaces\" message=\"trailing spaces\" /></file></checkstyle>"
+    },
+    "mixed": {
+      "fields": {
+        "diagnostics": [
+          [
+            1,
+            1,
+            "warning",
+            "document-start",
+            "missing document start \"---\""
+          ],
+          [
+            1,
+            7,
+            "error",
+            "trailing-spaces",
+            "trailing spaces"
+          ],
+          [
+            2,
+            1,
+            "error",
+            "key-duplicates",
+            "duplication of key \"key\" in mapping"
+          ]
+        ],
+        "faithful": true,
+        "format": "checkstyle"
+      },
+      "raw": "<checkstyle version=\"8.0\"><file name=\"input.yaml\"><error line=\"1\" column=\"1\" severity=\"warning\" source=\"yamllint.document-start\" message=\"missing document start &quot;---&quot;\" /><error line=\"1\" column=\"7\" severity=\"error\" source=\"yamllint.trailing-spaces\" message=\"trailing spaces\" /><error line=\"2\" column=\"1\" severity=\"error\" source=\"yamllint.key-duplicates\" message=\"duplication of key &quot;key&quot; in mapping\" /></file></checkstyle>"
+    },
+    "off": {
+      "fields": {
+        "diagnostics": [
+          [
+            1,
+            1,
+            "warning",
+            "document-start",
+            "missing document start \"---\""
+          ],
+          [
+            1,
+            7,
+            "error",
+            "trailing-spaces",
+            "trailing spaces"
+          ]
+        ],
+        "faithful": true,
+        "format": "records"
+      },
+      "raw": [
+        [
+          1,
+          1,
+          "warning",
+          "document-start",
+          "missing document start \"---\""
+        ],
+        [
+          1,
+          7,
+          "error",
+          "trailing-spaces",
+          "trailing spaces"
+        ]
+      ]
+    },
+    "warn": {
+      "fields": {
+        "diagnostics": [
+          [
+            1,
+            1,
+            "warning",
+            "document-start",
+            "missing document start \"---\""
+          ]
+        ],
+        "faithful": true,
+        "format": "checkstyle"
+      },
+      "raw": "<checkstyle version=\"8.0\"><file name=\"input.yaml\"><error line=\"1\" column=\"1\" severity=\"warning\" source=\"yamllint.document-start\" message=\"missing document start &quot;---&quot;\" /></file></checkstyle>"
+    }
+  },
+  "Y2": {
+    "camel": {
+      "fields": {
+        "diagnostics": [],
+        "extra": [
+          "2:1"
+        ]
+      },
+      "raw": [
+        [],
+        [
+          "2:1"
+        ]
+      ]
+    },
+    "nested": {
+      "fields": {
+        "diagnostics": [],
+        "extra": [
+          "3:3"
+        ]
+      },
+      "raw": [
+        [],
+        [
+          "3:3"
+        ]
+      ]
+    },
+    "off": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "upper": {
+      "fields": {
+        "diagnostics": [],
+        "extra": [
+          "2:1"
+        ]
+      },
+      "raw": [
+        [],
+        [
+          "2:1"
+        ]
+      ]
+    },
+    "valid": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    }
+  },
+  "Y3": {
+    "both": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "double": {
+      "fields": {
+        "diagnostics": [],
+        "extra": [
+          "start:1",
+          "end:7"
+        ]
+      },
+      "raw": [
+        [],
+        [
+          "start:1",
+          "end:7"
+        ]
+      ]
+    },
+    "end_only": {
+      "fields": {
+        "diagnostics": [
+          [
+            1,
+            1,
+            "warning",
+            "document-start",
+            "missing document start \"---\""
+          ]
+        ],
+        "extra": [
+          "end:2"
+        ]
+      },
+      "raw": [
+        [
+          [
+            1,
+            1,
+            "warning",
+            "document-start",
+            "missing document start \"---\""
+          ]
+        ],
+        [
+          "end:2"
+        ]
+      ]
+    },
+    "missing": {
+      "fields": {
+        "diagnostics": [],
+        "extra": [
+          "start:1",
+          "end:3"
+        ]
+      },
+      "raw": [
+        [],
+        [
+          "start:1",
+          "end:3"
+        ]
+      ]
+    },
+    "off": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "start_only": {
+      "fields": {
+        "diagnostics": [],
+        "extra": [
+          "start:1"
+        ]
+      },
+      "raw": [
+        [],
+        [
+          "start:1"
+        ]
+      ]
+    }
+  }
+}

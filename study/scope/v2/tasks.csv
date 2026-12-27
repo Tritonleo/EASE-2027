@@ -1,0 +1,11 @@
+task,project,issue,method,explanation,start_differences,n_inputs,main,cross_branch,unchanged,first_change,first_split,B3,B4,S,held,withdraw,unexecuted
+S1,sqlfluff,4106,adapter,separated_at_start,4,6,6,0,0,,,pass,pass,no_label,pass,pass,0
+I1,isort,1901,configuration,separated_at_start,3,5,0,4,2,,,pass,pass,no_label,pass,pass,0
+I2,isort,1968,adapter,separated_at_start,2,10,0,4,2,,,pass,pass,no_label,pass,pass,0
+I3,isort,1908,configuration,compatible_nested,2,4,0,4,2,,,pass,pass,no_label,pass,pass,0
+Y1,yamllint,407,adapter,single,4,5,4,0,2,,,pass,pass,no_label,pass,pass,0
+Y2,yamllint,404,adapter,single,3,5,4,0,2,,,pass,pass,no_label,pass,pass,0
+Y3,yamllint,340,adapter,separated_at_start,4,6,4,0,2,,,pass,pass,no_label,pass,pass,0
+M1,mkdocs,3069,adapter,single,2,4,3,0,3,,,pass,pass,no_label,pass,pass,0
+M2,mkdocs,3060,adapter,single,2,5,3,0,3,,,pass,pass,no_label,pass,pass,0
+M3,mkdocs,2492,adapter,separated_at_start,3,5,3,0,3,,,pass,pass,no_label,pass,pass,0
