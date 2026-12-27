@@ -1,0 +1,31 @@
+--- a/pygments/lexers/data.py
++++ b/pygments/lexers/data.py
+@@ -470,6 +470,7 @@
+ 
+     def get_tokens_unprocessed(self, text):
+         """Parse JSON data."""
++        from pygments.token import Text
+ 
+         in_string = False
+         in_escape = False
+@@ -539,9 +540,9 @@
+                     continue
+ 
+                 if queue:
+-                    queue.append((start, Whitespace, text[start:stop]))
++                    queue.append((start, Text, text[start:stop]))
+                 else:
+-                    yield start, Whitespace, text[start:stop]
++                    yield start, Text, text[start:stop]
+                 in_whitespace = False
+                 # Fall through so the new character can be evaluated.
+ 
+@@ -689,7 +690,7 @@
+         elif in_constant:
+             yield start, Keyword.Constant, text[start:]
+         elif in_whitespace:
+-            yield start, Whitespace, text[start:]
++            yield start, Text, text[start:]
+         elif in_punctuation:
+             yield start, Punctuation, text[start:]
+         elif in_comment_single:

@@ -110,7 +110,12 @@ def suite(folder,task,row,cache):
              'pkg=__import__(sys.argv.pop(1)); '
              'assert pathlib.Path(pkg.__file__).resolve().is_relative_to(pathlib.Path.cwd()); '
              'import pytest; raise SystemExit(pytest.main(sys.argv[1:]))')
-    plugins=['-p','pytest_lazyfixture'] if task[0]=='T' else []
+    plugins=[]
+    if task[0]=='T':
+        # The two distributions share a module / entry-point name. Use the
+        # explicit pytest11 entry point corresponding to the suite's import.
+        code=(folder/'tests/test_prettytable.py').read_text(encoding='utf8')
+        plugins=['-p','pytest_lazyfixture' if 'from pytest_lazy_fixtures import' in code else 'lazy-fixture']
     r=sp.run([*PY,'-c',command,mod,'-q','--tb=short','-p','no:cacheprovider',*plugins,
               '--junitxml=report.xml',*tests],cwd=folder,capture_output=True,env=ENV,timeout=120)
     if r.returncode not in (0,1):

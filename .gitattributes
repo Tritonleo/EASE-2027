@@ -11,3 +11,5 @@ study/click_pair_results/** -text
 study/pilot_results/** -text
 study/screening_plan.json -text
 upstream/manifest.json -text
+validation/results/** -text -whitespace
+validation/followup.json -text

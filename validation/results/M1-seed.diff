@@ -1,0 +1,25 @@
+--- a/markdown/core.py
++++ b/markdown/core.py
+@@ -251,7 +251,12 @@
+             self.lines = prep.run(self.lines)
+ 
+         # Parse the high-level elements.
+-        root = self.parser.parseDocument(self.lines).getroot()
++        if getattr(self, "personal_inline", False):
++            import xml.etree.ElementTree as ET
++            root = ET.Element(self.doc_tag)
++            ET.SubElement(root, "p").text = source
++        else:
++            root = self.parser.parseDocument(self.lines).getroot()
+ 
+         # Run the tree-processors
+         for treeprocessor in self.treeprocessors:
+@@ -280,6 +285,8 @@
+         for pp in self.postprocessors:
+             output = pp.run(output)
+ 
++        if getattr(self, "personal_inline", False):
++            return output.strip().removeprefix("<p>").removesuffix("</p>")
+         return output.strip()
+ 
+     def convertFile(self, input=None, output=None, encoding=None):

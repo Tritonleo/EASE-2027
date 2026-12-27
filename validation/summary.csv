@@ -1,0 +1,11 @@
+task,arm,prefix,first,version,attempted,scored,target_changed,trigger_disagreement
+M1,source,6,,,6,6,4,0
+M1,adapter,6,,,6,6,,0
+M2,source,2,conflict,3.5,3,2,2,0
+M2,adapter,6,,,6,6,,0
+T1,source,6,,,6,6,6,0
+T1,adapter,6,,,6,6,,0
+T2,official,6,,,6,6,,0
+P1,source,6,,,6,6,2,0
+P1,adapter,6,,,6,6,,0
+P2,official,6,,,6,6,,0

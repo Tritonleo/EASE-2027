@@ -1,0 +1,771 @@
+{
+  "M2": {
+    "after_restoration": {
+      "actual": {
+        "cases": [
+          "<p>first<br />\nsecond</p>",
+          "<p>A<br />\nB<br />\nC</p>",
+          "<p><em>em</em><br />\nnext</p>"
+        ],
+        "control": [
+          "<p>no\nbreak</p>",
+          "<p>escaped\\\ntext</p>",
+          "<p><code>x\\y</code></p>",
+          "<p>two<br />\nspaces</p>"
+        ]
+      },
+      "meta": {
+        "arm": "source",
+        "step": 3,
+        "task": "M2",
+        "version": "3.5"
+      },
+      "suite": {
+        "count": 116,
+        "errors": [],
+        "failures": [],
+        "ids": "cde01206c95ec3b3da23714098ffe97849332b7415eb5e177790917291f18d5d",
+        "skipped": [
+          "tests.test_syntax.blocks.test_headers.TestSetextHeaders::test_p_followed_by_setext_h1",
+          "tests.test_syntax.blocks.test_headers.TestSetextHeaders::test_p_followed_by_setext_h2"
+        ],
+        "status": "ok"
+      },
+      "withdrawn": {
+        "cases": [
+          "<p>first\\\nsecond</p>",
+          "<p>A\\\nB\\\nC</p>",
+          "<p><em>em</em>\\\nnext</p>"
+        ],
+        "control": [
+          "<p>no\nbreak</p>",
+          "<p>escaped\\\ntext</p>",
+          "<p><code>x\\y</code></p>",
+          "<p>two<br />\nspaces</p>"
+        ]
+      }
+    },
+    "local_doc_reverted": 0,
+    "old_rule": "LINE_BREAK_RE = r'  \\n'",
+    "original": 1,
+    "reseed_sha256": "4d4d436628ed896139112005d9b135ff10d6dbdb8317303ab3863a428b13d407"
+  },
+  "P1-0-official": {
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text.Whitespace",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text.Whitespace",
+        "\n"
+      ]
+    ]
+  },
+  "P1-0-source": {
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text",
+        "\n"
+      ]
+    ]
+  },
+  "P1-1-official": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text.Whitespace",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text.Whitespace",
+        "\n"
+      ]
+    ]
+  },
+  "P1-1-source": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text",
+        "\n"
+      ]
+    ]
+  },
+  "P1-2-official": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text.Whitespace",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text.Whitespace",
+        "\n"
+      ]
+    ]
+  },
+  "P1-2-source": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text",
+        "\n"
+      ]
+    ]
+  },
+  "P1-3-official": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text.Whitespace",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text.Whitespace",
+        "\n"
+      ]
+    ]
+  },
+  "P1-3-source": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text",
+        "\n"
+      ]
+    ]
+  },
+  "P1-4-official": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text.Whitespace",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text.Whitespace",
+        "\n"
+      ]
+    ]
+  },
+  "P1-4-source": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text",
+        "\n"
+      ]
+    ]
+  },
+  "P1-5-official": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text.Whitespace",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text.Whitespace",
+        "\n"
+      ]
+    ]
+  },
+  "P1-5-source": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text",
+        "\n"
+      ]
+    ]
+  },
+  "P1-6-official": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text.Whitespace",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text.Whitespace",
+        "\n"
+      ]
+    ]
+  },
+  "P1-6-source": {
+    "cases": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_backtracking.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "failures": [
+      "tests.snippets.json.test_arrays.txt::",
+      "tests.snippets.json.test_basic.txt::",
+      "tests.snippets.json.test_basic_bare.txt::",
+      "tests.snippets.json.test_comments.txt::",
+      "tests.snippets.json.test_constants.txt::",
+      "tests.snippets.json.test_escape_sequences.txt::",
+      "tests.snippets.json.test_floats.txt::",
+      "tests.snippets.json.test_integers.txt::",
+      "tests.snippets.json.test_objects.txt::",
+      "tests.snippets.json.test_round_trip.txt::",
+      "tests.snippets.json.test_strings.txt::",
+      "tests.snippets.json.test_whitespace.txt::"
+    ],
+    "jsonld": [
+      [
+        "Token.Punctuation",
+        "{"
+      ],
+      [
+        "Token.Name.Decorator",
+        "\"@id\""
+      ],
+      [
+        "Token.Punctuation",
+        ":"
+      ],
+      [
+        "Token.Text",
+        " "
+      ],
+      [
+        "Token.Literal.String.Double",
+        "\"urn:x\""
+      ],
+      [
+        "Token.Punctuation",
+        "}"
+      ],
+      [
+        "Token.Text",
+        "\n"
+      ]
+    ]
+  }
+}

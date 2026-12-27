@@ -1,0 +1,16 @@
+--- a/markdown/inlinepatterns.py
++++ b/markdown/inlinepatterns.py
+@@ -168,8 +168,13 @@
+ ENTITY_RE = r'(&(?:\#[0-9]+|\#x[0-9a-fA-F]+|[a-zA-Z0-9]+);)'
+ """ Match an HTML entity (`&#38;` (decimal) or `&#x26;` (hex) or `&amp;` (named)). """
+ 
++<<<<<<< personal
++# two spaces at end of line
++LINE_BREAK_RE = r'(?:  |\\)\n'
++=======
+ LINE_BREAK_RE = r'  \n'
+ """ Match two spaces at end of line. """
++>>>>>>> new
+ 
+ 
+ def dequote(string: str) -> str:
