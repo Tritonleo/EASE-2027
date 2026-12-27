@@ -1,0 +1,3 @@
+group,matched,retrieved,prior_selected,selected,url
+natural,3916,100,0,20,https://api.github.com/search/issues?q=repo%3Aastral-sh%2Fruff+is%3Aissue+created%3A%3C2024-07-01+updated%3A%3C2024-07-01&sort=created&order=desc&per_page=100
+targeted,317,100,0,20,https://api.github.com/search/issues?q=repo%3Aastral-sh%2Fruff+is%3Aissue+created%3A%3C2024-07-01+updated%3A%3C2024-07-01+default+in%3Atitle%2Cbody&sort=created&order=desc&per_page=100

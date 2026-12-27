@@ -1,0 +1,41 @@
+id,class,reason
+R01,explicit,要求为 Pydantic 调用添加例外且保留原过滤。文件级禁用已被作者否定
+R02,exclude,移植括号规则清单。无个人输入或工作流
+R03,exclude,PYI010 崩溃
+R04,exclude,固定目标版本时格式化不稳定
+R05,exclude,首次修复后 DJ012 漏检
+R06,single,相邻空串合并。括号有两种可接受写法但没有适用范围条件
+R07,explicit,以 dispatch 装饰器作为 F811 豁免条件。普通重定义为反例
+R08,exclude,扩展调试命令信息展示没有可复现的两种输出
+R09,exclude,类型收窄应产生正确类型
+R10,possible,项目规范关心首方法前空行。指出无文档串这一缺口也认可有文档串时当前输出。可比较全类约束与只补缺口
+R11,exclude,补齐 NumPy 迁移规则缺失的 API
+R12,exclude,询问 Pylint 编号映射和可用性
+R13,exclude,缓存混用和文档说明。没有要求两种行为间的切换
+R14,exclude,dataclass 可调用默认值误报
+R15,exclude,报告文档串前导空格变化。没有明确哪些间距要保持
+R16,exclude,服务端规则支持与配置排查
+R17,exclude,规则支持询问。无具体输入和目标
+R18,exclude,PD101 的等价性及适用性错误
+R19,exclude,询问类型注解是否该告警。未声明作者期望
+R20,explicit,给定 pytest fixture 参数免除 ANN001。普通参数为范围外对照
+R21,explicit,希望用户 ignore 与扩展项仍生效。明确了合并优先级
+R22,exclude,编辑器配置未生效。需要外部集成
+R23,explicit,提示针对未显式选择且被跳过的 notebook。若已实际处理则宣称未处理会失真
+R24,exclude,D208 自动修复破坏文档相对缩进。目标是保留结构的正确性
+R25,boundary,长平坦序列压缩与选项联动。对关闭该选项的同一输入可在旧版区分联动和无条件压缩
+R26,exclude,注释丢失问题
+R27,single,只在首次声明要求配置的标记。同一约束接受多个标记
+R28,exclude,安装或钩子集成问题
+R29,exclude,控制流分析内部能力
+R30,exclude,请求添加服务端测试
+R31,exclude,TOML 解析失败
+R32,exclude,TOML 错误定位错误
+R33,exclude,询问 isort 相对排序与本地目录的不同含义。未给独立优先关系
+R34,exclude,解释器搜索路径兼容性
+R35,exclude,断言消息被当成谓词的误报
+R36,boundary,测试模块 D100。至少 Google 规范下豁免与所有规范都豁免可在旧版换规范区分
+R37,exclude,文档生成缺失
+R38,explicit,开启 T201 后明确要求模块顶层告警且主入口内免除。用作范围已知对照
+R39,explicit,保护手写多行并允许过长单行继续换行。明确了反向操作
+R40,exclude,报告 B008 现象。未提供范围偏好
