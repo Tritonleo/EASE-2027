@@ -1,0 +1,633 @@
+{
+  "R10-0-doc0-gap0": {
+    "gap_only": "class Item:\n\n    def cost(self):\n        return 4\n",
+    "input": "class Item:\n    def cost(self):\n        return 4\n",
+    "official": "class Item:\n    def cost(self):\n        return 4\n",
+    "preserve": "class Item:\n    def cost(self):\n        return 4\n",
+    "project": "class Item:\n\n    def cost(self):\n        return 4\n",
+    "withdrawn": "class Item:\n    def cost(self):\n        return 4\n"
+  },
+  "R10-0-doc0-gap1": {
+    "gap_only": "class Item:\n\n    def cost(self):\n        return 4\n",
+    "input": "class Item:\n\n    def cost(self):\n        return 4\n",
+    "official": "class Item:\n    def cost(self):\n        return 4\n",
+    "preserve": "class Item:\n\n    def cost(self):\n        return 4\n",
+    "project": "class Item:\n\n    def cost(self):\n        return 4\n",
+    "withdrawn": "class Item:\n    def cost(self):\n        return 4\n"
+  },
+  "R10-0-doc0-gap2": {
+    "gap_only": "class Item:\n\n    def cost(self):\n        return 4\n",
+    "input": "class Item:\n\n\n    def cost(self):\n        return 4\n",
+    "official": "class Item:\n    def cost(self):\n        return 4\n",
+    "preserve": "class Item:\n\n    def cost(self):\n        return 4\n",
+    "project": "class Item:\n\n    def cost(self):\n        return 4\n",
+    "withdrawn": "class Item:\n    def cost(self):\n        return 4\n"
+  },
+  "R10-0-doc1-gap0": {
+    "gap_only": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "input": "class Item:\n    \"\"\"Unit.\"\"\"\n    def cost(self):\n        return 4\n",
+    "official": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "preserve": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "project": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "withdrawn": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n"
+  },
+  "R10-0-doc1-gap1": {
+    "gap_only": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "input": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "official": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "preserve": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "project": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "withdrawn": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n"
+  },
+  "R10-0-doc1-gap2": {
+    "gap_only": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "input": "class Item:\n    \"\"\"Unit.\"\"\"\n\n\n    def cost(self):\n        return 4\n",
+    "official": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "preserve": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "project": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n",
+    "withdrawn": "class Item:\n    \"\"\"Unit.\"\"\"\n\n    def cost(self):\n        return 4\n"
+  },
+  "R10-1-doc0-gap0": {
+    "gap_only": "class Entry(object):\n\n    def price(self):\n        return 4\n",
+    "input": "class Entry(object):\n    def price(self):\n        return 4\n",
+    "official": "class Entry(object):\n    def price(self):\n        return 4\n",
+    "preserve": "class Entry(object):\n    def price(self):\n        return 4\n",
+    "project": "class Entry(object):\n\n    def price(self):\n        return 4\n",
+    "withdrawn": "class Entry(object):\n    def price(self):\n        return 4\n"
+  },
+  "R10-1-doc0-gap1": {
+    "gap_only": "class Entry(object):\n\n    def price(self):\n        return 4\n",
+    "input": "class Entry(object):\n\n    def price(self):\n        return 4\n",
+    "official": "class Entry(object):\n    def price(self):\n        return 4\n",
+    "preserve": "class Entry(object):\n\n    def price(self):\n        return 4\n",
+    "project": "class Entry(object):\n\n    def price(self):\n        return 4\n",
+    "withdrawn": "class Entry(object):\n    def price(self):\n        return 4\n"
+  },
+  "R10-1-doc0-gap2": {
+    "gap_only": "class Entry(object):\n\n    def price(self):\n        return 4\n",
+    "input": "class Entry(object):\n\n\n    def price(self):\n        return 4\n",
+    "official": "class Entry(object):\n    def price(self):\n        return 4\n",
+    "preserve": "class Entry(object):\n\n    def price(self):\n        return 4\n",
+    "project": "class Entry(object):\n\n    def price(self):\n        return 4\n",
+    "withdrawn": "class Entry(object):\n    def price(self):\n        return 4\n"
+  },
+  "R10-1-doc1-gap0": {
+    "gap_only": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "input": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n    def price(self):\n        return 4\n",
+    "official": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "preserve": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "project": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "withdrawn": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n"
+  },
+  "R10-1-doc1-gap1": {
+    "gap_only": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "input": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "official": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "preserve": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "project": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "withdrawn": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n"
+  },
+  "R10-1-doc1-gap2": {
+    "gap_only": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "input": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n\n    def price(self):\n        return 4\n",
+    "official": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "preserve": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "project": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n",
+    "withdrawn": "class Entry(object):\n    \"\"\"Unit.\"\"\"\n\n    def price(self):\n        return 4\n"
+  },
+  "R10-off": {
+    "gap_only": "class Counter:\n    def inc(self):\n        return 1\n",
+    "input": "class Counter:\n    def inc(self):\n        return 1\n",
+    "official": "class Counter:\n    def inc(self):\n        return 1\n",
+    "preserve": "class Counter:\n    def inc(self):\n        return 1\n",
+    "project": "class Counter:\n    def inc(self):\n        return 1\n",
+    "withdrawn": "class Counter:\n    def inc(self):\n        return 1\n"
+  },
+  "R10-outside": {
+    "gap_only": "def unrelated(x):\n    return x\n",
+    "input": "def unrelated( x ):\n    return x\n",
+    "official": "def unrelated(x):\n    return x\n",
+    "preserve": "def unrelated(x):\n    return x\n",
+    "project": "def unrelated(x):\n    return x\n",
+    "withdrawn": "def unrelated(x):\n    return x\n"
+  },
+  "R38-main": {
+    "global_off": [],
+    "input": "if __name__ == \"__main__\":\n    print(\"ok\")\n",
+    "official": [
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 10,
+          "row": 2
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "pass",
+              "end_location": {
+                "column": 16,
+                "row": 2
+              },
+              "location": {
+                "column": 5,
+                "row": 2
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 5,
+          "row": 2
+        },
+        "message": "`print` found",
+        "noqa_row": 2,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      }
+    ],
+    "scoped": [],
+    "withdrawn": [
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 10,
+          "row": 2
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "pass",
+              "end_location": {
+                "column": 16,
+                "row": 2
+              },
+              "location": {
+                "column": 5,
+                "row": 2
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 5,
+          "row": 2
+        },
+        "message": "`print` found",
+        "noqa_row": 2,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      }
+    ]
+  },
+  "R38-off": {
+    "global_off": [
+      1,
+      3
+    ],
+    "input": "print(\"info\")\nif __name__ == \"__main__\":\n    print(\"ok\")\n",
+    "official": [
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 6,
+          "row": 1
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "",
+              "end_location": {
+                "column": 1,
+                "row": 2
+              },
+              "location": {
+                "column": 1,
+                "row": 1
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 1,
+          "row": 1
+        },
+        "message": "`print` found",
+        "noqa_row": 1,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      },
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 10,
+          "row": 3
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "pass",
+              "end_location": {
+                "column": 16,
+                "row": 3
+              },
+              "location": {
+                "column": 5,
+                "row": 3
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 5,
+          "row": 3
+        },
+        "message": "`print` found",
+        "noqa_row": 3,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      }
+    ],
+    "scoped": [
+      1,
+      3
+    ],
+    "withdrawn": [
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 6,
+          "row": 1
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "",
+              "end_location": {
+                "column": 1,
+                "row": 2
+              },
+              "location": {
+                "column": 1,
+                "row": 1
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 1,
+          "row": 1
+        },
+        "message": "`print` found",
+        "noqa_row": 1,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      },
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 10,
+          "row": 3
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "pass",
+              "end_location": {
+                "column": 16,
+                "row": 3
+              },
+              "location": {
+                "column": 5,
+                "row": 3
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 5,
+          "row": 3
+        },
+        "message": "`print` found",
+        "noqa_row": 3,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      }
+    ]
+  },
+  "R38-other": {
+    "global_off": [],
+    "input": "if ready:\n    print(\"other\")\n",
+    "official": [
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 10,
+          "row": 2
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "pass",
+              "end_location": {
+                "column": 19,
+                "row": 2
+              },
+              "location": {
+                "column": 5,
+                "row": 2
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 5,
+          "row": 2
+        },
+        "message": "`print` found",
+        "noqa_row": 2,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      }
+    ],
+    "scoped": [
+      2
+    ],
+    "withdrawn": [
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 10,
+          "row": 2
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "pass",
+              "end_location": {
+                "column": 19,
+                "row": 2
+              },
+              "location": {
+                "column": 5,
+                "row": 2
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 5,
+          "row": 2
+        },
+        "message": "`print` found",
+        "noqa_row": 2,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      }
+    ]
+  },
+  "R38-together": {
+    "global_off": [],
+    "input": "print(\"info\")\nif __name__ == \"__main__\":\n    print(\"ok\")\n",
+    "official": [
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 6,
+          "row": 1
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "",
+              "end_location": {
+                "column": 1,
+                "row": 2
+              },
+              "location": {
+                "column": 1,
+                "row": 1
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 1,
+          "row": 1
+        },
+        "message": "`print` found",
+        "noqa_row": 1,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      },
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 10,
+          "row": 3
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "pass",
+              "end_location": {
+                "column": 16,
+                "row": 3
+              },
+              "location": {
+                "column": 5,
+                "row": 3
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 5,
+          "row": 3
+        },
+        "message": "`print` found",
+        "noqa_row": 3,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      }
+    ],
+    "scoped": [
+      1
+    ],
+    "withdrawn": [
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 6,
+          "row": 1
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "",
+              "end_location": {
+                "column": 1,
+                "row": 2
+              },
+              "location": {
+                "column": 1,
+                "row": 1
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 1,
+          "row": 1
+        },
+        "message": "`print` found",
+        "noqa_row": 1,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      },
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 10,
+          "row": 3
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "pass",
+              "end_location": {
+                "column": 16,
+                "row": 3
+              },
+              "location": {
+                "column": 5,
+                "row": 3
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 5,
+          "row": 3
+        },
+        "message": "`print` found",
+        "noqa_row": 3,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      }
+    ]
+  },
+  "R38-top": {
+    "global_off": [],
+    "input": "print(\"info\")\n",
+    "official": [
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 6,
+          "row": 1
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "",
+              "end_location": {
+                "column": 1,
+                "row": 2
+              },
+              "location": {
+                "column": 1,
+                "row": 1
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 1,
+          "row": 1
+        },
+        "message": "`print` found",
+        "noqa_row": 1,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      }
+    ],
+    "scoped": [
+      1
+    ],
+    "withdrawn": [
+      {
+        "cell": null,
+        "code": "T201",
+        "end_location": {
+          "column": 6,
+          "row": 1
+        },
+        "filename": "-",
+        "fix": {
+          "applicability": "unsafe",
+          "edits": [
+            {
+              "content": "",
+              "end_location": {
+                "column": 1,
+                "row": 2
+              },
+              "location": {
+                "column": 1,
+                "row": 1
+              }
+            }
+          ],
+          "message": "Remove `print`"
+        },
+        "location": {
+          "column": 1,
+          "row": 1
+        },
+        "message": "`print` found",
+        "noqa_row": 1,
+        "url": "https://docs.astral.sh/ruff/rules/print"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+project,step,before,version,uploaded,wheel,wheel_sha256,url
+ruff,0,2024-07-01,0.5.0,2024-06-27T15:40:40.824514Z,ruff-0.5.0-py3-none-win_amd64.whl,e9118f60091047444c1b90952736ee7b1792910cab56e9b9a9ac20af94cd0440,https://files.pythonhosted.org/packages/48/05/04bf25784ba73abf0e639065fd7a785c005c895c4bf64aa2729d26a1984f/ruff-0.5.0-py3-none-win_amd64.whl

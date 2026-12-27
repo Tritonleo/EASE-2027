@@ -1,0 +1,2 @@
+project,step,before,version,uploaded,wheel,wheel_sha256,url,tag_url,commit,tag_sha256
+black,0,2024-01-01,23.12.1,2023-12-22T23:06:14.278665Z,black-23.12.1-py3-none-any.whl,78baad24af0f033958cad29731e27363183e140962595def56423e626f4bee3e,https://files.pythonhosted.org/packages/7b/14/4da7b12a9abc43a601c215cb5a3d176734578da109f0dbf0a832ed78be09/black-23.12.1-py3-none-any.whl,https://codeload.github.com/psf/black/tar.gz/refs/tags/23.12.1,ec91a2be3c44d88e1a3960a4937ad6ed3b63464e,724f198a42cb38b92126aa8fe42695e545f5cf6384fd48c6ccbee6d5d4b33dcc
