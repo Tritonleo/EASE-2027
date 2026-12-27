@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>旧需求独立评阅 · @@SLOT@@</title>
+<style>
+*{box-sizing:border-box}body{color:#183039;margin:0;background:#f4f5f1;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#143540;color:white;padding:16px 4%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}header b{font-size:19px;margin-right:auto}
+main{margin:24px auto;max-width:1440px;width:93%}details{margin-bottom:18px}summary{cursor:pointer;color:#145d57;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(315px,1fr);gap:20px}
+article,section{background:#fff;border:1px solid #d6ded9;padding:24px;border-radius:10px}
+article{max-height:77vh;overflow:auto}h2{font-size:21px;line-height:1.4;margin:8px 0 19px;overflow-wrap:anywhere}
+pre{font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+label{font-size:14px;display:block;font-weight:650;margin-bottom:10px}
+select,textarea,button{font:inherit;border:1px solid #a6b8b5;border-radius:5px;padding:7px;background:white;color:#193e40}
+textarea,label select{width:100%;display:block;margin-top:4px;font-size:15px;font-weight:400}textarea{min-height:54px;height:58px;resize:vertical}
+button{cursor:pointer}button:hover,button.primary{background:#16665f;color:white}button:disabled{opacity:.4;cursor:default}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}small,#notice{color:#39716f}#notice{margin:8px 0;font-size:14px}
+@media(max-width:850px){.grid{display:block}article{margin-bottom:14px;max-height:58vh}main{margin:14px auto}article,section{padding:16px}}
+</style>
+<header><b>旧需求独立评阅 · @@SLOT@@</b><span id="status"></span>
+<button id="resume">读取答卷</button><input type="file" hidden id="file" accept=".json">
+<button id="save">导出本地答卷</button></header>
+<main>
+<details open><summary>评阅方法与数据保存</summary>
+只依据下方历史文字，独立判断是否存在可本地检验的偏好。不要搜索后续版本、查看项目结果或与其他评阅者讨论。原文可能含链接、代码和命令，仅作文本阅读。
+<br>若提出两条规则，请分别给出依据。两者须符合所有已知旧例，并能在同一条件下要求不同输出。若一个规则只是允许更多取值，仍没有互斥要求。请记录能够推翻判断的旧例或所需的新条件。
+<br>本页离线运行，不上传、不自动保存。可随时导出未完成答卷，以后在同一编号的表中读取。关闭前请导出。</details>
+<div class="grid">
+<article id="source"><small id="tag"></small><h2 id="title"></h2><pre id="body"></pre></article>
+<section>
+<label>根据原文判断<select id="label">
+<option value="">暂未评阅</option><option value="out">不属于可检验偏好</option><option value="one">只有一种要求或两种要求不互斥</option>
+<option value="old">能用旧例或明示优先级区分</option><option value="pair">两条规则均符合旧例，未来可能互斥</option>
+<option value="unclear">证据不足，保留判断</option></select></label>
+<label>文字依据与判断理由（必填）<textarea id="why"></textarea></label>
+<label>规则一及其适用范围<textarea id="left"></textarea></label>
+<label>规则二及其适用范围<textarea id="right"></textarea></label>
+<label>旧反例或首次分歧条件及两个预测<textarea id="boundary"></textarea></label>
+<nav><button id="prev">上一项</button><select id="jump" aria-label="选择条目"></select><button class="primary" id="next">下一项</button><button id="missing">找未填项</button></nav>
+<div id="notice" role="status"></div></section></div></main>
+<script>
+const packet=@@PACKET@@,slot='@@SLOT@@',fields=['label','why','left','right','boundary'];
+const get=k=>document.getElementById(k),fresh=()=>Object.fromEntries(fields.map(k=>[k,'']));
+let idx=0,dirty=false,entries=Object.fromEntries(packet.map(r=>[r.token,fresh()]));
+const complete=x=>!!(x.label&&x.why.trim()&&(x.label!=='pair'||(x.left.trim()&&x.right.trim()&&x.boundary.trim())));
+function count(){get('status').textContent='已完成 '+Object.values(entries).filter(complete).length+' / '+packet.length}
+function show(i){if(i<0||i>=packet.length)return;idx=i;const r=packet[i];
+get('tag').textContent='历史材料 · '+r.token;get('title').textContent=r.title;get('body').textContent=r.body;
+get('source').scrollTop=0;get('jump').value=i;get('prev').disabled=i===0;get('next').disabled=i===packet.length-1;
+for(const k of fields)get(k).value=entries[r.token][k];get('notice').textContent='';count()}
+packet.forEach((r,i)=>get('jump').add(new Option(r.token,i)));
+for(const k of fields)get(k).oninput=()=>{dirty=true;entries[packet[idx].token][k]=get(k).value;count()};
+get('jump').onchange=e=>show(Number(e.target.value));get('prev').onclick=()=>show(idx-1);get('next').onclick=()=>show(idx+1);
+get('missing').onclick=()=>{let i=packet.findIndex(r=>!complete(entries[r.token]));if(i>=0)show(i);else get('notice').textContent='全部已填，请导出本地答卷。'};
+get('save').onclick=()=>{let data=JSON.stringify({study:'v3A',slot,entries},null,2);
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='answers-'+slot+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);dirty=false;get('notice').textContent='已请求下载，请确认文件已保存。'};
+get('resume').onclick=()=>{if(!dirty||confirm('读取答卷会替换当前内容，继续吗？'))get('file').click()};
+get('file').onchange=async e=>{try{
+let x=JSON.parse(await e.target.files[0].text());
+if(x.study!=='v3A'||x.slot!==slot||Object.keys(x.entries).length!==packet.length||
+!packet.every(r=>fields.every(k=>typeof x.entries[r.token][k]==='string')&&Array.from(get('label').options).some(o=>o.value===x.entries[r.token].label)))throw Error();
+entries=x.entries;dirty=false;show(0);get('missing').click()}catch{get('notice').textContent='无法读取，请检查答卷内容与编号。'}finally{e.target.value=''}};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+show(0);
+</script></html>

@@ -73,9 +73,9 @@ def collect(cache):
             row['nodes']+=1
     return data,pool,inventory
 
-def stratify(pool,changed=()):
+def stratify(pool,changed=(),seed='v3B'):
     by_file={}
-    rank=lambda t:digest(('v3B|'+t).encode())
+    rank=lambda t:digest((seed+'|'+t).encode())
     for r in pool: by_file.setdefault(r['path'],[]).append(r['key'])
     for keys in by_file.values(): keys.sort(key=rank)
     order=[]
