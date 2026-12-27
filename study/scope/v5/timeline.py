@@ -7,16 +7,19 @@ import re,sys
 def stamp(t):return int(datetime.fromisoformat(t.replace('Z','+00:00')).timestamp())
 def utc(s):return datetime.fromtimestamp(s,timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
-def chain(cache,r,target=None):
+def chain(cache,r,target=None,alternative=False):
     k=r['id']
     d=path(cache,k)
-    ref='refs/study/follow'
+    ref='refs/study/sensitivity' if alternative else 'refs/study/follow'
     if not (d/ref).exists():
         branch=r['branch']
         git(d,'check-ref-format','refs/heads/'+branch)
         spec=target or 'refs/heads/'+branch
         if target:assert re.fullmatch('[a-f0-9]{40}',target)
-        fetch(d,r['repo'],'--shallow-since=2023-07-01T00:00:00Z',spec+':'+ref)
+        try:fetch(d,r['repo'],'--shallow-since=2023-07-01T00:00:00Z',spec+':'+ref)
+        except OSError as e:
+            if "couldn't find remote ref" not in str(e) or target:raise
+            return dict(id=k,tip='',found=0,commits='',in_window='',nonmonotonic=''),[]
     head=git(d,'rev-parse',ref).decode().strip()
     if target:assert head==target
     revs=git(d,'rev-list','--first-parent','--timestamp',ref).decode().splitlines()
@@ -48,5 +51,13 @@ def main(cache,out):
         if any(seq):write(out/'sequence.csv',[r for part in seq for r in part])
         print('Complete',len(done),'of',len(jobs),'anchored',sum(x['found'] for x in branches),'steps',sum(map(len,seq)))
     if len(done)!=len(jobs):raise RuntimeError('Investigate missing refs before interpreting results.')
+    # M08-07 lost master. Separately follow main only if the same upgrade lies on its first-parent chain.
+    if any(r['id']=='M08-07' and not r['found'] for r in branches):
+        item=next(r for r in jobs if r['id']=='M08-07')
+        pinned=rows(HERE/'alternate.csv')[0]['tip'] if (HERE/'alternate.csv').exists() else None
+        alt,seq=chain(cache,dict(item,branch='main'),pinned,True)
+        write(out/'alternate.csv',[dict(**alt,branch='main')])
+        if seq:write(out/'alternate-sequence.csv',seq)
+        print('Sensitivity only:',alt)
 
 if __name__=='__main__':main(Path(sys.argv[1]),Path(sys.argv[2]) if len(sys.argv)>2 else HERE)
