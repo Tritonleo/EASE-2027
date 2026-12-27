@@ -1,0 +1,16 @@
+arm,days,id,n,merge_pin,merge_drop,end_pin,end_drop,end_neither
+alternate,1,M08-07,9,9,0,9,0,0
+alternate,7,M08-07,9,9,0,9,0,0
+alternate,30,M08-07,9,9,0,9,0,0
+primary,1,M08-02,6,6,0,6,0,0
+primary,1,M09-09,2,2,0,2,0,0
+primary,7,M09-09,2,2,0,2,0,0
+primary,30,M09-09,2,2,0,2,0,0
+primary,365,M09-09,2,2,0,2,0,0
+primary,1,M11-01,14,14,0,0,14,0
+primary,7,M11-01,14,14,0,0,14,0
+primary,30,M11-01,14,14,0,0,14,0
+primary,365,M11-01,14,14,0,0,12,2
+primary,1,M11-03,5,0,5,0,5,0
+primary,7,M11-03,5,0,5,0,5,0
+primary,30,M11-03,5,0,5,0,5,0

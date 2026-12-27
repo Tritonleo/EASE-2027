@@ -50,6 +50,15 @@ async function test(input){
   const rows=[],checks=[];
   for(const [name,text] of inputs){
     const parser=/\.tsx?$/i.test(name)?'typescript':'babel';
+    if(process.argv[4]==='extra'){
+      const x={id,path:name,old_es5:'',old_all:'',new_all:'',extra_error:''};
+      try{
+        x.old_es5=oid(await a.format(text,{...before,trailingComma:'es5',parser}));
+        x.old_all=oid(await a.format(text,{...before,trailingComma:'all',parser}));
+        x.new_all=oid(await b.format(text,{...after,trailingComma:'all',parser}));
+      }catch(e){x.extra_error=e.name||'Error';}
+      rows.push(x);continue;
+    }
     const r={id,path:name,source:oid(text),old:'',pin:'',drop:'',actual:'',only_commas:'',error:'',
              cli_old:'',cli_new:''};
     try{
