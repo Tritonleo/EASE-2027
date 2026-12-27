@@ -1,0 +1,280 @@
+{
+  "Y1": {
+    "clean": {
+      "fields": {
+        "diagnostics": [],
+        "faithful": true,
+        "format": "records"
+      },
+      "raw": []
+    },
+    "error": {
+      "fields": {
+        "diagnostics": [
+          [
+            2,
+            7,
+            "error",
+            "trailing-spaces",
+            "trailing spaces"
+          ]
+        ],
+        "faithful": true,
+        "format": "records"
+      },
+      "raw": [
+        [
+          2,
+          7,
+          "error",
+          "trailing-spaces",
+          "trailing spaces"
+        ]
+      ]
+    },
+    "mixed": {
+      "fields": {
+        "diagnostics": [
+          [
+            1,
+            1,
+            "warning",
+            "document-start",
+            "missing document start \"---\""
+          ],
+          [
+            1,
+            7,
+            "error",
+            "trailing-spaces",
+            "trailing spaces"
+          ],
+          [
+            2,
+            1,
+            "error",
+            "key-duplicates",
+            "duplication of key \"key\" in mapping"
+          ]
+        ],
+        "faithful": true,
+        "format": "records"
+      },
+      "raw": [
+        [
+          1,
+          1,
+          "warning",
+          "document-start",
+          "missing document start \"---\""
+        ],
+        [
+          1,
+          7,
+          "error",
+          "trailing-spaces",
+          "trailing spaces"
+        ],
+        [
+          2,
+          1,
+          "error",
+          "key-duplicates",
+          "duplication of key \"key\" in mapping"
+        ]
+      ]
+    },
+    "off": {
+      "fields": {
+        "diagnostics": [
+          [
+            1,
+            1,
+            "warning",
+            "document-start",
+            "missing document start \"---\""
+          ],
+          [
+            1,
+            7,
+            "error",
+            "trailing-spaces",
+            "trailing spaces"
+          ]
+        ],
+        "faithful": true,
+        "format": "records"
+      },
+      "raw": [
+        [
+          1,
+          1,
+          "warning",
+          "document-start",
+          "missing document start \"---\""
+        ],
+        [
+          1,
+          7,
+          "error",
+          "trailing-spaces",
+          "trailing spaces"
+        ]
+      ]
+    },
+    "warn": {
+      "fields": {
+        "diagnostics": [
+          [
+            1,
+            1,
+            "warning",
+            "document-start",
+            "missing document start \"---\""
+          ]
+        ],
+        "faithful": true,
+        "format": "records"
+      },
+      "raw": [
+        [
+          1,
+          1,
+          "warning",
+          "document-start",
+          "missing document start \"---\""
+        ]
+      ]
+    }
+  },
+  "Y2": {
+    "camel": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "nested": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "off": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "upper": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "valid": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    }
+  },
+  "Y3": {
+    "both": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "double": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "end_only": {
+      "fields": {
+        "diagnostics": [
+          [
+            1,
+            1,
+            "warning",
+            "document-start",
+            "missing document start \"---\""
+          ]
+        ],
+        "extra": []
+      },
+      "raw": [
+        [
+          [
+            1,
+            1,
+            "warning",
+            "document-start",
+            "missing document start \"---\""
+          ]
+        ],
+        []
+      ]
+    },
+    "missing": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "off": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    },
+    "start_only": {
+      "fields": {
+        "diagnostics": [],
+        "extra": []
+      },
+      "raw": [
+        [],
+        []
+      ]
+    }
+  }
+}
