@@ -49,7 +49,7 @@ def inspect(cache,task):
     url='https://registry.npmjs.org/'+quote(n,safe='@')
     result=dict(index=i,name=n,rank=k,version='',date='',dep='',repo='',status='')
     try:
-        data=json.loads(get(url,cache/'npm'/(k+'.json'),16*1024*1024))
+        data=json.loads(get(url,cache/'npm'/(k+'.json'),96*1024*1024))
         assert data['name']==n
         result.update(category(data))
     except OSError as e:result.update(status=str(e))
