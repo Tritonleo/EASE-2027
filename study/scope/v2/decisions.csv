@@ -1,0 +1,121 @@
+project,rank,number,decision,reason
+sqlfluff,1,3940,exclude,TSQL 同义词语句无法解析
+sqlfluff,2,4106,S1,列名大小写检查跳过别名，按首段明确请求
+sqlfluff,3,4019,exclude,模板上下文变量解析错误
+sqlfluff,4,3917,exclude,MySQL 触发器解析错误
+sqlfluff,5,4142,exclude,外部流水线致命错误
+sqlfluff,6,3907,exclude,PostgreSQL 有效语句解析错误
+sqlfluff,7,3929,exclude,QUALIFY 被误判为别名
+sqlfluff,8,3973,exclude,内部类型标注
+sqlfluff,9,4146,exclude,仓库 CI 上传策略
+sqlfluff,10,4102,exclude,Snowflake 语法不受支持
+sqlfluff,11,4086,exclude,合法下划线标识符解析错误
+sqlfluff,12,4152,exclude,第三方接口参数错误
+sqlfluff,13,3863,exclude,MySQL JSON 运算符解析错误
+sqlfluff,14,3995,exclude,SparkSQL 语法不受支持
+sqlfluff,15,3947,exclude,MySQL 语法不受支持
+sqlfluff,16,3958,exclude,日期函数解析失败
+sqlfluff,17,4136,exclude,自动修复生成无效语法
+sqlfluff,18,3870,exclude,MySQL 字符串解析错误
+sqlfluff,19,3916,exclude,TSQL 连接提示解析错误
+sqlfluff,20,4044,exclude,文档编写建议，缺具体输出
+sqlfluff,21,3850,exclude,新增整个方言
+sqlfluff,22,4050,exclude,SparkSQL UNION 误报
+sqlfluff,23,4140,exclude,原来可用的参数拼写失效，连字符拼写已实现相同输出，主要要求兼容
+sqlfluff,24,3989,exclude,不可解析片段的误报
+sqlfluff,25,3817,exclude,建表语句解析错误
+sqlfluff,26,4096,exclude,公告插件，未提出需求
+sqlfluff,27,4183,exclude,内部构造器检查
+sqlfluff,28,3844,exclude,Snowflake 语法不受支持
+sqlfluff,29,4075,exclude,ALTER TYPE 语法不受支持
+sqlfluff,30,3961,exclude,lambda 限定符误报
+isort,1,1901,I1,有明确多行样式示例，按每项独占一行理解
+isort,2,1832,exclude,集成执行失败，缺可选输出
+isort,3,1760,exclude,内部文件名解析和转义正确性
+isort,4,1968,I2,名为 venv 的源码包是否应被默认排除
+isort,5,1908,I3,同模块带别名导入是否与普通导入合组
+isort,6,1753,reserve,达到三项后停止，未判定
+isort,7,1945,reserve,达到三项后停止，未判定
+isort,8,1883,reserve,达到三项后停止，未判定
+isort,9,1811,reserve,达到三项后停止，未判定
+isort,10,1778,reserve,达到三项后停止，未判定
+isort,11,1970,reserve,达到三项后停止，未判定
+isort,12,1846,reserve,达到三项后停止，未判定
+isort,13,1758,reserve,达到三项后停止，未判定
+isort,14,1791,reserve,达到三项后停止，未判定
+isort,15,1988,reserve,达到三项后停止，未判定
+isort,16,2006,reserve,达到三项后停止，未判定
+isort,17,1796,reserve,达到三项后停止，未判定
+isort,18,1772,reserve,达到三项后停止，未判定
+isort,19,1906,reserve,达到三项后停止，未判定
+isort,20,1848,reserve,达到三项后停止，未判定
+isort,21,1829,reserve,达到三项后停止，未判定
+isort,22,1835,reserve,达到三项后停止，未判定
+isort,23,1769,reserve,达到三项后停止，未判定
+isort,24,1841,reserve,达到三项后停止，未判定
+isort,25,1904,reserve,达到三项后停止，未判定
+isort,26,1771,reserve,达到三项后停止，未判定
+isort,27,1955,reserve,达到三项后停止，未判定
+isort,28,1960,reserve,达到三项后停止，未判定
+isort,29,1974,reserve,达到三项后停止，未判定
+isort,30,1976,reserve,达到三项后停止，未判定
+yamllint,1,357,exclude,工作流日志缺字段，命令行已提供，需验证托管平台显示
+yamllint,2,398,exclude,发布流程
+yamllint,3,407,Y1,机器可读的 Checkstyle 导出
+yamllint,4,410,exclude,如何指定可迁移的钩子配置文件，没有具体诊断输出偏好
+yamllint,5,404,Y2,自定义键名格式或正则约束
+yamllint,6,290,exclude,补充文档
+yamllint,7,362,exclude,询问能否支持整份 CI 文件，未给出哪些告警应保留
+yamllint,8,368,exclude,第三方打包时效
+yamllint,9,340,Y3,显式文档标志内侧恰好一个空行
+yamllint,10,439,reserve,达到三项后停止，未判定
+yamllint,11,498,reserve,达到三项后停止，未判定
+yamllint,12,447,reserve,达到三项后停止，未判定
+yamllint,13,438,reserve,达到三项后停止，未判定
+yamllint,14,371,reserve,达到三项后停止，未判定
+yamllint,15,286,reserve,达到三项后停止，未判定
+yamllint,16,517,reserve,达到三项后停止，未判定
+yamllint,17,408,reserve,达到三项后停止，未判定
+yamllint,18,421,reserve,达到三项后停止，未判定
+yamllint,19,390,reserve,达到三项后停止，未判定
+yamllint,20,428,reserve,达到三项后停止，未判定
+yamllint,21,472,reserve,达到三项后停止，未判定
+yamllint,22,351,reserve,达到三项后停止，未判定
+yamllint,23,392,reserve,达到三项后停止，未判定
+yamllint,24,332,reserve,达到三项后停止，未判定
+yamllint,25,328,reserve,达到三项后停止，未判定
+yamllint,26,403,reserve,达到三项后停止，未判定
+yamllint,27,383,reserve,达到三项后停止，未判定
+yamllint,28,325,reserve,达到三项后停止，未判定
+yamllint,29,365,reserve,达到三项后停止，未判定
+yamllint,30,413,reserve,达到三项后停止，未判定
+mkdocs,1,3069,M1,属性文档采用简短类型和描述，扩展环境未明
+mkdocs,2,3060,M2,两空格缩进识别为子列表而非扁平
+mkdocs,3,2492,M3,阿拉伯文文件夹及文件名保留可读字符，观察界面未明
+mkdocs,4,2725,reserve,达到三项后停止，未判定
+mkdocs,5,2906,reserve,达到三项后停止，未判定
+mkdocs,6,2566,reserve,达到三项后停止，未判定
+mkdocs,7,2598,reserve,达到三项后停止，未判定
+mkdocs,8,2798,reserve,达到三项后停止，未判定
+mkdocs,9,2546,reserve,达到三项后停止，未判定
+mkdocs,10,2639,reserve,达到三项后停止，未判定
+mkdocs,11,2674,reserve,达到三项后停止，未判定
+mkdocs,12,2818,reserve,达到三项后停止，未判定
+mkdocs,13,2570,reserve,达到三项后停止，未判定
+mkdocs,14,2638,reserve,达到三项后停止，未判定
+mkdocs,15,2472,reserve,达到三项后停止，未判定
+mkdocs,16,2540,reserve,达到三项后停止，未判定
+mkdocs,17,2761,reserve,达到三项后停止，未判定
+mkdocs,18,2977,reserve,达到三项后停止，未判定
+mkdocs,19,2880,reserve,达到三项后停止，未判定
+mkdocs,20,2758,reserve,达到三项后停止，未判定
+mkdocs,21,2841,reserve,达到三项后停止，未判定
+mkdocs,22,2461,reserve,达到三项后停止，未判定
+mkdocs,23,2864,reserve,达到三项后停止，未判定
+mkdocs,24,2709,reserve,达到三项后停止，未判定
+mkdocs,25,2839,reserve,达到三项后停止，未判定
+mkdocs,26,2869,reserve,达到三项后停止，未判定
+mkdocs,27,2886,reserve,达到三项后停止，未判定
+mkdocs,28,2720,reserve,达到三项后停止，未判定
+mkdocs,29,2719,reserve,达到三项后停止，未判定
+mkdocs,30,2774,reserve,达到三项后停止，未判定

@@ -1,0 +1,5 @@
+project,matches,fetched,page_complete,query,protocol_sha256
+sqlfluff,1728,100,1,https://api.github.com/search/issues?q=repo%3Asqlfluff%2Fsqlfluff+is%3Aissue+created%3A%3C2023-01-01+updated%3A%3C2023-01-01&sort=created&order=desc&per_page=100,2342a4023dae56829f7c9ca1a5cc7a767a7202b79387cb48110e1b6b239fc6c3
+isort,1033,100,1,https://api.github.com/search/issues?q=repo%3APyCQA%2Fisort+is%3Aissue+created%3A%3C2023-01-01+updated%3A%3C2023-01-01&sort=created&order=desc&per_page=100,2342a4023dae56829f7c9ca1a5cc7a767a7202b79387cb48110e1b6b239fc6c3
+yamllint,253,100,1,https://api.github.com/search/issues?q=repo%3Aadrienverge%2Fyamllint+is%3Aissue+created%3A%3C2023-01-01+updated%3A%3C2023-01-01&sort=created&order=desc&per_page=100,2342a4023dae56829f7c9ca1a5cc7a767a7202b79387cb48110e1b6b239fc6c3
+mkdocs,1433,100,1,https://api.github.com/search/issues?q=repo%3Amkdocs%2Fmkdocs+is%3Aissue+created%3A%3C2023-01-01+updated%3A%3C2023-01-01&sort=created&order=desc&per_page=100,2342a4023dae56829f7c9ca1a5cc7a767a7202b79387cb48110e1b6b239fc6c3
