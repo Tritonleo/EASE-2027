@@ -48,12 +48,12 @@ def worker(site,arm):
             output[key]=dict(error=type(e).__module__+'.'+type(e).__name__)
     print(json.dumps(output,sort_keys=True))
 
-def run(cache,out,phase):
+def run(cache,out,phase,versions=None):
     data,items=corpus(cache)
     out.mkdir(parents=True,exist_ok=False)
     write_csv(out/'corpus.csv',items)
     jobs=[]
-    for r in releases():
+    for r in (releases() if versions is None else versions):
         if r['project']!='yamllint': continue
         site=unpack(cache,r)
         for arm in (['official'] if phase=='official' else ['personal','withdrawn']):
