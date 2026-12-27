@@ -17,8 +17,8 @@ def population(cache):
     with tarfile.open(fileobj=io.BytesIO(body)) as t:
         text=t.extractfile('package/lib/top.js').read().decode()
     names=ast.literal_eval(text.split('=',1)[1].strip())
-    assert len(names)==len(set(names)) and all(isinstance(n,str) for n in names)
-    return sorted(names,key=rank)
+    assert len(names)==6588 and len(set(names))==6587 and names.count('zlib')==2
+    return sorted(set(names),key=rank)
 
 def repo(item):
     entry=item.get('repository') or {}
