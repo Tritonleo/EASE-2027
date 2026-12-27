@@ -1,0 +1,14 @@
+--- a/tqdm/std.py
++++ b/tqdm/std.py
+@@ -414,10 +414,7 @@
+         """
+         mins, s = divmod(int(t), 60)
+         h, m = divmod(mins, 60)
+-        if h:
+-            return '{0:d}:{1:02d}:{2:02d}'.format(h, m, s)
+-        else:
+-            return '{0:02d}:{1:02d}'.format(m, s)
++        return '{0:02d}:{1:02d}:{2:02d}'.format(h, m, s)
+ 
+     @staticmethod
+     def format_num(n):

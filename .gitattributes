@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.tar.xz binary
+# Keep the archived evidence byte-for-byte for cross-platform comparison.
+*.csv -text whitespace=cr-at-eol
+reproduction/observations.json -text whitespace=cr-at-eol
+*.diff -text -whitespace
+*.conflict.txt -text -whitespace
+results/** -text
+reproduction/** -text
+study/click_pair_results/** -text
+study/pilot_results/** -text
+study/screening_plan.json -text
+upstream/manifest.json -text

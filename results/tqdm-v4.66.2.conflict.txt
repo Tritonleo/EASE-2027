@@ -1,0 +1,14 @@
+--- upstream
++++ conflict
+@@ -414,7 +414,11 @@
+         """
+         mins, s = divmod(int(t), 60)
+         h, m = divmod(mins, 60)
++<<<<<<< personal
++        return '{0:02d}:{1:02d}:{2:02d}'.format(h, m, s)
++=======
+         return f'{h:d}:{m:02d}:{s:02d}' if h else f'{m:02d}:{s:02d}'
++>>>>>>> new
+ 
+     @staticmethod
+     def format_num(n):

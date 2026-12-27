@@ -1,0 +1,25 @@
+--- upstream
++++ conflict
+@@ -2718,6 +2718,14 @@
+         show_default = False
+         show_default_is_str = False
+ 
++<<<<<<< personal
++        if show_default_is_str or (
++            default_value is not None and (
++                self.show_default or ctx.show_default
++                or (self.show_default is None and ctx.show_default is None)
++            )
++        ):
++=======
+         if self.show_default is not None:
+             if isinstance(self.show_default, str):
+                 show_default_is_str = show_default = True
+@@ -2727,6 +2735,7 @@
+             show_default = ctx.show_default
+ 
+         if show_default_is_str or (show_default and (default_value is not None)):
++>>>>>>> new
+             if show_default_is_str:
+                 default_string = f"({self.show_default})"
+             elif isinstance(default_value, (list, tuple)):

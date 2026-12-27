@@ -1,0 +1,11 @@
+--- a/tqdm/std.py
++++ b/tqdm/std.py
+@@ -414,7 +414,7 @@
+         """
+         mins, s = divmod(int(t), 60)
+         h, m = divmod(mins, 60)
+-        return f'{h:d}:{m:02d}:{s:02d}' if h else f'{m:02d}:{s:02d}'
++        return f'{h:02d}:{m:02d}:{s:02d}'
+ 
+     @staticmethod
+     def format_num(n):

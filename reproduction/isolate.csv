@@ -1,0 +1,6 @@
+tag,arm,dry_run,jobs,preference_ok,numeric_ok,other_controls_unchanged,tests,raw_failures,unexpected
+8.0.4,original,--dry-run       Preview only.  [default: False],--jobs INTEGER  Workers.  [default: 3],1,1,1,8,,
+8.0.4,add_rule,--dry-run       Preview only.,--jobs INTEGER  Workers.  [default: 3],0,1,1,8,test_show_default_boolean_flag_value,test_show_default_boolean_flag_value
+8.1.0,original,--dry-run       Preview only.,--jobs INTEGER  Workers.  [default: 3],0,1,1,20,test_show_default_precedence[None-None-False],
+8.1.0,remove_rule,--dry-run       Preview only.  [default: False],--jobs INTEGER  Workers.  [default: 3],1,1,1,20,test_hide_false_default_boolean_flag_value[False]|test_show_default_precedence[None-None-False],test_hide_false_default_boolean_flag_value[False]
+8.1.0,scoped_repair,--dry-run       Preview only.  [default: False],--jobs INTEGER  Workers.  [default: 3],1,1,1,20,test_show_default_precedence[None-None-False],

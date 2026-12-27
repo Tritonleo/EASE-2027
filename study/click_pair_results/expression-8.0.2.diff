@@ -1,0 +1,23 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2442,7 +2442,7 @@
+     def __init__(
+         self,
+         param_decls: t.Optional[t.Sequence[str]] = None,
+-        show_default: t.Union[bool, str] = False,
++        show_default: t.Union[bool, str, None] = None,
+         prompt: t.Union[bool, str] = False,
+         confirmation_prompt: t.Union[bool, str] = False,
+         prompt_required: bool = True,
+@@ -2712,7 +2712,10 @@
+         show_default_is_str = isinstance(self.show_default, str)
+ 
+         if show_default_is_str or (
+-            default_value is not None and (self.show_default or ctx.show_default)
++            default_value is not None and (
++                self.show_default or ctx.show_default
++                or (self.show_default is None and ctx.show_default is None)
++            )
+         ):
+             if show_default_is_str:
+                 default_string = f"({self.show_default})"

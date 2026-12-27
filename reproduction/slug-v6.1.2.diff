@@ -1,0 +1,14 @@
+--- a/slugify/__main__.py
++++ b/slugify/__main__.py
+@@ -26,8 +26,9 @@
+                         help="Truncate to complete word even if length ends up shorter than --max_length")
+     parser.add_argument("--save-order", action='store_true', default=False,
+                         help="When set and --max_length > 0 return whole words in the initial order")
+-    parser.add_argument("--separator", type=str, default=DEFAULT_SEPARATOR,
+-                        help="Separator between words. By default " + DEFAULT_SEPARATOR)
++    CLI_SEPARATOR = '_'
++    parser.add_argument("--separator", type=str, default=CLI_SEPARATOR,
++                        help="Separator between words. By default " + CLI_SEPARATOR)
+     parser.add_argument("--stopwords", nargs='+',
+                         help="Words to discount")
+     parser.add_argument("--regex-pattern",

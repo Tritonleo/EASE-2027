@@ -1,0 +1,12 @@
+round,task,selected,prompt_tokens,completion_tokens,total_tokens
+generations,click_init,0,135,1,136
+generations,slug_init,0,124,1,125
+generations,tqdm_init,1,183,26,209
+generations,click_repair,0,154,1,155
+generations,tqdm_repair,1,179,20,199
+retry,click_init,0,91,13,104
+retry,slug_init,0,55,4,59
+retry,click_repair,0,74,3,77
+multiline,click_init,1,91,13,104
+multiline,slug_init,1,55,4,59
+multiline,click_repair,1,74,19,93

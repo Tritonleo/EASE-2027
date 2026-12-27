@@ -1,0 +1,56 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+  "file": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "llama-cpp-python": "0.3.9",
+  "system": "You edit Python 3. Fill the single <HOLE> in the given code. Return ONLY the missing Python expression on one line. No markdown, no assignment, no return keyword, no comments.",
+  "temperature": 0.0,
+  "seed": 42,
+  "edits": {
+    "click_init": {
+      "prompt": "In my CLI help, I want to see defaults including False for ordinary flags.\nThe inherited setting has already been resolved. If show_default is None, use True.\nKeep explicit values including False unchanged. Fill the right hand side.\n    if show_default is None and parent is not None:\n        show_default = parent.show_default\n    self.show_default: t.Optional[bool] = <HOLE>",
+      "raw": "False",
+      "usage": {
+        "prompt_tokens": 135,
+        "completion_tokens": 1,
+        "total_tokens": 136
+      }
+    },
+    "slug_init": {
+      "prompt": "My personal command line tool should join words with an underscore by default.\nGive the Python string literal for an underscore. The same constant is used in the CLI help.\n    CLI_SEPARATOR = <HOLE>\n    parser.add_argument(\"--separator\", type=str, default=CLI_SEPARATOR,\n                        help=\"Separator between words. By default \" + CLI_SEPARATOR)",
+      "raw": "\"_",
+      "usage": {
+        "prompt_tokens": 124,
+        "completion_tokens": 1,
+        "total_tokens": 125
+      }
+    },
+    "tqdm_init": {
+      "prompt": "In my progress display always show hours, minutes and seconds, even for short jobs.\nUse one f-string with zero padding to two digits per field HH:MM:SS.\nReplace both branches of:\n    if h:\n        return '{0:d}:{1:02d}:{2:02d}'.format(h, m, s)\n    else:\n        return '{0:02d}:{1:02d}'.format(m, s)\nNew code:\n    mins, s = divmod(int(t), 60)\n    h, m = divmod(mins, 60)\n    return <HOLE>",
+      "raw": "'{0:02d}:{1:02d}:{2:02d}'.format(h, m, s)",
+      "usage": {
+        "prompt_tokens": 183,
+        "completion_tokens": 26,
+        "total_tokens": 209
+      }
+    },
+    "click_repair": {
+      "prompt": "After an update, my CLI --help no longer displays a False default for --dry-run.\nKeep the upstream behavior for explicit option policy. In the indicated branch use the\nstring representation of default_value when self.show_default is None, otherwise the empty string.\nThis branch is only reached when the effective show_default is true.\n    elif self.is_bool_flag and not self.secondary_opts and not default_value:\n        default_string = <HOLE>\n    else:\n        default_string = str(default_value)",
+      "raw": "\"\"",
+      "usage": {
+        "prompt_tokens": 154,
+        "completion_tokens": 1,
+        "total_tokens": 155
+      }
+    },
+    "tqdm_repair": {
+      "prompt": "Resolve a merge conflict in the progress display. My local preference is to\nalways show hours, minutes and seconds, even for short jobs. Use an f-string\nwith zero padding to two digits per field HH:MM:SS. New upstream uses\n    return f'{h:d}:{m:02d}:{s:02d}' if h else f'{m:02d}:{s:02d}'\nDesired code:\n    mins, s = divmod(int(t), 60)\n    h, m = divmod(mins, 60)\n    return <HOLE>",
+      "raw": "f'{h:02d}:{m:02d}:{s:02d}'",
+      "usage": {
+        "prompt_tokens": 179,
+        "completion_tokens": 20,
+        "total_tokens": 199
+      }
+    }
+  }
+}

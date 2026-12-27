@@ -1,0 +1,14 @@
+repo,number,decision,reason
+Textualize/rich,1871,pilot,读取路径时显式指定词法分析器并覆盖文件名推断。库与命令行交界处的功能需求。先检验原生接口
+Textualize/rich,2686,exclude,提出的问题是表格把 MAC 地址识别成表情。按公共显示缺陷报告排除。若将原样输出视为偏好需复核
+pytest-dev/pytest,9976,pilot,打包流程希望显式指定无测试时以零退出。检查是否掩盖其他异常和空筛选
+pytest-dev/pytest,9908,candidate,希望按所有参数化用例都失败的测试函数计入失败阈值。需先定义跳过与中断的处理
+pytest-dev/pytest,10421,candidate,文档生成依赖测试函数返回值。希望保留返回能力且无需警告
+pytest-dev/pytest,9509,candidate,希望完整显示用户栈并隐藏框架内部栈
+pytest-dev/pytest,10265,exclude,随机节点标识与失败重跑相关的缺陷报告
+pytest-dev/pytest,9803,exclude,既有参数识别回归报告
+pytest-dev/pytest,9892,exclude,数值精度与选项外溢的公共缺陷
+psf/black,2849,exclude,检测或安装远端最新版本依赖在线服务。离线模拟会改变任务语义
+psf/black,3195,candidate,编辑器经 blackd 请求预览格式。可用本地服务验收
+psf/black,3449,candidate,调用链首个方法与接收者分行。属于明确的个人可读性偏好
+psf/black,3402,candidate,关键字参数等号两侧间距和对齐。需分开定义两个功能

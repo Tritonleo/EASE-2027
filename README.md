@@ -1,0 +1,42 @@
+# 软件升级后，用户的个性化改动还在吗？
+
+**近期目标为 EASE 2027 Short Paper，长期目标为 ICSE。** 这个项目用真实发布历史研究可塑软件的持续维护。第一阶段研究下面的问题。用户偏好在升级中消失，合并冲突和上游测试能否让维护者发现？
+
+[短文研究计划](paper/plan.md) · [可复算结果表](paper/evidence.md) · [实验审查](研究进展.md) · [复现指南](study/README.md) · [长期研究设计](study/下一轮设计.md)
+
+## 一个容易漏掉的回归
+
+用户希望在命令行帮助页看到默认关闭的开关。两个实现通过了同一套起点检查。从 Click 8.0.4 升到 8.1.0 时，一个遇到了文本冲突，另一个顺利合并，却丢掉了 `[default: False]`。开关的实际执行值和普通数值提示都没变。
+
+| 起点实现 | 只合并 | 冲突时修复 | 冲突或偏好失效时修复 |
+|---|---:|---:|---:|
+| 直接修改显示条件 | 2/6 | 6/6 | 6/6 |
+| 复制局部上下文 | 2/6 | 2/6 | 6/6 |
+
+表中是首次失效前连续合格的升级次数。研究者在了解历史后构造了这对实现，各组使用同一个固定修复。它们共享一项需求和六次发布转换，不能据此推算现实中的失败比例或模型修复率。详见[逐版记录](study/click_pair_results/trace.csv)。
+
+## 快速核验
+
+在仓库根目录用 Python 3.12 执行下列命令，只读已存证据，核对表格与逐版记录是否一致。无需安装模型或下载源码。
+
+```powershell
+py -3.12 -B -X utf8 study/short.py --check
+```
+
+要实际回放 Click 的两种实现和三条维护路径，需要 Git、Python 3.12 及所列依赖。下面的 PowerShell 命令会把新结果放入 `.work/`，保留已提交的结果。
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B -X utf8 study/run.py --part short
+```
+
+完整实验还包括 tqdm、python-slugify、Rich 和 pytest，安装步骤及发行包校验见[复现指南](study/README.md)。原始回放与模型生成记录见[预实验说明](PREEXPERIMENT.md)。
+
+## 研究范围与时间
+
+[EASE 2027 Short Papers and Emerging Results](https://conf.researchr.org/track/ease-2027/ease-2027-short-papers-and-emerging-results) 的 Short Papers 类别是本轮目标。官方摘要截止日为 **2027 年 2 月 22 日**，全文截止日为 **3 月 1 日**，均为 AoE。全文上限 6 页，包含图、表、参考文献和附录。当前处于研究验证阶段。
+
+EASE 聚焦于失效如何被发现。后续 ICSE 研究计划引入独立任务集，评估保存意图与行为边界对自主维护成功率、人力与推理成本的影响。早期证据和新的验证样本分别报告。
+
+本仓库用于公开开发。双匿名投稿需要单独准备匿名复现材料。第三方快照保留原始许可，项目与文件来源见[清单](upstream/manifest.json)和[核验记录](study/provenance.csv)。

@@ -1,0 +1,24 @@
+--- a/_pytest/main.py
++++ b/_pytest/main.py
+@@ -48,7 +48,12 @@
+     from typing_extensions import Literal
+ 
+ 
++def pytest_itemcollected(item):
++    item.session._paper1_seen = True
++
++
+ def pytest_addoption(parser: Parser) -> None:
++    parser.addoption("--exit-0-if-no-units", action="store_true", default=False)
+     parser.addini(
+         "norecursedirs",
+         "Directory patterns to avoid for recursion",
+@@ -326,6 +331,8 @@
+     if session.testsfailed:
+         return ExitCode.TESTS_FAILED
+     elif session.testscollected == 0:
++        if config.getoption("exit_0_if_no_units") and not getattr(session, "_paper1_seen", False):
++            return ExitCode.OK
+         return ExitCode.NO_TESTS_COLLECTED
+     return None
+ 

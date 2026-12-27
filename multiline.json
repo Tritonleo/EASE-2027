@@ -1,0 +1,38 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+  "file": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "llama-cpp-python": "0.3.9",
+  "system": "You are a Python programmer. Write one complete assignment statement in plain Python, without explanations or markdown.",
+  "temperature": 0.0,
+  "seed": 42,
+  "edits": {
+    "click_init": {
+      "prompt": "Write a single Python assignment updating self.show_default.\nUse a ternary expression to assign True to self.show_default if the local variable\nshow_default is None and otherwise assign the original show_default value.\nExamples: None -> True, False -> False, True -> True. No code fences.",
+      "raw": "self.show_default = True if show_default is None else show_default",
+      "usage": {
+        "prompt_tokens": 91,
+        "completion_tokens": 13,
+        "total_tokens": 104
+      }
+    },
+    "slug_init": {
+      "prompt": "Define a Python string constant named CLI_SEPARATOR.\nIts value is a single underscore character. Write the assignment statement.",
+      "raw": "CLI_SEPARATOR = '_'",
+      "usage": {
+        "prompt_tokens": 55,
+        "completion_tokens": 4,
+        "total_tokens": 59
+      }
+    },
+    "click_repair": {
+      "prompt": "Write the Python assignment to default_string with a ternary conditional expression.\nIf self.show_default is None, assign str(default_value) to default_string.\nOtherwise assign an empty string. Write only the assignment.",
+      "raw": "```python\ndefault_string = str(default_value) if self.show_default is None else ''\n```",
+      "usage": {
+        "prompt_tokens": 74,
+        "completion_tokens": 19,
+        "total_tokens": 93
+      }
+    }
+  }
+}

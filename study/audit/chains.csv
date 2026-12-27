@@ -1,0 +1,10 @@
+project,policy,prefix,planned,qualified,failed,blocked,stopped,repairs,first_event,right_censored
+click,git,2,6,2,4,0,0,0,8.1.0,0
+click,on_conflict,2,6,2,4,0,0,0,8.1.0,0
+click,on_behavior,6,6,6,0,0,0,1,,1
+slug,git,6,6,6,0,0,0,0,,1
+slug,on_conflict,6,6,6,0,0,0,0,,1
+slug,on_behavior,6,6,6,0,0,0,0,,1
+tqdm,git,1,6,1,0,1,4,0,v4.66.2,0
+tqdm,on_conflict,6,6,6,0,0,0,1,,1
+tqdm,on_behavior,6,6,6,0,0,0,1,,1
