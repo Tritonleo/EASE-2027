@@ -1,0 +1,25 @@
+id,location,action,mentions_v3_default,reason
+A01,root,remove_all,yes,新默认已为 all，删除冗余声明
+A02,implementation,other,no,CSharpier 实现格式选项
+A03,root,add_all,yes,提前为第三版做准备
+A04,root,add_all,no,希望保存时风格一致
+A05,nested,remove_es5,yes,仪表盘明确改用新版默认并重排
+A06,root,add_all,yes,升级前单独提交逗号改动
+A07,eslint,other,yes,关闭冲突的 ESLint 规则，未改本选项
+A08,plugins,other,no,更新插件和多处文本，未见本选项直接改动
+A09,eslint,add_none,no,正文说新默认与 ESLint 冲突。未给明确主版本
+A10,root,es5_to_all,no,明确替换设置。未从检查清单推断动机
+A11,root,add_es5,no,改为 JS 配置，注释提及函数兼容性。未验证原因
+A12,format,other,no,修正 CI 失败，没有直接补丁证据证明选项改变
+A13,format,other,no,重排响应先前的配置决定
+A14,implementation,other,no,另一个格式化器的实现
+A15,root,remove_all,no,标题说明 all 已是默认。没有版本号
+A16,root,remove_none,no,希望使用尾逗号
+A17,nested,remove_none,no,提到升级到第三版和启用逗号，未明言默认机制
+A18,manifest,add_all,no,保存和构建行为需一致
+A19,root_and_eslint,add_all,no,同时设置行宽及尾逗号
+A20,test,other,no,添加测试例子
+A21,root,es5_to_all,no,直接替换。未给原因
+A22,root,remove_es5,yes,标题指向 all，正文和删除行说明 3.0.0 默认改变
+A23,shared,add_es5,no,正文称新版默认改变且要求升级时尽量少改。未给版本号
+A24,root,remove_es5,no,要求跟随默认。未给版本号

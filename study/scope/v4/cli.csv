@@ -1,0 +1,7 @@
+id,version,state,n,different,paths,exit
+P18,2.8.8,keep,15,0,,0
+P18,2.8.8,drop,15,0,,0
+P18,2.8.8,restore,15,0,,0
+P18,3.0.0,keep,15,0,,0
+P18,3.0.0,drop,15,2,gifs.js|src/components/srt.js,1
+P18,3.0.0,restore,15,0,,0
