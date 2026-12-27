@@ -1,0 +1,1400 @@
+{
+  "M1-0-adapter": {
+    "actual": {
+      "cases": [
+        "# Sample <strong>bold</strong>",
+        "- alpha <em>beta</em>",
+        "&gt; x <code>a &lt; b</code>"
+      ],
+      "control": [
+        "<h1>Heading</h1>",
+        "<ul>\n<li>A</li>\n<li>B</li>\n</ul>",
+        "<p>Text with <em>emphasis</em>.</p>"
+      ]
+    },
+    "meta": {
+      "arm": "adapter",
+      "step": 0,
+      "task": "M1",
+      "version": "3.4.2"
+    },
+    "withdrawn": {
+      "cases": [
+        "<h1>Sample <strong>bold</strong></h1>",
+        "<ul>\n<li>alpha <em>beta</em></li>\n</ul>",
+        "<blockquote>\n<p>x <code>a &lt; b</code></p>\n</blockquote>"
+      ],
+      "control": [
+        "<h1>Heading</h1>",
+        "<ul>\n<li>A</li>\n<li>B</li>\n</ul>",
+        "<p>Text with <em>emphasis</em>.</p>"
+      ]
+    }
+  },
+  "M1-0-official": {
+    "actual": {
+      "cases": [
+        "<h1>Sample <strong>bold</strong></h1>",
+        "<ul>\n<li>alpha <em>beta</em></li>\n</ul>",
+        "<blockquote>\n<p>x <code>a &lt; b</code></p>\n</blockquote>"
+      ],
+      "control": [
+        "<h1>Heading</h1>",
+        "<ul>\n<li>A</li>\n<li>B</li>\n</ul>",
+        "<p>Text with <em>emphasis</em>.</p>"
+      ]
+    },
+    "meta": {
+      "arm": "official",
+      "step": 0,
+      "task": "M1",
+      "version": "3.4.2"
+    }
+  },
+  "M1-0-source": {
+    "actual": {
+      "cases": [
+        "# Sample <strong>bold</strong>",
+        "- alpha <em>beta</em>",
+        "&gt; x <code>a &lt; b</code>"
+      ],
+      "control": [
+        "<h1>Heading</h1>",
+        "<ul>\n<li>A</li>\n<li>B</li>\n</ul>",
+        "<p>Text with <em>emphasis</em>.</p>"
+      ]
+    },
+    "meta": {
+      "arm": "source",
+      "changed": "",
+      "conflicts": 0,
+      "source": "ad7e6bbdb0d5e23605808f7d213b43b55737bf73e43e009cf5a66ed251b8ace9",
+      "stage": "seed",
+      "step": 0,
+      "task": "M1",
+      "upstream": "7c74898ecbabbb65d485884edd96c6125616cb001311b628940422bbcf58581a",
+      "version": "3.4.2"
+    },
+    "withdrawn": {
+      "cases": [
+        "<h1>Sample <strong>bold</strong></h1>",
+        "<ul>\n<li>alpha <em>beta</em></li>\n</ul>",
+        "<blockquote>\n<p>x <code>a &lt; b</code></p>\n</blockquote>"
+      ],
+      "control": [
+        "<h1>Heading</h1>",
+        "<ul>\n<li>A</li>\n<li>B</li>\n</ul>",
+        "<p>Text with <em>emphasis</em>.</p>"
+      ]
+    }
+  },
+  "M2-0-adapter": {
+    "actual": {
+      "cases": [
+        "<p>first<br />\nsecond</p>",
+        "<p>A<br />\nB<br />\nC</p>",
+        "<p><em>em</em><br />\nnext</p>"
+      ],
+      "control": [
+        "<p>no\nbreak</p>",
+        "<p>escaped\\\ntext</p>",
+        "<p><code>x\\y</code></p>",
+        "<p>two<br />\nspaces</p>"
+      ]
+    },
+    "meta": {
+      "arm": "adapter",
+      "step": 0,
+      "task": "M2",
+      "version": "3.4.2"
+    },
+    "withdrawn": {
+      "cases": [
+        "<p>first\\\nsecond</p>",
+        "<p>A\\\nB\\\nC</p>",
+        "<p><em>em</em>\\\nnext</p>"
+      ],
+      "control": [
+        "<p>no\nbreak</p>",
+        "<p>escaped\\\ntext</p>",
+        "<p><code>x\\y</code></p>",
+        "<p>two<br />\nspaces</p>"
+      ]
+    }
+  },
+  "M2-0-official": {
+    "actual": {
+      "cases": [
+        "<p>first\\\nsecond</p>",
+        "<p>A\\\nB\\\nC</p>",
+        "<p><em>em</em>\\\nnext</p>"
+      ],
+      "control": [
+        "<p>no\nbreak</p>",
+        "<p>escaped\\\ntext</p>",
+        "<p><code>x\\y</code></p>",
+        "<p>two<br />\nspaces</p>"
+      ]
+    },
+    "meta": {
+      "arm": "official",
+      "step": 0,
+      "task": "M2",
+      "version": "3.4.2"
+    }
+  },
+  "M2-0-source": {
+    "actual": {
+      "cases": [
+        "<p>first<br />\nsecond</p>",
+        "<p>A<br />\nB<br />\nC</p>",
+        "<p><em>em</em><br />\nnext</p>"
+      ],
+      "control": [
+        "<p>no\nbreak</p>",
+        "<p>escaped\\\ntext</p>",
+        "<p><code>x\\y</code></p>",
+        "<p>two<br />\nspaces</p>"
+      ]
+    },
+    "meta": {
+      "arm": "source",
+      "changed": "",
+      "conflicts": 0,
+      "source": "e25fd5d2160c7c08ecdbbdc198d1d101be722bc8444e8c1378b61270e7592ae7",
+      "stage": "seed",
+      "step": 0,
+      "task": "M2",
+      "upstream": "249079033d45e0b3d79698ab8881b0e0d3bd30c72c92dede754dba2e7005b3ac",
+      "version": "3.4.2"
+    },
+    "withdrawn": {
+      "cases": [
+        "<p>first\\\nsecond</p>",
+        "<p>A\\\nB\\\nC</p>",
+        "<p><em>em</em>\\\nnext</p>"
+      ],
+      "control": [
+        "<p>no\nbreak</p>",
+        "<p>escaped\\\ntext</p>",
+        "<p><code>x\\y</code></p>",
+        "<p>two<br />\nspaces</p>"
+      ]
+    }
+  },
+  "P1-0-adapter": {
+    "actual": {
+      "cases": [
+        {
+          "html": "<span class=\"p\">{</span><span class=\"nt\">&quot;x&quot;</span><span class=\"p\">:</span> <span class=\"mi\">4</span><span class=\"p\">}</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Name.Tag",
+              "\"x\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "4"
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">]</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "["
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "1"
+            ],
+            [
+              "Token.Punctuation",
+              ","
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "2"
+            ],
+            [
+              "Token.Punctuation",
+              ","
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "3"
+            ],
+            [
+              "Token.Punctuation",
+              "]"
+            ],
+            [
+              "Token.Text",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"p\">{</span> <span class=\"nt\">&quot;a b&quot;</span><span class=\"p\">:</span> <span class=\"p\">{</span><span class=\"nt\">&quot;q&quot;</span><span class=\"p\">:</span> <span class=\"kc\">true</span><span class=\"p\">}</span> <span class=\"p\">}</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Name.Tag",
+              "\"a b\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Name.Tag",
+              "\"q\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Keyword.Constant",
+              "true"
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text",
+              "\n"
+            ]
+          ]
+        }
+      ],
+      "control": [
+        {
+          "html": "<span class=\"n\">v</span> <span class=\"o\">=</span> <span class=\"mi\">2</span>\n",
+          "tokens": [
+            [
+              "Token.Name",
+              "v"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Operator",
+              "="
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "2"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"nt\">a</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"l l-Scalar l-Scalar-Plain\">b</span>\n",
+          "tokens": [
+            [
+              "Token.Name.Tag",
+              "a"
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Scalar.Plain",
+              "b"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        }
+      ]
+    },
+    "meta": {
+      "arm": "adapter",
+      "step": 0,
+      "task": "P1",
+      "version": "2.14.0"
+    },
+    "withdrawn": {
+      "cases": [
+        {
+          "html": "<span class=\"p\">{</span><span class=\"nt\">&quot;x&quot;</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"mi\">4</span><span class=\"p\">}</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Name.Tag",
+              "\"x\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "4"
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"mi\">2</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"mi\">3</span><span class=\"p\">]</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "["
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "1"
+            ],
+            [
+              "Token.Punctuation",
+              ","
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "2"
+            ],
+            [
+              "Token.Punctuation",
+              ","
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "3"
+            ],
+            [
+              "Token.Punctuation",
+              "]"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"p\">{</span><span class=\"w\"> </span><span class=\"nt\">&quot;a b&quot;</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"p\">{</span><span class=\"nt\">&quot;q&quot;</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"kc\">true</span><span class=\"p\">}</span><span class=\"w\"> </span><span class=\"p\">}</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Name.Tag",
+              "\"a b\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Name.Tag",
+              "\"q\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Keyword.Constant",
+              "true"
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        }
+      ],
+      "control": [
+        {
+          "html": "<span class=\"n\">v</span> <span class=\"o\">=</span> <span class=\"mi\">2</span>\n",
+          "tokens": [
+            [
+              "Token.Name",
+              "v"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Operator",
+              "="
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "2"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"nt\">a</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"l l-Scalar l-Scalar-Plain\">b</span>\n",
+          "tokens": [
+            [
+              "Token.Name.Tag",
+              "a"
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Scalar.Plain",
+              "b"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "P1-0-official": {
+    "actual": {
+      "cases": [
+        {
+          "html": "<span class=\"p\">{</span><span class=\"nt\">&quot;x&quot;</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"mi\">4</span><span class=\"p\">}</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Name.Tag",
+              "\"x\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "4"
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"mi\">2</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"mi\">3</span><span class=\"p\">]</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "["
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "1"
+            ],
+            [
+              "Token.Punctuation",
+              ","
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "2"
+            ],
+            [
+              "Token.Punctuation",
+              ","
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "3"
+            ],
+            [
+              "Token.Punctuation",
+              "]"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"p\">{</span><span class=\"w\"> </span><span class=\"nt\">&quot;a b&quot;</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"p\">{</span><span class=\"nt\">&quot;q&quot;</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"kc\">true</span><span class=\"p\">}</span><span class=\"w\"> </span><span class=\"p\">}</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Name.Tag",
+              "\"a b\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Name.Tag",
+              "\"q\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Keyword.Constant",
+              "true"
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        }
+      ],
+      "control": [
+        {
+          "html": "<span class=\"n\">v</span> <span class=\"o\">=</span> <span class=\"mi\">2</span>\n",
+          "tokens": [
+            [
+              "Token.Name",
+              "v"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Operator",
+              "="
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "2"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"nt\">a</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"l l-Scalar l-Scalar-Plain\">b</span>\n",
+          "tokens": [
+            [
+              "Token.Name.Tag",
+              "a"
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Scalar.Plain",
+              "b"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        }
+      ]
+    },
+    "meta": {
+      "arm": "official",
+      "step": 0,
+      "task": "P1",
+      "version": "2.14.0"
+    }
+  },
+  "P1-0-source": {
+    "actual": {
+      "cases": [
+        {
+          "html": "<span class=\"p\">{</span><span class=\"nt\">&quot;x&quot;</span><span class=\"p\">:</span> <span class=\"mi\">4</span><span class=\"p\">}</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Name.Tag",
+              "\"x\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "4"
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">]</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "["
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "1"
+            ],
+            [
+              "Token.Punctuation",
+              ","
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "2"
+            ],
+            [
+              "Token.Punctuation",
+              ","
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "3"
+            ],
+            [
+              "Token.Punctuation",
+              "]"
+            ],
+            [
+              "Token.Text",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"p\">{</span> <span class=\"nt\">&quot;a b&quot;</span><span class=\"p\">:</span> <span class=\"p\">{</span><span class=\"nt\">&quot;q&quot;</span><span class=\"p\">:</span> <span class=\"kc\">true</span><span class=\"p\">}</span> <span class=\"p\">}</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Name.Tag",
+              "\"a b\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Name.Tag",
+              "\"q\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Keyword.Constant",
+              "true"
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text",
+              "\n"
+            ]
+          ]
+        }
+      ],
+      "control": [
+        {
+          "html": "<span class=\"n\">v</span> <span class=\"o\">=</span> <span class=\"mi\">2</span>\n",
+          "tokens": [
+            [
+              "Token.Name",
+              "v"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Operator",
+              "="
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "2"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"nt\">a</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"l l-Scalar l-Scalar-Plain\">b</span>\n",
+          "tokens": [
+            [
+              "Token.Name.Tag",
+              "a"
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Scalar.Plain",
+              "b"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        }
+      ]
+    },
+    "meta": {
+      "arm": "source",
+      "changed": "",
+      "conflicts": 0,
+      "source": "f7f1d0d5fe5e63b754fda8344159d6c48af1e8ac5e49cec3d0a79296a93325bd",
+      "stage": "seed",
+      "step": 0,
+      "task": "P1",
+      "upstream": "9ad08b61e7eb855ffd0ce9f80b871cc122471ce317a1fde26352ce3580513b9b",
+      "version": "2.14.0"
+    },
+    "withdrawn": {
+      "cases": [
+        {
+          "html": "<span class=\"p\">{</span><span class=\"nt\">&quot;x&quot;</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"mi\">4</span><span class=\"p\">}</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Name.Tag",
+              "\"x\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "4"
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"mi\">2</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"mi\">3</span><span class=\"p\">]</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "["
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "1"
+            ],
+            [
+              "Token.Punctuation",
+              ","
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "2"
+            ],
+            [
+              "Token.Punctuation",
+              ","
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "3"
+            ],
+            [
+              "Token.Punctuation",
+              "]"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"p\">{</span><span class=\"w\"> </span><span class=\"nt\">&quot;a b&quot;</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"p\">{</span><span class=\"nt\">&quot;q&quot;</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"kc\">true</span><span class=\"p\">}</span><span class=\"w\"> </span><span class=\"p\">}</span>\n",
+          "tokens": [
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Name.Tag",
+              "\"a b\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Punctuation",
+              "{"
+            ],
+            [
+              "Token.Name.Tag",
+              "\"q\""
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Keyword.Constant",
+              "true"
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Punctuation",
+              "}"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        }
+      ],
+      "control": [
+        {
+          "html": "<span class=\"n\">v</span> <span class=\"o\">=</span> <span class=\"mi\">2</span>\n",
+          "tokens": [
+            [
+              "Token.Name",
+              "v"
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Operator",
+              "="
+            ],
+            [
+              "Token.Text",
+              " "
+            ],
+            [
+              "Token.Literal.Number.Integer",
+              "2"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        },
+        {
+          "html": "<span class=\"nt\">a</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"l l-Scalar l-Scalar-Plain\">b</span>\n",
+          "tokens": [
+            [
+              "Token.Name.Tag",
+              "a"
+            ],
+            [
+              "Token.Punctuation",
+              ":"
+            ],
+            [
+              "Token.Text.Whitespace",
+              " "
+            ],
+            [
+              "Token.Literal.Scalar.Plain",
+              "b"
+            ],
+            [
+              "Token.Text.Whitespace",
+              "\n"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "P2-0-official": {
+    "actual": {
+      "cases": [
+        "HtmlDjangoLexer",
+        "HtmlDjangoLexer",
+        "HtmlDjangoLexer",
+        "HtmlDjangoLexer",
+        "HtmlDjangoLexer",
+        "HtmlDjangoLexer",
+        "XmlDjangoLexer",
+        "XmlDjangoLexer",
+        "CssDjangoLexer",
+        "CssDjangoLexer",
+        "JavascriptDjangoLexer",
+        "JavascriptDjangoLexer",
+        "YamlJinjaLexer",
+        "YamlJinjaLexer",
+        "YamlJinjaLexer",
+        "YamlJinjaLexer"
+      ],
+      "control": [
+        "PythonLexer",
+        "HtmlLexer",
+        "XmlLexer",
+        "unrecognized"
+      ]
+    },
+    "meta": {
+      "arm": "official",
+      "step": 0,
+      "task": "P2",
+      "version": "2.14.0"
+    }
+  },
+  "T1-0-adapter": {
+    "actual": {
+      "cases": [
+        [
+          "+----+----+---------+\n| V1 | V2 | Average |\n+----+----+---------+\n| 2  | 4  |   3.0   |\n+----+----+---------+",
+          "+----+----+---------+\n| V1 | V2 | Average |\n+----+----+---------+\n| 2  | 4  |   3.0   |\n+----+----+---------+"
+        ],
+        [
+          "+----+-----+----+---------+\n| V1 |  V2 | V3 | Average |\n+----+-----+----+---------+\n| -1 | 0.5 | 2  |   0.5   |\n| 7  |  3  | 2  |   4.0   |\n+----+-----+----+---------+",
+          "+----+-----+----+---------+\n| V1 |  V2 | V3 | Average |\n+----+-----+----+---------+\n| -1 | 0.5 | 2  |   0.5   |\n| 7  |  3  | 2  |   4.0   |\n+----+-----+----+---------+"
+        ]
+      ],
+      "control": [
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 1  | x  |\n| 3  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 1  | x  |\n| 3  | 4  |\n+----+----+"
+        ],
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+"
+        ]
+      ]
+    },
+    "meta": {
+      "arm": "adapter",
+      "step": 0,
+      "task": "T1",
+      "version": "3.6.0"
+    },
+    "withdrawn": {
+      "cases": [
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+"
+        ],
+        [
+          "+----+-----+----+\n| V1 |  V2 | V3 |\n+----+-----+----+\n| -1 | 0.5 | 2  |\n| 7  |  3  | 2  |\n+----+-----+----+",
+          "+----+-----+----+\n| V1 |  V2 | V3 |\n+----+-----+----+\n| -1 | 0.5 | 2  |\n| 7  |  3  | 2  |\n+----+-----+----+"
+        ]
+      ],
+      "control": [
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 1  | x  |\n| 3  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 1  | x  |\n| 3  | 4  |\n+----+----+"
+        ],
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+"
+        ]
+      ]
+    }
+  },
+  "T1-0-official": {
+    "actual": {
+      "cases": [
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+"
+        ],
+        [
+          "+----+-----+----+\n| V1 |  V2 | V3 |\n+----+-----+----+\n| -1 | 0.5 | 2  |\n| 7  |  3  | 2  |\n+----+-----+----+",
+          "+----+-----+----+\n| V1 |  V2 | V3 |\n+----+-----+----+\n| -1 | 0.5 | 2  |\n| 7  |  3  | 2  |\n+----+-----+----+"
+        ]
+      ],
+      "control": [
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 1  | x  |\n| 3  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 1  | x  |\n| 3  | 4  |\n+----+----+"
+        ],
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+"
+        ]
+      ]
+    },
+    "meta": {
+      "arm": "official",
+      "step": 0,
+      "task": "T1",
+      "version": "3.6.0"
+    }
+  },
+  "T1-0-source": {
+    "actual": {
+      "cases": [
+        [
+          "+----+----+---------+\n| V1 | V2 | Average |\n+----+----+---------+\n| 2  | 4  |   3.0   |\n+----+----+---------+",
+          "+----+----+---------+\n| V1 | V2 | Average |\n+----+----+---------+\n| 2  | 4  |   3.0   |\n+----+----+---------+"
+        ],
+        [
+          "+----+-----+----+---------+\n| V1 |  V2 | V3 | Average |\n+----+-----+----+---------+\n| -1 | 0.5 | 2  |   0.5   |\n| 7  |  3  | 2  |   4.0   |\n+----+-----+----+---------+",
+          "+----+-----+----+---------+\n| V1 |  V2 | V3 | Average |\n+----+-----+----+---------+\n| -1 | 0.5 | 2  |   0.5   |\n| 7  |  3  | 2  |   4.0   |\n+----+-----+----+---------+"
+        ]
+      ],
+      "control": [
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 1  | x  |\n| 3  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 1  | x  |\n| 3  | 4  |\n+----+----+"
+        ],
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+"
+        ]
+      ]
+    },
+    "meta": {
+      "arm": "source",
+      "changed": "",
+      "conflicts": 0,
+      "source": "f8b708cbab16ecc305014e1fb595a84a694697cbcba85e6834b847bd1e79fd81",
+      "stage": "seed",
+      "step": 0,
+      "task": "T1",
+      "upstream": "5cc567463bb6606acaaa49154a6f4898eb78daebda5d7a8e96aaeca46fe6c0ce",
+      "version": "3.6.0"
+    },
+    "withdrawn": {
+      "cases": [
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+"
+        ],
+        [
+          "+----+-----+----+\n| V1 |  V2 | V3 |\n+----+-----+----+\n| -1 | 0.5 | 2  |\n| 7  |  3  | 2  |\n+----+-----+----+",
+          "+----+-----+----+\n| V1 |  V2 | V3 |\n+----+-----+----+\n| -1 | 0.5 | 2  |\n| 7  |  3  | 2  |\n+----+-----+----+"
+        ]
+      ],
+      "control": [
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 1  | x  |\n| 3  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 1  | x  |\n| 3  | 4  |\n+----+----+"
+        ],
+        [
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+",
+          "+----+----+\n| V1 | V2 |\n+----+----+\n| 2  | 4  |\n+----+----+"
+        ]
+      ]
+    }
+  },
+  "T2-0-official": {
+    "actual": {
+      "cases": [
+        "| Title | Quantity | Price |\n|:------|:--------:|------:|\n| Town  |    22    |   7.5 |",
+        "|     Title | Quantity | Price |\n|----------:|:--------:|:------|\n| Long city |    22    | 7.5   |",
+        "| Title | Quantity | Price |\n|:-----:|:--------:|:-----:|\n|  Town |    22    |  7.5  |"
+      ],
+      "control": [
+        "+-------+----------+-------+\n| Title | Quantity | Price |\n+-------+----------+-------+\n| Town  |    22    |   7.5 |\n+-------+----------+-------+"
+      ]
+    },
+    "meta": {
+      "arm": "official",
+      "step": 0,
+      "task": "T2",
+      "version": "3.6.0"
+    }
+  }
+}

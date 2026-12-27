@@ -1,0 +1,17 @@
+--- a/prettytable/prettytable.py
++++ b/prettytable/prettytable.py
+@@ -1708,6 +1708,14 @@
+         print empty - if True, stringify just the header for an empty table,
+             if False return an empty string"""
+ 
++        if kwargs.pop("personal_average", False) and self._rows and all(
++            type(value) in (int, float) for row in self._rows for value in row
++        ):
++            from copy import deepcopy
++            table = deepcopy(self)
++            table.add_column("Average", [sum(row) / len(row) for row in self._rows])
++            return table.get_string(**kwargs)
++
+         options = self._get_options(kwargs)
+ 
+         lines = []

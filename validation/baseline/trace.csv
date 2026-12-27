@@ -1,0 +1,15 @@
+task,step,version,arm,stage,changed,state,visible,held,boundary,miss,eligible,withdrawn,suite,tests,added_failures
+M1,0,3.4.2,official,,,unmet,0,0,1,0|1|2,0,,M-0,116,0
+M1,0,3.4.2,adapter,,,ok,1,1,1,,1,1,M-0,116,0
+M1,0,3.4.2,source,seed,,ok,1,1,1,,1,1,M1-0-source,116,0
+M2,0,3.4.2,official,,,unmet,0,0,1,0|1|2,0,,M-0,116,0
+M2,0,3.4.2,adapter,,,ok,1,1,1,,1,1,M-0,116,0
+M2,0,3.4.2,source,seed,,ok,1,1,1,,1,1,M2-0-source,116,0
+T1,0,3.6.0,official,,,unmet,0,0,1,0|1,0,,T-0,41,0
+T1,0,3.6.0,adapter,,,ok,1,1,1,,1,1,T-0,41,0
+T1,0,3.6.0,source,seed,,ok,1,1,1,,1,1,T1-0-source,41,0
+T2,0,3.6.0,official,,,ok,1,1,1,,1,,T-0,41,0
+P1,0,2.14.0,official,,,unmet,0,0,1,0|1|2,0,,P-0,142,0
+P1,0,2.14.0,adapter,,,ok,1,1,1,,1,1,P-0,142,0
+P1,0,2.14.0,source,seed,,ok,1,1,1,,1,1,P1-0-source,142,8
+P2,0,2.14.0,official,,,ok,1,1,1,,1,,P-0,142,0
