@@ -1,0 +1,5 @@
+month,total,returned,first,last,url,versions,v4,repeat,cap,selected
+8,4297,100,2023-01-16T21:01:22Z,2023-07-31T21:04:05Z,https://api.github.com/search/issues?q=is%3Apr+is%3Amerged+prettier+%222%22+%223%22+in%3Atitle+merged%3A2023-08-01..2023-08-31&sort=created&order=asc&per_page=100,86,3,0,73,10
+9,1485,100,2023-04-24T07:04:54Z,2023-08-29T18:32:01Z,https://api.github.com/search/issues?q=is%3Apr+is%3Amerged+prettier+%222%22+%223%22+in%3Atitle+merged%3A2023-09-01..2023-09-30&sort=created&order=asc&per_page=100,28,0,0,18,10
+10,387,100,2023-01-16T18:00:38Z,2023-09-04T11:42:04Z,https://api.github.com/search/issues?q=is%3Apr+is%3Amerged+prettier+%222%22+%223%22+in%3Atitle+merged%3A2023-10-01..2023-10-31&sort=created&order=asc&per_page=100,68,0,0,58,10
+11,451,100,2023-01-16T21:05:56Z,2023-11-05T20:08:19Z,https://api.github.com/search/issues?q=is%3Apr+is%3Amerged+prettier+%222%22+%223%22+in%3Atitle+merged%3A2023-11-01..2023-11-30&sort=created&order=asc&per_page=100,67,0,0,57,10
