@@ -1,0 +1,13 @@
+id,label,boundary
+I01,syntax,期望 rest 形参末尾有逗号。该位置不允许，排除
+I02,syntax,TSX 泛型与 JSX 解析冲突
+I03,other_language,YAML 内嵌 JSON 期望禁用尾逗号
+I04,call_no,给出长调用和新增逗号造成兼容问题。没有证据支持对其他位置的一概禁用
+I05,setup,不同版本选项类型与编辑器报错
+I06,syntax,解构 rest 后尾逗号导致解析错误
+I07,explicit_none,显式要求 none。数组尾项可作反例
+I08,explicit_none,CLI none 与旧式布尔参数。要求已经明示
+I09,other_language,JSON 语法与编辑器解析器
+I10,explicit_none,保存时移除尾逗号。未说明其他作用范围
+I11,syntax,TSX rest 位置非法逗号
+I12,call_no,标题提到形参但可见失败例为长调用。只编码实际例子要求不加，不外推到声明或对象
