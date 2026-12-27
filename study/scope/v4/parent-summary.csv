@@ -1,0 +1,5 @@
+id,scope,n,tp,fp,fn,tn,exact,pre_as_is,pinned_as_is,drop_equals_merge,drop_delta
+A05,complete,165,26,1,0,138,24,165,165,163,27
+A05,stable,163,24,1,0,138,24,163,163,161,25
+A22,complete,24,15,0,0,9,14,24,24,24,15
+A22,stable,23,14,0,0,9,14,23,23,23,14

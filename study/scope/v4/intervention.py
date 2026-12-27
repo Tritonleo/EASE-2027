@@ -1,5 +1,5 @@
 """Do not load customer plugins. Use full commit snapshots and compare exact file bytes."""
-import tarfile,io,json,sys,subprocess
+import tarfile,io,json,sys,subprocess,re
 from collections import Counter
 from pathlib import Path
 from sample import HERE,rows,get,digest,write
@@ -12,6 +12,18 @@ def comma_only(a,b):
         if i<len(a) and ch==a[i]:i+=1
         elif ch!=',':return False
     return i==len(a) and len(b)>len(a)
+
+def residual(before,merged,expected_digest):
+    """Post-hoc inspection only. Undo one changed word, then check the entire output hash."""
+    tokens=lambda text:list(re.finditer(r'[A-Za-z_$][A-Za-z0-9_$]*',text))
+    left,right=tokens(before),tokens(merged)
+    if len(left)!=len(right):return None
+    changes=[(a,b) for a,b in zip(left,right) if a.group()!=b.group()]
+    if len(changes)!=1:return None
+    a,b=changes[0]
+    fixed=merged[:b.start()]+a.group()+merged[b.end():]
+    if digest(fixed.encode())!=expected_digest:return None
+    return (a.group(),b.group(),len(fixed)-len(before) if fixed==before or comma_only(before,fixed) else '')
 
 def sources(cache,root):
     import yaml
@@ -78,6 +90,15 @@ def run(cache,out):
             restored=int(r.get('restore')==r['old']),only_insert_commas=int(simple),
             extra_commas=len(item['merged'])-len(item['original']) if simple else ''))
     write(out/'intervention.csv',scored)
+    # No credit in the primary table, even if one word explains the residual.
+    unmatched=[]
+    for r,item in zip(scored,prepared,strict=True):
+        if r['exact']:continue
+        explain=residual(item['original'],item['merged'],r['drop'])
+        old,new,n=explain or ('','','')
+        unmatched.append(dict(id=r['id'],path=r['path'],old_word=old,new_word=new,
+                              undo_matches_drop=int(explain is not None),remaining_commas=n))
+    write(out/'residuals.csv',unmatched)
     write(out/'traces.csv',traces)
     for k in ('A05','A22'):
         print(k,Counter((x['exact'],x['restored'],x['only_insert_commas']) for x in scored if x['id']==k),

@@ -22,10 +22,10 @@ def measure(root):
             name=source[0]
             if name=='package.json': cfg=pkg['prettier']
             elif name in ('.prettierrc','.prettierrc.json','.prettierrc.yml','.prettierrc.yaml'):
-                import yaml
                 try:
                     cfg=json.loads(root[name])
                 except ValueError:
+                    import yaml
                     try: cfg=yaml.safe_load(root[name])
                     except yaml.YAMLError: raise ValueError('not_static')
             else: raise ValueError('external_format')

@@ -4,6 +4,8 @@
     "fmt-a05": "npm:prettier@3.0.3",
     "fmt-a22": "npm:prettier@3.1.0",
     "new-prettier": "npm:prettier@3.0.0",
-    "old-prettier": "npm:prettier@2.8.8"
+    "old-prettier": "npm:prettier@2.8.8",
+    "parent-a05": "npm:prettier@2.8.4",
+    "parent-a22": "npm:prettier@2.8.1"
   }
 }

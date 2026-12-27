@@ -1,6 +1,6 @@
 # 升级后该保留哪种行为？
 
-[V3 旧需求复核与选例对照](v3/README.md) · [V2 四库结果](v2/README.md)
+[V4 同一升级的两个验收时点](v4/README.md) · [V4 查重与后续设计](v4/next.md) · [V3 旧需求复核与选例对照](v3/README.md) · [V2 四库结果](v2/README.md)
 
 [与已有工作的重叠](related.md) · [执行前的诊断计划](diagnostic-plan.md) · [下一轮方案](protocol.md) · [原始观察](observations/)
 
