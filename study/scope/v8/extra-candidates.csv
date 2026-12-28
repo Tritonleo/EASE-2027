@@ -1,0 +1,3 @@
+id,index,sha,parent,date,days,path,order,line,signature,before,after,losses,reason
+P098,262,d836132205fd376ff9c02c414fb0e69cb73a654e,ee7078e63c19f29338d581737453516890f68426,2022-02-28T15:55:45Z,153,packages/circuit-ui/components/ListItemGroup/ListItemGroup.tsx,0,309,26ee69c423c0e59debb65d77a384b3acacbbc0f9149dba5438eec0c72bb43908,0,1,0,candidate
+P076,3,438b2fd512745293ae05a001abd655c7ba5081fc,ee8c805341fecc41f0168b61092c874c2c84651a,2022-04-05T03:59:22Z,122,src/utils/environment.ts,0,21,a9edbe8c6bab17c94c3e76c0c6d8a5f12e2337cd401159305c2c4e6c9f74b342,0,1,0,same_elsewhere
