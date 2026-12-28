@@ -1,0 +1,11 @@
+id,package,lock,version,integrity,state,dts
+P324,typeorm-transactional-cls-hooked,baa09e1938b372cb20691dbf44e2f120cc3000af,0.1.21,sha512-zG5bVvKCAyzedj8TqPnZYaCi9TtAv2kVNmtuZ0GMpyxIHSF6B5RmhAKqUHv3rD7xEhwmaGdMdDc1V77VI9F2Ig==,restored,13
+P330,@opentelemetry/api,f762a7d2f62fd8bf84de662a96ff9d39597a1aae,1.0.3,sha512-puWxACExDe9nxbBB3lOymQFrLYml2dVOrd7USiVRnSbgXE+KwBu+HxFvxrzfqsiSda9IWsXJG1ef7C1O2/GmKQ==,restored,104
+P330,@opentelemetry/resources,f762a7d2f62fd8bf84de662a96ff9d39597a1aae,0.25.0,sha512-O46u53vDBlxCML8O9dIjsRcCC2VT5ri1upwhp02ITobgJ16aVD/iScCo1lPl/x2E7yq9uwzMINENiiYZRFb6XA==,restored,30
+P348,@hookform/resolvers,0834e618899e81aa268d0a28d244019ffcad8742,,,self,0
+P348,react-hook-form,0834e618899e81aa268d0a28d244019ffcad8742,7.15.3,sha512-z30aZoEHkWE8oZvad4OcYSBI0kQua/T5sFGH9tB2HfeykFnP/pGXNap8lDio4/U1yPj2ffpbvRIvqKd/6jjBVA==,restored,90
+P348,yup,0834e618899e81aa268d0a28d244019ffcad8742,0.32.9,sha512-Ci1qN+i2H0XpY7syDQ0k5zKQ/DoxO0LzPg8PAR/X4Mpj6DqaeCoIYEEjDJwhArh3Fa7GWbQQVDZKeXYlSH4JMg==,restored,58
+P348,zod,0834e618899e81aa268d0a28d244019ffcad8742,3.8.2,sha512-kpwVRACazsOhELVt5h4R2pC2OndrqaBK4+z134TWOsnzn7n2uOYnSyvx0QAn410pl28CgVtkSi5ew7e/AgO0oA==,restored,13
+P354,axios,3780dd334b19d086c485b684858763b47b7e8946,0.21.4,sha512-ut5vewkiu8jjGBdqpM44XxjuCjq9LAKeHVmoVfHVzy8eHgxxq8SbAVQNovDA8mVi05kP0Ea/n/UzcSHcTJQfNg==,restored,1
+P355,@wireapp/api-client,93b9539ccdc840ee3cb75dda5658d6e0d6c8a90e,13.4.0,sha512-d3nkSlAtH2d6lZjrHl/idUCz6cZVZqlGjZtuKdwTHxvYE+Ho+oS2inBKZa+n0XX9KwOpkBRXHVri+7Zwk4XWwg==,restored,276
+P355,http-status-codes,93b9539ccdc840ee3cb75dda5658d6e0d6c8a90e,2.1.4,sha512-MZVIsLKGVOVE1KEnldppe6Ij+vmemMuApDfjhVSLzyYP+td0bREEYyAoIw9yFePoBXManCuBqmiNP5FqJS5Xkg==,restored,12
