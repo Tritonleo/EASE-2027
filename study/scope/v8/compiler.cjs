@@ -80,11 +80,15 @@ function analyze(){
     writeFile:()=>{throw Error('emit')},getCanonicalFileName:n=>n,useCaseSensitiveFileNames:()=>true,getNewLine:()=>'\n',
     getSourceFile:(n,target)=>contents.has(norm(n))?ts.createSourceFile(n,contents.get(norm(n)),target,true):undefined
   });
-  const checker=program.getTypeChecker();
+  const checker=req.mode==='boundary'?null:program.getTypeChecker();
   const results={};
   for(const src of program.getSourceFiles()){
     const n=src.fileName;
     if(!n.startsWith('/repo/')||src.isDeclarationFile||!/\.(ts|tsx)$/.test(n))continue;
+    if(!checker){
+      results[n.slice(6)]={syntax:src.parseDiagnostics.length,items:clauses(src).map(clean)};
+      continue;
+    }
     const diag=program.getSemanticDiagnostics(src);
     const symbols=new Map(), positions=new Map();
     const items=clauses(src);
