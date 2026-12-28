@@ -1,0 +1,17 @@
+id,repo,sha,version,files,omitted,compiled,syntax,unresolved,config_errors,bare,none,any,unknown,other,with_reads,group
+P216,lwojcik/sc2pte-panel-frontend,4070eac114b01a06957b567dc413f29cf8254efb,4.3.4,248,0,248,0,0,,1,1,0,0,0,0,unused
+P250,chakany/ryuko,5b4e3c90b4355b54bb38c93b197cfb7b5c28eab2,4.3.4,112,0,112,0,0,,77,0,0,0,0,65,read
+P211,ocean-ds/ocean-web,cdf0b03a10f1ee80d5119320d804d7a6c736ed31,4.3.5,76,0,55,0,0,,1,0,0,0,0,0,unused
+P213,KiwiTalk/KiwiTalk,6895a3cf8e3b40bb673cf996650a9229f715ba1e,4.3.3,73,0,73,0,0,,14,2,0,0,0,8,read
+P209,hummingbird-me/kitsu-web,d6a3afb228bfb07397fd8ee73b86094ee53b267a,4.3.5,59,0,57,0,0,,0,0,0,0,0,0,none
+P218,json429/react-native-vision-camera,91f0fd826bc2e6018f1ac2fb2a21bf598596a321,4.3.5,27,0,27,0,0,,14,0,0,0,0,14,read
+P219,austinbh1003/vision-camera,240f18fc7190a312bece1c2636a1a5095f2100cc,4.3.5,27,0,27,0,0,,14,0,0,0,0,14,read
+P225,max71126/react-native-vision-camera,0e7fcbf5d627aa8f1d6eee791c0ae6a42ff84dfc,4.3.5,27,0,27,0,0,,14,0,0,0,0,14,read
+P228,patricking57/react-native-vision-camera,f82c71e5c2a5eafe1ae6e6d7194c03beb4d7beaf,4.3.5,27,0,27,0,0,,14,0,0,0,0,14,read
+P230,keendev3/react-native-vision-camera,9383074b588ca87e7969f241fc2c8814153db106,4.3.5,27,0,27,0,0,,14,0,0,0,0,14,read
+P241,arunavabasucom/radis-app,e7301d56b86e5c39468ee20bc83bad6f3f93193d,4.3.5,24,0,3,0,0,,0,0,0,0,0,0,none
+P229,Blockception/BC-VSCode-Words,7256863017bdde0ae60ef39b7f2fbc3895a2b8dd,4.3.5,23,0,23,0,0,,0,0,0,0,0,0,none
+P227,lwojcik/bnet-auth-service,f973eb1941f8dbeed563baf3f234eb1c7967584c,4.3.4,21,0,9,0,0,,0,0,0,0,0,0,none
+P239,Calvin-LL/webpack-image-resize-loader,e8424d9a3eda2bfc5238557164f5d0cf487ad5a6,4.3.5,21,0,5,0,0,,1,0,0,0,0,0,unused
+P205,jamesmbourne/aws4-axios,748440cd46b22a74c3c62ebff7dd74780b0160aa,4.3.5,14,0,14,0,0,,8,0,0,0,0,8,read
+P242,Calvin-LL/vue-image-modernizer,454ccbc52da0c6c9c95f78e9ce2cf1d2485e0822,4.3.5,14,0,14,0,0,,1,0,0,0,0,1,read
