@@ -1,0 +1,115 @@
+// Compiler and standard library are pinned. Every client file lives in a read-only virtual map.
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const root=process.argv[2], req=JSON.parse(fs.readFileSync(0,'utf8'));
+const version=req.version;
+if(!/^4\.[3-9]\.\d+$/.test(version))throw Error('version range');
+const alias=version==='4.3.5'?'old-ts':version==='4.4.4'?'next-ts':'ts'+version.replaceAll('.','');
+const ts=require(path.join(root,'node_modules',alias));
+if(ts.version!==version)throw Error('wrong version');
+const key='useUnknownInCatchVariables';
+const printer=ts.createPrinter({removeComments:true,newLine:ts.NewLineKind.LineFeed});
+const hash=v=>crypto.createHash('sha256').update(v).digest('hex');
+const norm=n=>path.posix.resolve('/repo',n);
+function clauses(src){
+  const result=[];
+  function visit(n){
+    if(ts.isCatchClause(n)){
+      const v=n.variableDeclaration;
+      const kind=!v?'none':!ts.isIdentifier(v.name)?'other':!v.type?'bare':
+        v.type.kind===ts.SyntaxKind.AnyKeyword?'any':v.type.kind===ts.SyntaxKind.UnknownKeyword?'unknown':'other';
+      const block=printer.printNode(ts.EmitHint.Unspecified,n.block,src);
+      result.push({order:result.length,line:1+src.getLineAndCharacterOfPosition(n.getStart(src)).line,
+        kind,signature:hash((v?.name.getText(src)||'')+'\n'+block),body:hash(block),
+        end:v?.name.end || 0,node:v});
+    }
+    ts.forEachChild(n,visit);
+  }
+  visit(src);
+  return result;
+}
+const clean=({node,...rest})=>rest;
+function scan(files){
+  const result={};
+  for(const [name,text] of Object.entries(files)){
+    const src=ts.createSourceFile(name,text,ts.ScriptTarget.Latest,true);
+    result[name]={syntax:src.parseDiagnostics.length,items:clauses(src).map(clean)};
+  }
+  return result;
+}
+function analyze(){
+  const contents=new Map();
+  for(const [n,raw] of Object.entries(req.files)){
+    if(norm(n)!=='/repo/'+n)throw Error('bad path');
+    let text=raw;
+    for(const pos of [...(req.insert?.[n]||[])].sort((a,b)=>b-a)){
+      if(pos<=0||pos>text.length)throw Error('invalid insertion');
+      text=text.slice(0,pos)+': any'+text.slice(pos);
+    }
+    contents.set(norm(n),text);
+  }
+  const names=[...contents.keys()];
+  const libdir=path.dirname(ts.getDefaultLibFilePath({}));
+  for(const n of fs.readdirSync(libdir).filter(x=>/^lib(\.[\w.]+)?\.d\.ts$/.test(x)))
+    contents.set('/lib/'+n,fs.readFileSync(path.join(libdir,n),'utf8'));
+  const entries=dir=>{
+    const prefix=norm(dir)+'/';
+    const files=[],directories=new Set();
+    for(const name of names)if(name.startsWith(prefix)){
+      const rest=name.slice(prefix.length);
+      if(rest.includes('/'))directories.add(rest.split('/')[0]);else files.push(rest);
+    }
+    return {files,directories:[...directories]};
+  };
+  const host={
+    useCaseSensitiveFileNames:true,getCurrentDirectory:()=>'/repo',
+    fileExists:n=>contents.has(norm(n)),readFile:n=>contents.get(norm(n)),
+    readDirectory:(p,e,x,i,d)=>ts.matchFiles(p,e,x,i,true,'/repo',d,entries,n=>n,
+       dir=>names.some(n=>n.startsWith(norm(dir)+'/'))),
+    onUnRecoverableConfigFileDiagnostic:()=>{}
+  };
+  const conf=ts.getParsedCommandLineOfConfigFile('/repo/tsconfig.json',{},host);
+  if(!conf)return {status:'bad_config'};
+  const options={...conf.options,noEmit:true,skipLibCheck:true,types:[],typeRoots:[]};
+  const errors=conf.errors.map(x=>x.code);
+  const meta={strict:options.strict===true,local:options[key]===undefined?'unset':String(options[key]),
+     configErrors:errors.join('|'),status:'ok'};
+  if(req.arm==='G')options[key]=false;
+  if(req.arm==='D'||req.arm==='L')delete options[key];
+  const program=ts.createProgram(conf.fileNames,options,{
+    ...host,getDefaultLibFileName:o=>'/lib/'+ts.getDefaultLibFileName(o),getDirectories:n=>entries(n).directories,
+    writeFile:()=>{throw Error('emit')},getCanonicalFileName:n=>n,useCaseSensitiveFileNames:()=>true,getNewLine:()=>'\n',
+    getSourceFile:(n,target)=>contents.has(norm(n))?ts.createSourceFile(n,contents.get(norm(n)),target,true):undefined
+  });
+  const checker=program.getTypeChecker();
+  const results={};
+  for(const src of program.getSourceFiles()){
+    const n=src.fileName;
+    if(!n.startsWith('/repo/')||src.isDeclarationFile||!/\.(ts|tsx)$/.test(n))continue;
+    const diag=program.getSemanticDiagnostics(src);
+    const symbols=new Map(), positions=new Map();
+    const items=clauses(src);
+    for(const a of items){
+      a.type='';a.d2571=[];a.d18046=[];
+      if(!a.node||a.kind==='other')continue;
+      a.type=checker.typeToString(checker.getTypeAtLocation(a.node.name));
+      const sym=checker.getSymbolAtLocation(a.node.name);
+      if(sym)symbols.set(sym,a);
+    }
+    for(const d of diag)if(d.code===2571||d.code===18046)positions.set(d.start,d.code);
+    function visit(n){
+      if(ts.isIdentifier(n)&&positions.has(n.getStart(src))){
+        const row=symbols.get(checker.getSymbolAtLocation(n));
+        if(row){
+          const p=src.getLineAndCharacterOfPosition(n.getStart(src));
+          row['d'+positions.get(n.getStart(src))].push((p.line+1)+':'+(p.character+1));
+        }
+      }
+      ts.forEachChild(n,visit);
+    }
+    if(positions.size)visit(src);
+    results[n.slice(6)]={syntax:src.parseDiagnostics.length,unresolved:diag.filter(x=>[2307,2792,7016].includes(x.code)).length,
+      all:diag.length,items:items.map(clean)};
+  }
+  return {...meta,files:results};
+}
+process.stdout.write(JSON.stringify(req.mode==='scan'?scan(req.files):analyze()));
