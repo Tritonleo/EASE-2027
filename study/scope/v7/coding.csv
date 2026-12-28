@@ -1,0 +1,20 @@
+id,asof_code,current_code,evidence,notes
+U01,unknown,unknown,,自动升级说明
+D01,action,current,D01-3|D01-0,行内赞同启用。临时方案和撤销对应 allowJs。现存描述解释减少显式标注
+D02,action,action,D02-0,仅报告设置 false
+D03,unknown,staged_retrospective,D03-0,现存描述回顾暂时关闭减少升级改动。当下要求以后显式标注或收窄。覆盖率报告不算评审
+D04,unknown,other,D04-0,推荐配置的生成逻辑
+D05,unknown,current,D05-0,适配使用特定编译器的 CI 任务
+D06,unknown,staged_retrospective,D06-0,现存描述回顾给使用者留适应期并调整启用版本。属于工具提供方
+D07,unknown,current,D07-0,启用并修复报错
+D08,unknown,other,D08-0,移除旧检查规则
+D09,unknown,other,D09-0,更新规则文档。无目标选择的评审要求
+D10,unknown,action,D10-0,仅报告添加选项。发布通知不算评审
+E01,unknown,unknown,,自动升级说明
+E02,unknown,unknown,,自动升级说明
+E03,unknown,unknown,,自动升级说明及覆盖率报告
+E04,unknown,unknown,,自动升级说明
+E05,unknown,unknown,,自动升级说明及覆盖率报告
+E06,unknown,unknown,,自动升级说明及覆盖率报告
+E07,unknown,unknown,,自动升级说明
+E08,unknown,unknown,,自动升级说明
