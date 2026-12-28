@@ -1,0 +1,6 @@
+id,arm,package,version,integrity,state,dts
+P443,D,@actions/core,1.5.0,sha512-eDOLH1Nq9zh+PJlYLqEMkS/jLQxhksPNmUGNBHfa4G+tQmnIhzpctxmchETtVGyBOvXgOVVpYuE40+eS4cUnwQ==,restored,4
+P480,D,vscode,,,unresolved_pin,0
+P523,D,child_process,,,unresolved_pin,0
+P523,D,util,,,unresolved_pin,0
+P557,D,lit,,,unresolved_pin,0

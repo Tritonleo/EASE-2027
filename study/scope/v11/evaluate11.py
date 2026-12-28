@@ -14,7 +14,8 @@ def adjudicate(out):
         i=choices[0];applied.add(i)
         r=rules[i]
         assert r['judgment'] in ('','0','1') and r['reason']
-        events[key(x)].append(dict(x,judgment=r['judgment'],action=r['action']))
+        assert r['added_any'] in ('','0','1')
+        events[key(x)].append(dict(x,judgment=r['judgment'],action=r['action'],added_any=r['added_any']))
     assert applied==set(range(len(rules)))
     return events
 
@@ -29,6 +30,8 @@ def labels(out):
              **{name:r[name] for name in RULES if name in r},P_complete=r['P'] if r['unresolved']=='0' else '',
              upgrade=label([x for x in changes if x['step']=='0'],True),day30=label(changes,full[r['id']]),
              first_step=first.get('step',''),elapsed=first.get('elapsed',''),sha=first.get('sha',''),
+             first_any=first.get('added_any',''),
+             ever_any=label([{'judgment':c['added_any']} for c in changes],full[r['id']]),
              actions='|'.join(x['action'] for x in changes)))
     assert len({key(x) for x in result})==len(result)
     assert set(events)<={key(x) for x in result}
@@ -63,9 +66,18 @@ def summarize(group,data,ids):
             overall.append(dict(**meta,**score(data,target,rule),**macro))
     return projects,overall
 
+def aligned(data):
+    chosen=[x for x in data if x['P']=='1']
+    hit=[x for x in chosen if x['day30']=='1']
+    return dict(sites=len(data),chosen=len(chosen),hit=len(hit),
+        changed=sum(x['day30']=='1' for x in data),first_any=sum(x['first_any']=='1' for x in hit),
+        first_unknown=sum(x['first_any']=='' for x in hit),ever_any=sum(x['ever_any']=='1' for x in chosen),
+        ever_unknown=sum(x['ever_any']=='' for x in chosen))
+
 def evaluate(cache,out):
     data=labels(out);ids=[x['id'] for x in rows(out/'windows.csv')]
     grouped=group_sites(data)
+    write(out/'actions.csv',[dict(id=k,**aligned([x for x in data if x['id']==k])) for k in ids]+[dict(id='all',**aligned(data))])
     projects=[];overall=[];sensitivity=[]
     for group,sample in [('sites',data),('signatures',grouped)]:
         p,t=summarize(group,sample,ids)

@@ -20,7 +20,7 @@ def rebuild(cache,stage):
         'predict':[(forecast11,['counts','forecast','details','calls','packages'])],
         'control':[(controls,['controls']),(development,['development'])],
         'observe':[(observed,['windows','settings','edits'])],
-        'score':[(evaluate,['labels','signatures','projects','results','leave-one-out'])]}
+        'score':[(evaluate,['labels','signatures','projects','results','leave-one-out','actions'])]}
     assert stage=='all' or stage in groups
     for group,tasks in groups.items():
         if stage!='all' and stage!=group:continue
