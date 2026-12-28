@@ -95,6 +95,8 @@ function analyze(){
      configErrors:errors.join('|'),status:'ok'};
   if(req.arm==='G')options[key]=false;
   if(req.arm==='D'||req.arm==='L')delete options[key];
+  const audit=req.mode==='emitHashes';
+  if(audit)Object.assign(options,{noEmit:false,noEmitOnError:false});
   const program=ts.createProgram(conf.fileNames,options,{
     ...host,getDefaultLibFileName:o=>'/lib/'+ts.getDefaultLibFileName(o),getDirectories:n=>entries(n).directories,
     writeFile:()=>{throw Error('emit')},getCanonicalFileName:n=>n,useCaseSensitiveFileNames:()=>true,getNewLine:()=>'\n',
@@ -161,6 +163,17 @@ function analyze(){
     if(symbols.size)visit(src);
     results[n.slice(6)]={syntax:src.parseDiagnostics.length,unresolved:diag.filter(x=>[2307,2792,7016].includes(x.code)).length,
       all:diag.length,items:items.map(clean)};
+    if(audit)results[n.slice(6)].messages=diag.map(d=>[d.code,hash(ts.flattenDiagnosticMessageText(d.messageText,'\n'))]);
+  }
+  if(audit){
+    const outputs=Object.create(null);
+    const emission=program.emit(undefined,(name,text,bom)=>{
+      const key=path.posix.relative('/repo',norm(name));
+      if(!key.startsWith('dist/')||!key.endsWith('.js')||key in outputs)throw Error('unexpected JS output');
+      outputs[key]=hash((bom?'\uFEFF':'')+text);
+    });
+    if(emission.emitSkipped||emission.diagnostics.length||!Object.keys(outputs).length)throw Error('incomplete emit');
+    meta.outputs=outputs;
   }
   return {...meta,files:results};
 }

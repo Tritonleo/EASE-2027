@@ -7,7 +7,7 @@ def minimal(rows0,flag):
     eligible={r['edits'] for r in rows0 if r[flag]}
     return {x for x in eligible if not any(set(y)<set(x) for y in eligible)}
 
-def subsets(cache,out):
+def variants(cache):
     d=bare(cache,'P250','window')
     anchor=rows(ROOT/'annotations.csv')[0]
     before,after=anchor['before_sha'],anchor['after_sha']
@@ -39,6 +39,10 @@ def subsets(cache,out):
         return m
     complete=generate([True]*5)
     assert all(complete[n].encode()==raw[final[n]] for n in changes)
+    return generate
+
+def subsets(cache,out):
+    generate=variants(cache)
     def run(bits):
         obj=compile9(cache,'4.4.2',generate(bits),'D')
         items=list(flatten(obj))
