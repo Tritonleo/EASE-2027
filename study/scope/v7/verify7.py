@@ -3,6 +3,8 @@ from validate7 import *
 from snap7 import pair, describe
 from history7 import run as historical
 from replay7 import replay
+from mechanism7 import mechanism
+from expanded7 import expand
 
 def compare(out,names):
     for n in names:
@@ -26,6 +28,13 @@ def verify(cache,out):
     compare(out,['controls','diagnostics','summary'])
     run(cache,out)
     compare(out,['local','catches','units'])
+    supplements(cache,out)
+
+def supplements(cache,out):
+    mechanism(cache,out)
+    compare(out,['scope','ablation'])
+    expand(cache,out)
+    compare(out,['expanded','expanded-sites'])
 
 if __name__=='__main__':
     cache=Path(sys.argv[1])
