@@ -7,7 +7,6 @@ from cohort10 import *
 from history10 import trace_one
 from fingerprint10 import fp
 from pool9 import eligible_title
-from objects import os
 DATES=[(2,'06-01','06-10'),(3,'06-14','06-23'),(4,'06-21','06-30'),(5,'07-01','07-10'),
        (5,'07-11','07-20'),(5,'07-21','07-31'),(5,'08-01','08-10'),(5,'08-11','08-25')]
 

@@ -121,11 +121,11 @@ function analyze(){
     for(const a of items){
       a.type='';a.d2571=[];a.d18046=[];a.uses=0;a.casts=0;a.codes=[];
       a.usage=[];
-      if(req.mode==='calls')a.calls=[];
+      if(req.mode==='calls'||req.mode==='parameters')a.calls=[];
       if(!a.node||a.kind==='other')continue;
       const clause=a.node.parent;
       a.codes=diag.filter(x=>x.start>=clause.getStart(src)&&x.start<clause.end).map(x=>x.code).sort((a,b)=>a-b);
-      if(req.mode==='forecast'){
+      if(req.mode==='forecast'||req.mode==='parameters'){
         const imported=new Set();
         function findImport(node){
           if(ts.isIdentifier(node)){
@@ -155,7 +155,7 @@ function analyze(){
         if(row && n!==row.node.name && (req.mode!=='references'||readKind(n)!=='write')){
           row.uses++;
           row.usage.push(readKind(n));
-          if(req.mode==='calls'&&ts.isCallExpression(n.parent)){
+          if((req.mode==='calls'||req.mode==='parameters')&&ts.isCallExpression(n.parent)){
             const call=n.parent, j=call.arguments.indexOf(n);
             if(j>=0){
               const sig=checker.getResolvedSignature(call);
@@ -165,10 +165,31 @@ function analyze(){
               const file=decl?.getSourceFile()?.fileName;
               const typeKind=!type?'unresolved':type.flags & ts.TypeFlags.Unknown?'unknown':
                 type.flags & ts.TypeFlags.Any?'any':type.flags & ts.TypeFlags.TypeParameter?'generic':'specific';
+              const extra={};
+              if(req.mode==='parameters'){
+                const imported=new Set();
+                const local=file?.startsWith('/repo/')&&!file.includes('/node_modules/');
+                function walkType(t){
+                  if(ts.isIdentifier(t)){
+                    for(let link of checker.getSymbolAtLocation(t)?.declarations||[]){
+                      if(!ts.isImportSpecifier(link)&&!ts.isNamespaceImport(link)&&!ts.isImportClause(link))continue;
+                      while(link&&!ts.isImportDeclaration(link))link=link.parent;
+                      if(link?.moduleSpecifier?.text)imported.add(link.moduleSpecifier.text);
+                    }
+                  }
+                  if(ts.isImportTypeNode(t)&&ts.isLiteralTypeNode(t.argument)&&ts.isStringLiteral(t.argument.literal))
+                    imported.add(t.argument.literal.text);
+                  ts.forEachChild(t,walkType);
+                }
+                if(local&&decl.type)walkType(decl.type);
+                extra.imports=[...imported].sort();
+                extra.local=!!local;
+                extra.callLine=src.getLineAndCharacterOfPosition(n.getStart(src)).line+1;
+              }
               row.calls.push({index:j,kind:typeKind,declared:decl?.type?.getText()?.trim()==='any'?'any':
                 decl?.type?.getText()?.trim()==='unknown'?'unknown':decl?.type?'other':'inferred',
                 file:file?.startsWith('/repo/')?file.slice(6):file?'library':'',
-                line:decl?decl.getSourceFile().getLineAndCharacterOfPosition(decl.getStart()).line+1:''});
+                line:decl?decl.getSourceFile().getLineAndCharacterOfPosition(decl.getStart()).line+1:'',...extra});
             }
           }
           if(ts.isAsExpression(n.parent)||ts.isTypeAssertionExpression(n.parent))row.casts++;
@@ -184,7 +205,7 @@ function analyze(){
     results[n.slice(6)]={syntax:src.parseDiagnostics.length,unresolved:diag.filter(x=>[2307,2792,7016].includes(x.code)).length,
       all:diag.length,items:items.map(clean)};
     if(audit)results[n.slice(6)].messages=diag.map(d=>[d.code,hash(ts.flattenDiagnosticMessageText(d.messageText,'\n'))]);
-    if(req.mode==='forecast'){
+    if(req.mode==='forecast'||req.mode==='parameters'){
       results[n.slice(6)].missing=diag.filter(d=>[2307,2792,7016].includes(d.code))
         .map(d=>src.text.slice(d.start,d.start+d.length).replace(/^['"]|['"]$/g,'')).sort();
     }
