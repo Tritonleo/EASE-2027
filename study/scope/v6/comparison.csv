@@ -1,0 +1,13 @@
+id,opener,group,arm,n,old_matches,merge_matches,changed_at_merge,adopted_at_merge,adopted_later,exact_format,other_edit,missing,censored,no_edit,unscored
+N13,no_association,both_unset,sensitive,6,6,0,0,0,5,0,1,0,0,0,0
+N13,no_association,both_unset,control,3,3,3,0,0,0,0,2,0,0,1,0
+N13,no_association,both_unset,other,1,0,0,0,0,0,1,0,0,0,0,0
+N13,no_association,both_unset,error,0,0,0,0,0,0,0,0,0,0,0,0
+N22,associated_not_merge,previous_es5,sensitive,32,32,0,32,0,0,0,0,32,0,0,0
+N22,associated_not_merge,previous_es5,control,8,8,1,7,0,0,0,1,6,1,0,0
+N22,associated_not_merge,previous_es5,other,0,0,0,0,0,0,0,0,0,0,0,0
+N22,associated_not_merge,previous_es5,error,0,0,0,0,0,0,0,0,0,0,0,0
+N32,no_association,other_value,sensitive,0,0,0,0,0,0,0,0,0,0,0,0
+N32,no_association,other_value,control,12,12,11,1,0,0,0,1,0,0,11,0
+N32,no_association,other_value,other,18,18,11,8,0,0,1,7,0,0,10,0
+N32,no_association,other_value,error,0,0,0,0,0,0,0,0,0,0,0,0

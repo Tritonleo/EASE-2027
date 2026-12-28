@@ -1,0 +1,4 @@
+id,group,old_dep,old_version,old_lock,old_source,old_setting,old_options,old_nested,new_dep,new_version,new_lock,new_source,new_setting,new_options,new_nested,files,unchanged
+N03,new_es5,^2.8.8,2.8.8,package-lock.json,.prettierrc.cjs,unset,e12acdb89236515901b9581b765a2204e723d431b5c19b29701e7afd08457fa4,,^3.2.5,3.2.5,package-lock.json,.prettierrc.cjs,es5,54b3b9cec19fcd48a900db49edb202d23b2a945bc4d958cedfddeb7efb9332d8,,337,333
+N23,config_unknown,2.8.8,2.8.8,package-lock.json,external_format,unknown,,,3.0.0,3.0.0,package-lock.json,external_format,unknown,,,0,0
+N31,config_unknown,^2.8.0,2.8.0,yarn.lock,prettier.config.js,es5,fd4d55579f8a970ab709ea1f3e91caca93476f7c9480d6ffc24d8dca86cb2e38,,^3.3.2,3.3.2,yarn.lock,unknown_option,unknown,,,0,0

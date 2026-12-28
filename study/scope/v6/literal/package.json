@@ -1,0 +1,9 @@
+{
+  "name": "v6-static-options",
+  "private": true,
+  "dependencies": {
+    "@babel/parser": "7.26.10",
+    "fmt-2-8-8": "npm:prettier@2.8.8",
+    "fmt-3-2-5": "npm:prettier@3.2.5"
+  }
+}

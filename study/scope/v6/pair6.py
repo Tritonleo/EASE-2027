@@ -12,14 +12,14 @@ def chosen():
     h={r['id']:r for r in rows(HERE/'history.csv')}
     return [{**r,**h[r['id']]} for r in rows(HERE/'selected.csv') if h[r['id']]['status']=='verified']
 
-def collect(cache,r):
+def collect(cache,r,read_state=state,packets=None):
     k=r['id']
     d=directory(cache,k)
     maps=[tree(d,h) for h in (r['parent'],r['selected'])]
     ids={m[n] for m in maps for n in metadata(m)}
     ensure(d,r['repo'],ids)
     blobs=read(d,ids)
-    (a,ca),(b,cb)=[state(m,blobs) for m in maps]
+    (a,ca),(b,cb)=[read_state(m,blobs) for m in maps]
     group=classify(a,b)
     summary=dict(id=k,group=group,**{'old_'+name:v for name,v in a.items()},
                         **{'new_'+name:v for name,v in b.items()})
@@ -35,7 +35,7 @@ def collect(cache,r):
             paths.append(dict(id=k,path=n,old_oid=oid,merged_oid=maps[1].get(n,''),size=len(raw),
                       sha256=digest(raw),status=why))
             if why=='used':inputs.append([n,raw.decode('utf8')])
-        (cache/(k+'.json')).write_text(json.dumps(dict(id=k,old=a['version'],new=b['version'],
+        ((packets or cache)/(k+'.json')).write_text(json.dumps(dict(id=k,old=a['version'],new=b['version'],
                  before=ca,after=cb,inputs=inputs)),encoding='utf8')
     summary.update(files=len(inputs),unchanged=sum(x['status']=='used' and x['old_oid']==x['merged_oid'] for x in paths))
     return summary,paths

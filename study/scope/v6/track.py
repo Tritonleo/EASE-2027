@@ -16,7 +16,7 @@ def group(x):
     if a==x['new_all']:return 'control'
     return 'sensitive' if int(x['commas']) else 'other'
 
-def run_format(cache,projects,skip):
+def run_format(cache,projects,skip,root=HERE):
     keys=[r['id'] for r in projects if int(r['files'])]
     packets=[]
     for i in (1,2):
@@ -25,7 +25,7 @@ def run_format(cache,projects,skip):
             subprocess.run(['node',str(HERE/'format6.cjs'),str(cache),str(file),*keys],check=True,timeout=1200)
         packets.append(file.read_bytes())
     assert packets[0]==packets[1]
-    manifest=[r for r in rows(HERE/'inputs.csv') if r['status']=='used']
+    manifest=[r for r in rows(root/'inputs.csv') if r['status']=='used']
     output=[]
     for r,x in zip(manifest,json.loads(packets[0]),strict=True):
         assert (r['id'],r['path'],r['old_oid'])==(x['id'],x['path'],x['original'])
@@ -67,7 +67,7 @@ def tools(meta,raw):
 
 def without(cfg):return {k:v for k,v in cfg.items() if k!='trailingComma'}
 
-def project(cache,r,files):
+def project(cache,r,files,read_state=state):
     k=r['id'];d=directory(cache,k)
     times=sequence(d,r)
     chain=[r['parent']]+[h for _,h in times]
@@ -77,11 +77,11 @@ def project(cache,r,files):
     ids={v for m in [m0]+[m for m,_,_ in maps] for v in m.values()}
     ensure(d,r['repo'],ids);raw=read(d,ids)
     assert all(parent[n]==v['original'] and maps[0][1][n]==v['merge'] for n,v in files.items())
-    before,old=state(m0,raw)
+    before,old=read_state(m0,raw)
     last_info=before;last_meta=m0;last_cfg=old
     history=[];out=[];first={};stop='';policy=None;last=None
     for j,((m,src,flags),(t,h)) in enumerate(zip(maps,times,strict=True)):
-        info,cfg=state(m,raw) if m!=last_meta else (last_info,last_cfg)
+        info,cfg=read_state(m,raw) if m!=last_meta else (last_info,last_cfg)
         if not j:
             assert info['options']==r['new_options'] and info['version']==r['new_version']
             initial=cfg

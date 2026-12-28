@@ -1,0 +1,4 @@
+id,group,observed_steps,stop,state,switch_step,primary_paths
+N13,both_unset,17,,observable,,0
+N22,previous_es5,19,version,censored,,0
+N32,other_value,4,,observable,,0
