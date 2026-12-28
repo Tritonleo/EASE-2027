@@ -1,0 +1,11 @@
+{
+  "name": "v6-tools",
+  "private": true,
+  "dependencies": {
+    "fmt-2-7-1": "npm:prettier@2.7.1",
+    "fmt-2-8-7": "npm:prettier@2.8.7",
+    "fmt-2-8-8": "npm:prettier@2.8.8",
+    "fmt-3-0-3": "npm:prettier@3.0.3",
+    "fmt-3-2-5": "npm:prettier@3.2.5"
+  }
+}

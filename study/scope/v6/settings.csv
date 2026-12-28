@@ -1,0 +1,12 @@
+id,commit,status,old_source,new_source,old_setting,new_setting,action,other_equal
+N03,42f15e8691c67fa0465d425c37ab1edddeb58266,verified,external_format,external_format,unknown,unknown,unknown,
+N04,efc3b22a1b8cafc033438c7510f310f42853b2ad,verified,shared,shared,unknown,unknown,unknown,
+N05,ba98c7e939dc86e15f827822a964dffe1b098c54,unverified,.prettierrc,.prettierrc,all,all,same,1
+N13,082f95bc522470d27f86bb80a1cf776be9557757,verified,absent,absent,unset,unset,same,1
+N14,19a9d61f1253887bb87efb6d13d15ac618c8cbe9,unverified,package.json,package.json,none,none,same,1
+N18,0ff2a114298b91dc5e0f5ee497a87e10b748a302,verified,shared,shared,unknown,unknown,unknown,
+N20,bb303ed44e2ba5b800ec4dc4a49043d62ab2830d,verified,shared,shared,unknown,unknown,unknown,
+N22,44f4997f677aa326c3a9e1683b5a281333cafe55,verified,.prettierrc,.prettierrc,es5,es5,same,0
+N23,7d73dab859f3f4bab172ce4ce240383594b74210,verified,external_format,external_format,unknown,unknown,unknown,
+N31,0e42b7c5b097307d5c99cdabf6daa63408ba9c46,verified,external_format,external_format,unknown,unknown,unknown,
+N32,27c9669e91c0c36e4ef9d0f03021eadf7d009a70,verified,.prettierrc,.prettierrc,all,all,same,1

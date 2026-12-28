@@ -1,0 +1,10 @@
+id,group,old_dep,old_version,old_lock,old_source,old_setting,old_options,old_nested,new_dep,new_version,new_lock,new_source,new_setting,new_options,new_nested,files,unchanged
+N03,config_unknown,^2.8.8,2.8.8,package-lock.json,external_format,unknown,,,^3.2.5,3.2.5,package-lock.json,external_format,unknown,,,0,0
+N04,config_unknown,2.8.8,2.8.8,package-lock.json,shared,unknown,,,3.0.0,3.0.0,package-lock.json,shared,unknown,,,0,0
+N13,both_unset,^2.8.7,2.8.7,pnpm-lock.yaml,absent,unset,44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a,,^3.0.3,3.0.3,pnpm-lock.yaml,absent,unset,44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a,,10,10
+N18,config_unknown,^2.8.7,2.8.7,pnpm-lock.yaml,shared,unknown,,,^3.0.0,3.0.0,pnpm-lock.yaml,shared,unknown,,,0,0
+N20,config_unknown,^2.8.8,2.8.8,package-lock.json,shared,unknown,,,^3.1.1,3.1.1,package-lock.json,shared,unknown,,,0,0
+N22,previous_es5,2.7.1,2.7.1,yarn.lock,.prettierrc,es5,be95bab6b6517322fdb29e39047da4dc9ae76110c982e1f01a458932f4bdac64,,3.0.3,3.0.3,yarn.lock,.prettierrc,es5,03f6692abab449ad851635b0e3d9bd88940118df741f3d3906cfdaafdfe72c7e,,40,1
+N23,config_unknown,2.8.8,2.8.8,package-lock.json,external_format,unknown,,,3.0.0,3.0.0,package-lock.json,external_format,unknown,,,0,0
+N31,config_unknown,^2.8.0,2.8.0,yarn.lock,external_format,unknown,,,^3.3.2,3.3.2,yarn.lock,external_format,unknown,,,0,0
+N32,other_value,^2.8.8,2.8.8,yarn.lock,.prettierrc,all,0e153980e96b3bf8ee77b0d92ee7403e4ee93340ee92d22675b03cb284a4c65e,,^3.2.5,3.2.5,yarn.lock,.prettierrc,all,0e153980e96b3bf8ee77b0d92ee7403e4ee93340ee92d22675b03cb284a4c65e,,30,21
