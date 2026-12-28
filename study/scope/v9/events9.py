@@ -98,7 +98,7 @@ def walk(cache,r):
                 days=(seq[step][0]-seq[0][0])//86400,path=x['path'],order=x['order'],line=x['line'],
                 declaration=int(first),read=int(read),uses=x['uses'],usage='|'.join(x['usage']) or 'unused',
                 method=method,origin=x['origin'],source=int(x['inherited']),losses=len(losses),risk=risk,
-                signature=x['signature']))
+                signature=x['signature'],raw=x['rawSig']))
         yield step,h,current,events,overview,stats
         old=current
     assert m==tree(d,chain[-1])

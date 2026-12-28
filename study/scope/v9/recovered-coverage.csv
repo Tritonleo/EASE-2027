@@ -1,0 +1,4 @@
+id,versions,unavailable,syntax,parent,upgrade,moved,weak,unannotated,declarations,reads
+P027,3986,0,0,56,56,13,4,0,48,40
+P019,499,0,0,2,2,0,1,0,0,0
+P079,188,0,0,13,11,0,0,0,1,0

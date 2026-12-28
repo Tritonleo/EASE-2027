@@ -39,7 +39,8 @@ function clauses(src){
       const block=printer.printNode(ts.EmitHint.Unspecified,n.block,src);
       result.push({order:result.length,line:1+src.getLineAndCharacterOfPosition(n.getStart(src)).line,
         kind,signature:hash((v?.name.getText(src)||'')+'\n'+block),body:hash(block),
-        ...contextOf(n,src),end:v?.name.end || 0,node:v});
+        ...contextOf(n,src),...(req.mode==='references'?{rawSig:hash(n.getText(src))}:{}),
+        end:v?.name.end || 0,node:v});
     }
     ts.forEachChild(n,visit);
   }
@@ -104,6 +105,7 @@ function analyze(){
   for(const src of program.getSourceFiles()){
     const n=src.fileName;
     if(!n.startsWith('/repo/')||src.isDeclarationFile||!/\.(ts|tsx)$/.test(n))continue;
+    if(req.focus&&!req.focus.includes(n.slice(6)))continue;
     if(!checker){
       results[n.slice(6)]={syntax:src.parseDiagnostics.length,items:clauses(src).map(clean)};
       continue;
