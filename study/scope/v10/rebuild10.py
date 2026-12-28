@@ -3,6 +3,8 @@ from declarations10 import *
 from history10 import history10
 from observed10 import observed
 from evaluate10 import evaluate10
+from misses10 import probe
+from casts10 import casts
 
 def verify(out,*names):
     for n in names:
@@ -14,7 +16,7 @@ def rebuild(cache,stage):
     out=cache/'replication'
     assert out.resolve()!=V10.resolve()
     out.mkdir(parents=True,exist_ok=True)
-    assert stage in ('all','before','after')
+    assert stage in ('all','before','after','probe','casts')
     if stage in ('all','before'):
         cohort(cache,out,['screen','baseline'])
         verify(out,'selected','screen','baseline','old-uses')
@@ -31,5 +33,11 @@ def rebuild(cache,stage):
         verify(out,'windows','settings','edits')
         evaluate10(out)
         verify(out,'labels','projects','results')
+    if stage in ('all','probe'):
+        probe(cache,out)
+        verify(out,'probe-packages','probe')
+    if stage in ('all','casts'):
+        casts(cache,out)
+        verify(out,'casts')
 
 if __name__=='__main__':rebuild(Path(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else 'all')

@@ -1,5 +1,7 @@
 # 升级后该保留哪种行为？
 
+[V10 升级前选位和两个观察终点](v10/README.md) · [逐位置结果](v10/labels.csv) · [项目集中度与重复代码](v10/results.csv)
+
 [V9 首次读取、局部例外与编译输出](v9/README.md) · [真实改动](v9/actual.md) · [按诊断选位](v9/selective.csv)
 
 [V8 真实新增位置、类型引用和依赖敏感性](v8/README.md) · [V8 补充查重与后续实验](v8/related.md)

@@ -1,0 +1,17 @@
+id,sha,ts,path,line,lock,annotation,casts,codes,unresolved,in_file
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,yup/src/yup.ts,62,parent,0,0,2345,0,2
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,zod/src/zod.ts,70,parent,0,0,2571|2571,0,2
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,yup/src/yup.ts,62,parent,0,1,,0,1
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,zod/src/zod.ts,70,parent,0,1,,0,0
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,yup/src/yup.ts,62,parent,1,0,,0,1
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,zod/src/zod.ts,70,parent,1,0,,0,0
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,yup/src/yup.ts,62,parent,1,1,,0,1
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,zod/src/zod.ts,70,parent,1,1,,0,0
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,yup/src/yup.ts,62,upgrade,0,0,2345,0,2
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,zod/src/zod.ts,70,upgrade,0,0,2571|2571,0,2
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,yup/src/yup.ts,62,upgrade,0,1,,0,1
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,zod/src/zod.ts,70,upgrade,0,1,,0,0
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,yup/src/yup.ts,62,upgrade,1,0,,0,1
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,zod/src/zod.ts,70,upgrade,1,0,,0,0
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,yup/src/yup.ts,62,upgrade,1,1,,0,1
+P348,66182f835ce9937efe60da212056edde472b3eba,4.4.3,zod/src/zod.ts,70,upgrade,1,1,,0,0
