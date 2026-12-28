@@ -5,6 +5,7 @@ from old9 import old,screen
 from history9 import history
 from freeze9 import decide,identify
 from local9 import check_later,dependency,repair
+from factorial9 import subsets
 
 def verify(out,files,p=''):
     for name in files:
@@ -14,7 +15,7 @@ def verify(out,files,p=''):
         print('verified',f,len(a),flush=True)
 
 def run_checks(cache,mode):
-    assert mode in ('frame','selection','scores','main','recovered','controls','delayed','all')
+    assert mode in ('frame','selection','scores','main','recovered','controls','delayed','subsets','all')
     out=cache/'replication'
     out.mkdir(exist_ok=True,parents=True)
     assert out.resolve()!=ROOT.resolve()
@@ -53,5 +54,8 @@ def run_checks(cache,mode):
         dependency(cache,out)
         repair(cache,out)
         verify(out,['dependency','annotations','repair'])
+    if mode in ('all','subsets'):
+        subsets(cache,out)
+        verify(out,['subsets'])
 
 if __name__=='__main__':run_checks(Path(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else 'all')
