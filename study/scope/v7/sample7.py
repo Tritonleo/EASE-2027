@@ -9,7 +9,8 @@ from objects import parallel, git, fetch, tree, ensure, read
 
 SEARCH = dict(U='"typescript" "4.4" in:title merged:2021-08-26..2021-12-31',
               D='"useUnknownInCatchVariables" in:title merged:2021-08-26..2023-12-31')
-CAP = dict(U=8,D=10)
+SEARCH['E']='"typescript" "4.3.5" "4.4.2" in:title merged:2021-08-26..2021-12-31'
+CAP = dict(U=8,D=10,E=8)
 KEY = 'useUnknownInCatchVariables'
 
 def prior():
