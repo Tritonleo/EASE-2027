@@ -1,0 +1,3 @@
+id,index,path,line,decision,evidence
+P036,115,src/popup/store/actions.ts,49,rewrite,原第 48 行的 catch 仍在原 try 之后，块内有修改，前面新增导入后移一行
+P036,115,src/popup/store/actions.ts,73,include,fetchInitialData 里增加完整 try 和第二个具名 catch，前面的原 catch 仍然存在
