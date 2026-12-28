@@ -4,9 +4,9 @@ from forecast10 import old_input
 from fingerprint10 import projects
 from declarations10 import package,resolve,types
 
-def predict(cache,version,inputs):
-    strict=compile9(cache,version,inputs,'D',mode='parameters')
-    glob=compile9(cache,version,inputs,'G',mode='forecast')
+def predict(cache,version,inputs,ambient=None):
+    strict=compile9(cache,version,inputs,'D',mode='parameters',ambient=ambient)
+    glob=compile9(cache,version,inputs,'G',mode='forecast',ambient=ambient)
     assert strict['local']=='unset' and not metrics(strict)['syntax']
     assert set(strict['files'])==set(glob['files'])
     a,b=keyed(strict),keyed(glob)

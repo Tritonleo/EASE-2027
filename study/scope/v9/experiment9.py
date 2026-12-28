@@ -1,8 +1,9 @@
 """Run only after candidate selection and identity checks. Source comparisons are within a snapshot."""
 from freeze9 import *
 
-def compile9(cache,ver,files,arm,ins=None,focus=None,mode='measure'):
+def compile9(cache,ver,files,arm,ins=None,focus=None,mode='measure',ambient=None):
     req=dict(version=ver,files=files,arm=arm,insert=ins,focus=focus,mode=mode)
+    if ambient:req['ambient']=ambient
     v=subprocess.run(['node',str(V8/'compiler.cjs'),str(cache.resolve())],
         input=json.dumps(req).encode(),stdout=subprocess.PIPE,check=True,timeout=280)
     obj=json.loads(v.stdout)

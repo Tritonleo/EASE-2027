@@ -1,0 +1,16 @@
+id,step,path,line,action,judgment,added_any,reason
+P423,9,public/resources/ts/common-defer.ts,42,cast_fallback,1,0,异常文本使用联合类型断言并调整缺省值运算
+P443,0,src/cleanup-mysql.ts,11,guard,1,0,记录清理错误前判断 instanceof Error
+P443,0,src/installer.ts,98,guard,1,0,调用 core.info 时区分 Error.message 和转为文本的其他异常
+P443,0,src/setup-mysql.ts,28,guard,1,0,调用 core.setFailed 前增加类型判断
+P443,23,src/starter.ts,271,formatting,0,0,两次记录和返回值相同。仅引号和语句格式变化
+P452,0,src/classes/portals/Portal.ts,49,as_any,1,0,表达式增加 as any。参数未标注
+P528,1,src/index.ts,287,any,1,1,原处理块保留且捕获参数改为 any
+P529,0,src/scanProcess.ts,130,any,1,1,原处理块保留且捕获参数改为 any
+P551,9,*,*,move,0,0,三个文件的处理块及 try 相同。目录 BANDS 调整为 ABANDS 或 BBANDS
+P558,0,src/lib/tools.ts,79,any,1,1,保留处理块并标注 any
+P558,0,src/parsers/custom.ts,45,guard,1,0,读取脚本的异常堆栈前增加 instanceof Error
+P558,0,src/parsers/custom.ts,64,guard,1,0,写入脚本的异常堆栈前增加 instanceof Error
+P558,0,src/parsers/custom.ts,100,any,1,1,保留处理块并标注 any
+P558,0,src/parsers/number.ts,*,any,1,1,两处处理块保留且捕获参数改为 any
+P558,0,src/parsers/string.ts,*,any,1,1,两处处理块保留且捕获参数改为 any

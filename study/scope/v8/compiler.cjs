@@ -90,6 +90,11 @@ function analyze(){
   const conf=ts.getParsedCommandLineOfConfigFile('/repo/tsconfig.json',{},host);
   if(!conf)return {status:'bad_config'};
   const options={...conf.options,noEmit:true,skipLibCheck:true,types:[],typeRoots:[]};
+  if(req.ambient?.length){
+    if(!req.ambient.every(n=>['node','jest','jasmine','vscode'].includes(n)))throw Error('ambient package');
+    options.types=req.ambient;
+    options.typeRoots=['/repo/node_modules/@types'];
+  }
   const errors=conf.errors.map(x=>x.code);
   const meta={strict:options.strict===true,local:options[key]===undefined?'unset':String(options[key]),
      configErrors:errors.join('|'),status:'ok'};

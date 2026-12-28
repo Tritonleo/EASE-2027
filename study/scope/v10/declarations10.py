@@ -31,8 +31,9 @@ def types(cache,pkg,ver,sri):
     files={};size=0
     with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as t:
         for m in t:
-            if not m.isfile() or not m.name.startswith('package/'):continue
-            n=m.name[8:]
+            if not m.isfile():continue
+            folder,sep,n=m.name.partition('/')
+            if not sep or (folder!='package' and pkg!='@types/'+folder):continue
             if not n.endswith('.d.ts') and n!='package.json':continue
             assert posixpath.normpath(n)==n and not n.startswith('/') and '..' not in n.split('/') and '\\' not in n
             size+=m.size
