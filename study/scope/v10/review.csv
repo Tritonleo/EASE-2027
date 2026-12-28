@@ -1,0 +1,15 @@
+id,step,path,line,action,judgment,reason
+P308,1,src/EzloHub.ts,134,throw,1,保留日志并将返回异常改为抛出
+P324,0,src/main.ts,85,any,1,启动处理添加 any
+P324,0,src/modules/user/app/user.service.ts,26,any,1,事务回滚处理添加 any
+P324,0,src/modules/user/domain/commands/handlers/parse-ranking.handler.ts,57,any_rename,1,变量由 err 改为 error 并加 any 但属性访问仍用旧名
+P324,0,src/shared/repositories/user.repository.ts,20,any_rename,1,removeUser 同一调用和失败返回仍在原行。try 局部变量和 catch 参数一起更名并加 any
+P324,1,src/modules/user/domain/commands/handlers/parse-ranking.handler.ts,57,rename_use,1,属性访问改用新变量名
+P330,0,src/resource.ts,69,guard,1,读取 message 前使用 instanceof Error
+P348,0,computed-types/src/computed-types.ts,37,any,1,调用 parseErrorSchema 的处理块添加 any
+P348,0,yup/src/yup.ts,62,any_remove_cast,1,添加 any 并去掉 ValidationError 断言
+P348,0,zod/src/zod.ts,70,any_remove_cast,1,同一 Zod 校验路径和返回结构。给异常加 any 并去掉 ZodError 断言
+P355,0,src/instance/InstanceController.ts,*,cast,1,32 处相同的 createInternalServerError 调用增加 as Error
+P355,0,src/instance/InstanceService.ts,322,cast,1,访问 response 时断言 AxiosError
+P355,0,src/instance/InstanceService.ts,964,cast,1,访问 code 和 label 时断言 BackendError
+P367,1,assets/js/analytics/analytics.ts,92,alias_cast,1,先断言为 JQuery.jqXHR 再用别名处理异常
