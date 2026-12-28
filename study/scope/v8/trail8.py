@@ -37,7 +37,7 @@ def evaluate(meta,blobs):
 def crossing(before,after):
     return bool(re.fullmatch(r'4\.3\.\d+',before) and re.fullmatch(r'4\.[4-9]\.\d+',after))
 
-def trace(cache,r,fixed=None):
+def trace(cache,r,fixed=None,anchor_ts='4.3.5',since='2021-06-01'):
     k=r['id'];d=bare(cache,k,'window')
     head=target(cache,r,fixed)
     report=dict(id=k,repo=r['repo'],group=r['group'],base=r['sha'],tip=head,tip_time='',after_base='',
@@ -48,7 +48,7 @@ def trace(cache,r,fixed=None):
     if not head:return done('no_head')
     assert re.fullmatch('[0-9a-f]{40}',head)
     if not (d/'refs/study/window').exists():
-        fetch(d,r['repo'],'--shallow-since=2021-06-01T00:00:00Z',head+':refs/study/window')
+        fetch(d,r['repo'],'--shallow-since='+since+'T00:00:00Z',head+':refs/study/window')
     seq=times(d)
     assert seq[-1][1]==head
     report['tip_time']=utc(seq[-1][0])
@@ -74,7 +74,7 @@ def trace(cache,r,fixed=None):
         ensure(d,r['repo'],oids);blobs=read(d,oids)
         for i,meta in part:
             ts,why=evaluate(meta,blobs)
-            if not i:assert ts=='4.3.5'
+            if not i:assert ts==anchor_ts
             audit.append(dict(id=k,index=i,sha=chain[i],utc=utc(seq[i][0]),ts=ts,status=why,
                 package=meta.get('package.json',''),lock='|'.join(meta.get(n,'') for n in LOCKS if n in meta)))
             if BEGIN<=seq[i][0]<END and crossing(before,ts):

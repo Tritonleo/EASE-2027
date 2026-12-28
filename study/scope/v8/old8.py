@@ -39,7 +39,7 @@ def pin(spec,locks):
         return '','conflict'
     return ts,'ok'
 
-def fetch_old(cache,r):
+def fetch_old(cache,r,versions=('4.3.5',)):
     k=r['id'];d=bare(cache,k);sha=r['sha']
     assert re.fullmatch('[0-9a-f]{40}',sha)
     if not (d/'refs/study/base').exists():fetch(d,r['repo'],'--depth=1',sha+':refs/study/base')
@@ -60,7 +60,7 @@ def fetch_old(cache,r):
     ts,state=pin(spec,{n:blobs[m[n]] for n in LOCKS if n in m})
     result.update(spec=spec,version=ts)
     if state!='ok':return dict(result,status=state)
-    if ts!='4.3.5':return dict(result,status='other_ts')
+    if ts not in versions:return dict(result,status='other_ts')
     configs=parse(cache,{m[n]:blobs[m[n]] for n in wanted if isconfig(n)})
     local,strict,setting,_=config_state('tsconfig.json',m,configs)
     result.update(strict=strict,local=local)

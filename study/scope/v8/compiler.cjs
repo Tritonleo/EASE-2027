@@ -10,6 +10,25 @@ const key='useUnknownInCatchVariables';
 const printer=ts.createPrinter({removeComments:true,newLine:ts.NewLineKind.LineFeed});
 const hash=v=>crypto.createHash('sha256').update(v).digest('hex');
 const norm=n=>path.posix.resolve('/repo',n);
+function contextOf(n,src){
+  const start=n.parent.tryBlock;
+  const owners=[];
+  for(let p=n.parent;p;p=p.parent){
+    if(p.name&&(ts.isFunctionLike(p)||ts.isVariableDeclaration(p)||ts.isClassDeclaration(p)
+      ||ts.isPropertyDeclaration(p)||ts.isPropertyAssignment(p))) owners.push(p.name.getText(src));
+  }
+  return {scope:owners.length?hash(owners.join('/')):'',tryHash:hash(printer.printNode(ts.EmitHint.Unspecified,start,src))};
+}
+function readKind(n){
+  const p=n.parent;
+  if(ts.isBinaryExpression(p)&&p.left===n&&p.operatorToken.kind===ts.SyntaxKind.EqualsToken)return 'write';
+  if(ts.isAsExpression(p)||ts.isTypeAssertionExpression(p))return 'cast';
+  if(ts.isTypeOfExpression(p)||(ts.isBinaryExpression(p)&&p.operatorToken.kind===ts.SyntaxKind.InstanceOfKeyword))return 'guard';
+  if((ts.isPropertyAccessExpression(p)||ts.isElementAccessExpression(p))&&p.expression===n)return 'property';
+  if(ts.isVariableDeclaration(p)&&p.initializer===n)return 'alias';
+  if(ts.isCallExpression(p)||ts.isNewExpression(p))return 'call';
+  return 'other';
+}
 function clauses(src){
   const result=[];
   function visit(n){
@@ -20,7 +39,7 @@ function clauses(src){
       const block=printer.printNode(ts.EmitHint.Unspecified,n.block,src);
       result.push({order:result.length,line:1+src.getLineAndCharacterOfPosition(n.getStart(src)).line,
         kind,signature:hash((v?.name.getText(src)||'')+'\n'+block),body:hash(block),
-        end:v?.name.end || 0,node:v});
+        ...contextOf(n,src),end:v?.name.end || 0,node:v});
     }
     ts.forEachChild(n,visit);
   }
@@ -89,24 +108,28 @@ function analyze(){
       results[n.slice(6)]={syntax:src.parseDiagnostics.length,items:clauses(src).map(clean)};
       continue;
     }
-    const diag=program.getSemanticDiagnostics(src);
+    const diag=req.mode==='references'?[]:program.getSemanticDiagnostics(src);
     const symbols=new Map(), positions=new Map();
     const items=clauses(src);
     for(const a of items){
       a.type='';a.d2571=[];a.d18046=[];a.uses=0;a.casts=0;a.codes=[];
+      a.usage=[];
       if(!a.node||a.kind==='other')continue;
       const clause=a.node.parent;
       a.codes=diag.filter(x=>x.start>=clause.getStart(src)&&x.start<clause.end).map(x=>x.code).sort((a,b)=>a-b);
-      a.type=checker.typeToString(checker.getTypeAtLocation(a.node.name));
+      if(req.mode!=='references')a.type=checker.typeToString(checker.getTypeAtLocation(a.node.name));
       const sym=checker.getSymbolAtLocation(a.node.name);
       if(sym)symbols.set(sym,a);
     }
     for(const d of diag)if(d.code===2571||d.code===18046)positions.set(d.start,d.code);
     function visit(n){
       if(ts.isIdentifier(n)){
-        const row=symbols.get(checker.getSymbolAtLocation(n));
-        if(row && n!==row.node.name){
+        const sym=ts.isShorthandPropertyAssignment(n.parent)&&n.parent.name===n
+           ?checker.getShorthandAssignmentValueSymbol(n.parent):checker.getSymbolAtLocation(n);
+        const row=symbols.get(sym);
+        if(row && n!==row.node.name && (req.mode!=='references'||readKind(n)!=='write')){
           row.uses++;
+          row.usage.push(readKind(n));
           if(ts.isAsExpression(n.parent)||ts.isTypeAssertionExpression(n.parent))row.casts++;
         }
         if(row && positions.has(n.getStart(src))){
