@@ -1,0 +1,13 @@
+id,repo,sha,files,omitted,compiled,syntax,unresolved,config_errors,bare,none,any,unknown,other,group
+P098,sumup-oss/circuit-ui,b646d8c6fa298ce253de95f69376a9fe70e29299,330,0,188,0,260,,0,0,0,0,0,unexposed
+P086,two-app/two-app,6611f64e519073b4e50b218374c1860f678c29f0,117,0,117,0,332,,0,0,0,0,0,unexposed
+P079,d-shaun/CrownBot,a3e59112b47b6ef5ab7c3721061183eec7d5c278,91,0,91,0,88,,12,1,0,0,0,exposed
+P099,SAP-archive/cloud-sdk-currency-conversion,6db74a6d359e5ead3db86c1d022693ab12cb2151,65,0,65,0,77,,73,0,0,0,0,exposed
+P091,lint-todo/utils,f45664175324d1b646a1b3321d1ab79df6bdc3c2,22,0,11,0,8,,1,1,0,0,0,exposed
+P075,ar1a/react-supabase-fp,ab56c0675c3e852c6b6fc61a56ae0d2726fad38e,19,0,17,0,59,,0,0,0,0,0,unexposed
+P085,donatj/tabasco,e73bf713b14cd3549986d6a26773900ee556f88c,15,0,15,0,0,,0,0,0,0,0,unexposed
+P076,sepulsa/post-integration-action,e926305128e2bb6396c7a58de41f31edd6f68dca,11,0,8,0,10,,5,0,0,0,0,exposed
+P066,acro5piano/typed-graphqlify,06e31140e85fca3911ef5f7f0047952b983a1f61,9,0,7,0,0,,0,0,0,0,0,unexposed
+P080,sm-adil/portfolio,2d9249c5374d7a99f94dfe890618b7c1dca582b1,9,0,9,0,9,,0,0,0,0,0,unexposed
+P081,salmonella-team/discord-bot-cal,0aa5e9a5fe1d7e9b98466968b63ffd5540bef223,9,0,9,0,28,,0,0,0,0,0,unexposed
+P084,rserafim/nextjs-boilerplate,16f63454c58975bffd7102bbdddf5be406d51f9d,9,0,8,0,8,,0,0,0,0,0,unexposed
