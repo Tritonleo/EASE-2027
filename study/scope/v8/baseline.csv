@@ -1,0 +1,17 @@
+id,repo,sha,files,omitted,compiled,syntax,unresolved,config_errors,bare,none,any,unknown,other,group
+P010,1047361612/vendure-r,c062a773c0eba525bb165484dc839337b5fd0b3e,1130,2,1128,0,2989,,133,0,0,3,0,incomplete
+P012,daya110/vendure,e983e74fe03a17b696e2beb1aace4aa450380a00,1130,2,1128,0,2989,,133,0,0,3,0,incomplete
+P046,zamanhasib/vendure,80e99c68b1fccf78164f54f006e04ed7c8af6c97,1130,2,1128,0,2989,,133,0,0,3,0,incomplete
+P027,City-of-Helsinki/linkedcomponents-ui,c5e249541a8337dc48ce711adbc0703f9f39af32,491,0,335,0,1314,,30,0,0,0,0,exposed
+P019,neet/masto.js,d548448cc2e74428cbed799dbf1e8138a25dab2c,119,0,110,0,10,,1,1,0,0,0,exposed
+P064,adrianclay/shopping-list,00da1c4c09517f81cedce09da8bd973323e09db1,66,0,66,0,99,,0,0,0,0,0,unexposed
+P015,pagopa/io-functions-pushnotifications,a30faea1d1acd2a565a2d111abeafc6266fa3eb9,56,0,34,0,113,,3,0,0,0,0,exposed
+P011,beroba/convex-management,e110c62f00eaa1858455eeefe0077ee6188cf77c,51,0,51,0,129,,0,0,0,0,0,unexposed
+P036,Myzel394/domaincountry,ac989986e7be09707acc4db57a62bd8112a2a888,44,0,44,0,23,,2,4,0,0,0,exposed
+P039,remusao/tldts,a6e7520fa7af710c155a81a8704314aa7a8618e1,32,0,32,0,22,,0,0,0,0,0,unexposed
+P035,huy-vuong/zenme-xie,97d355f3487f0aeaf5005a7b8e7ce26c1101ae6b,29,0,29,0,129,,0,0,0,0,0,unexposed
+P029,lwojcik/sc2pte-panel-backend,077a08483194049746ab41893d480a599ddd9388,24,0,21,0,30,,10,0,0,0,0,exposed
+P037,GariBisht/BRAINJET-QUIZ-PORTAL,bbe8d919e5a1bfeb52a3107181a7a70c6f35743f,17,0,17,0,35,,0,0,0,0,0,unexposed
+P041,dipjyotimetia/WebdriverIO,de68d388466b4bde8c2a5245abae5650ce127c07,16,0,16,0,6,,0,0,0,0,0,unexposed
+P016,ukhsa-collaboration/github-pages-deploy-action,fed20b02dc9134537f7e1f55b621b91d153e138d,15,0,8,0,16,,5,2,0,0,0,exposed
+P040,brandon-reed1/Tabasco,ea61e7ae7df6ff6ca8a271e22c6870cb49b37f53,15,0,15,0,0,,0,0,0,0,0,unexposed
