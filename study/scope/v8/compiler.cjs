@@ -93,24 +93,30 @@ function analyze(){
     const symbols=new Map(), positions=new Map();
     const items=clauses(src);
     for(const a of items){
-      a.type='';a.d2571=[];a.d18046=[];
+      a.type='';a.d2571=[];a.d18046=[];a.uses=0;a.casts=0;a.codes=[];
       if(!a.node||a.kind==='other')continue;
+      const clause=a.node.parent;
+      a.codes=diag.filter(x=>x.start>=clause.getStart(src)&&x.start<clause.end).map(x=>x.code).sort((a,b)=>a-b);
       a.type=checker.typeToString(checker.getTypeAtLocation(a.node.name));
       const sym=checker.getSymbolAtLocation(a.node.name);
       if(sym)symbols.set(sym,a);
     }
     for(const d of diag)if(d.code===2571||d.code===18046)positions.set(d.start,d.code);
     function visit(n){
-      if(ts.isIdentifier(n)&&positions.has(n.getStart(src))){
+      if(ts.isIdentifier(n)){
         const row=symbols.get(checker.getSymbolAtLocation(n));
-        if(row){
+        if(row && n!==row.node.name){
+          row.uses++;
+          if(ts.isAsExpression(n.parent)||ts.isTypeAssertionExpression(n.parent))row.casts++;
+        }
+        if(row && positions.has(n.getStart(src))){
           const p=src.getLineAndCharacterOfPosition(n.getStart(src));
           row['d'+positions.get(n.getStart(src))].push((p.line+1)+':'+(p.character+1));
         }
       }
       ts.forEachChild(n,visit);
     }
-    if(positions.size)visit(src);
+    if(symbols.size)visit(src);
     results[n.slice(6)]={syntax:src.parseDiagnostics.length,unresolved:diag.filter(x=>[2307,2792,7016].includes(x.code)).length,
       all:diag.length,items:items.map(clean)};
   }

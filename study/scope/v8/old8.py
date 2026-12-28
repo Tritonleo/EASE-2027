@@ -1,6 +1,5 @@
 """Only read the searchable pre-release SHA. No default-branch lookup here."""
 from frame8 import *
-from cohort import resolve
 
 LOCKS=('package-lock.json','npm-shrinkwrap.json','yarn.lock','pnpm-lock.yaml')
 

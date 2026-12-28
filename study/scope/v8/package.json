@@ -1,17 +1,15 @@
 {
-  "name": "scope-v7-catch",
+  "name": "scope-v8-real-catches",
   "version": "1.0.0",
   "private": true,
   "dependencies": {
     "next-ts": "npm:typescript@4.4.4",
     "old-ts": "npm:typescript@4.3.5",
-    "ts375": "npm:typescript@3.7.5",
     "ts442": "npm:typescript@4.4.2",
     "ts443": "npm:typescript@4.4.3",
     "ts452": "npm:typescript@4.5.2",
     "ts454": "npm:typescript@4.5.4",
     "ts455": "npm:typescript@4.5.5",
-    "ts462": "npm:typescript@4.6.2",
-    "ts464": "npm:typescript@4.6.4"
+    "ts462": "npm:typescript@4.6.2"
   }
 }

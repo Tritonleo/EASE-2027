@@ -1,0 +1,7 @@
+id,phase,sha,ts,condition,compiled,unresolved,sites,locations,integrity
+P016,parent,21e2299d80155c68672f22f21c5103e0b0f1aef9,4.4.3,original,8,16,5,src/git.ts@66:9|src/git.ts@211:9|src/lib.ts@55:15|src/ssh.ts@49:9|src/worktree.ts@80:9,
+P016,upgrade,460c7b8081eb19c95f7861abef38310b6ffb1f05,4.4.3,original,8,16,0,,
+P076,parent,188016edcfbb7167cd48191375dab75c850e6ab0,4.5.2,original,8,10,5,src/entries/push.ts@22:20|src/entries/teardown.ts@30:20|src/environment.ts@22:12|src/prerelease.ts@20:20|src/release.ts@21:20,
+P076,parent,188016edcfbb7167cd48191375dab75c850e6ab0,4.5.2,with_types,8,10,5,src/entries/push.ts@22:20|src/entries/teardown.ts@30:20|src/environment.ts@22:12|src/prerelease.ts@20:20|src/release.ts@21:20,sha512-1VIvgXxs9WHSjicsRwq8PlR2LR2x6DwsJAaFgzdi0JfJoGSO8mYI/cHJQ+9FbN21aa+DrgNLnwObmyeSC8Rmpg==
+P076,upgrade,62fec880948ed81c288c61d9d211ea2aede42fed,4.5.2,original,8,11,1,src/environment.ts@23:47,
+P076,upgrade,62fec880948ed81c288c61d9d211ea2aede42fed,4.5.2,with_types,8,10,0,,sha512-1VIvgXxs9WHSjicsRwq8PlR2LR2x6DwsJAaFgzdi0JfJoGSO8mYI/cHJQ+9FbN21aa+DrgNLnwObmyeSC8Rmpg==

@@ -1,0 +1,8 @@
+id,repo,group,version,bare_before,same_types,both_zero,default2571,default18046,positions,first,first_type_diff,first_2571_diff,first_any_diff,type_diff,diff2571,either_diff
+P098,sumup-oss/circuit-ui,unexposed,4.4.3,0,1,1,0,0,1,262,1,0,0,1,0,0
+P086,two-app/two-app,unexposed,4.4.2,0,1,1,0,0,0,,,,,0,0,0
+P091,lint-todo/utils,exposed,4.6.2,2,1,1,0,0,0,,,,,0,0,0
+P085,donatj/tabasco,unexposed,4.5.5,0,1,1,0,0,0,,,,,0,0,0
+P076,sepulsa/post-integration-action,exposed,4.5.2,5,1,1,5,0,0,,,,,0,0,0
+P066,acro5piano/typed-graphqlify,unexposed,4.5.2,0,1,1,0,0,0,,,,,0,0,0
+P080,sm-adil/portfolio,unexposed,4.4.2,0,1,1,0,0,0,,,,,0,0,0
