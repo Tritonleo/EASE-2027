@@ -116,6 +116,7 @@ function analyze(){
     for(const a of items){
       a.type='';a.d2571=[];a.d18046=[];a.uses=0;a.casts=0;a.codes=[];
       a.usage=[];
+      if(req.mode==='calls')a.calls=[];
       if(!a.node||a.kind==='other')continue;
       const clause=a.node.parent;
       a.codes=diag.filter(x=>x.start>=clause.getStart(src)&&x.start<clause.end).map(x=>x.code).sort((a,b)=>a-b);
@@ -132,6 +133,22 @@ function analyze(){
         if(row && n!==row.node.name && (req.mode!=='references'||readKind(n)!=='write')){
           row.uses++;
           row.usage.push(readKind(n));
+          if(req.mode==='calls'&&ts.isCallExpression(n.parent)){
+            const call=n.parent, j=call.arguments.indexOf(n);
+            if(j>=0){
+              const sig=checker.getResolvedSignature(call);
+              const param=sig?.parameters[j];
+              const decl=param?.valueDeclaration||param?.declarations?.[0];
+              const type=param&&checker.getTypeOfSymbolAtLocation(param,n);
+              const file=decl?.getSourceFile()?.fileName;
+              const typeKind=!type?'unresolved':type.flags & ts.TypeFlags.Unknown?'unknown':
+                type.flags & ts.TypeFlags.Any?'any':type.flags & ts.TypeFlags.TypeParameter?'generic':'specific';
+              row.calls.push({index:j,kind:typeKind,declared:decl?.type?.getText()?.trim()==='any'?'any':
+                decl?.type?.getText()?.trim()==='unknown'?'unknown':decl?.type?'other':'inferred',
+                file:file?.startsWith('/repo/')?file.slice(6):file?'library':'',
+                line:decl?decl.getSourceFile().getLineAndCharacterOfPosition(decl.getStart()).line+1:''});
+            }
+          }
           if(ts.isAsExpression(n.parent)||ts.isTypeAssertionExpression(n.parent))row.casts++;
         }
         if(row && positions.has(n.getStart(src))){

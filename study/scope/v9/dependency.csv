@@ -1,0 +1,11 @@
+stage,sha,ts,axios,types,ts2571,ts18046,syntax,unresolved,integrity
+upgrade,88f3eaff61a29993a8c36e7ba9d2154908cae0de,4.5.2,0.21.2,without,7,0,0,12,sha512-87otirqUw3e8CzHTMO+/9kh/FSgXt/eVDvipijwDtEuwbkySWZ9SBm6VEubmJ/kLKEoLQV/POhxXFb66bfekfg==
+upgrade,88f3eaff61a29993a8c36e7ba9d2154908cae0de,4.5.2,0.21.2,with,0,0,0,11,sha512-87otirqUw3e8CzHTMO+/9kh/FSgXt/eVDvipijwDtEuwbkySWZ9SBm6VEubmJ/kLKEoLQV/POhxXFb66bfekfg==
+first_touch,c07ad2d1e1b2929f3395a4144d137f140791221b,4.5.2,0.21.2,without,7,0,0,12,sha512-87otirqUw3e8CzHTMO+/9kh/FSgXt/eVDvipijwDtEuwbkySWZ9SBm6VEubmJ/kLKEoLQV/POhxXFb66bfekfg==
+first_touch,c07ad2d1e1b2929f3395a4144d137f140791221b,4.5.2,0.21.2,with,0,0,0,11,sha512-87otirqUw3e8CzHTMO+/9kh/FSgXt/eVDvipijwDtEuwbkySWZ9SBm6VEubmJ/kLKEoLQV/POhxXFb66bfekfg==
+first_touch,c07ad2d1e1b2929f3395a4144d137f140791221b,4.6.3,0.21.2,without,7,0,0,12,sha512-87otirqUw3e8CzHTMO+/9kh/FSgXt/eVDvipijwDtEuwbkySWZ9SBm6VEubmJ/kLKEoLQV/POhxXFb66bfekfg==
+first_touch,c07ad2d1e1b2929f3395a4144d137f140791221b,4.6.3,0.21.2,with,0,0,0,11,sha512-87otirqUw3e8CzHTMO+/9kh/FSgXt/eVDvipijwDtEuwbkySWZ9SBm6VEubmJ/kLKEoLQV/POhxXFb66bfekfg==
+last,89950ad0be8ff8565bd58b27350564a6236ebd5c,4.5.2,1.1.3,without,5,0,0,14,sha512-00tXVRwKx/FZr/IDVFt4C+f9FYairX517WoGCL6dpOntqLkZofjhu43F/Xl44UOpqa+9sLFDrG/XAnFsUYgkDA==
+last,89950ad0be8ff8565bd58b27350564a6236ebd5c,4.5.2,1.1.3,with,0,0,0,12,sha512-00tXVRwKx/FZr/IDVFt4C+f9FYairX517WoGCL6dpOntqLkZofjhu43F/Xl44UOpqa+9sLFDrG/XAnFsUYgkDA==
+last,89950ad0be8ff8565bd58b27350564a6236ebd5c,4.9.3,1.1.3,without,0,1,0,14,sha512-00tXVRwKx/FZr/IDVFt4C+f9FYairX517WoGCL6dpOntqLkZofjhu43F/Xl44UOpqa+9sLFDrG/XAnFsUYgkDA==
+last,89950ad0be8ff8565bd58b27350564a6236ebd5c,4.9.3,1.1.3,with,0,0,0,12,sha512-00tXVRwKx/FZr/IDVFt4C+f9FYairX517WoGCL6dpOntqLkZofjhu43F/Xl44UOpqa+9sLFDrG/XAnFsUYgkDA==
