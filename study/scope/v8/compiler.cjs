@@ -95,8 +95,11 @@ function analyze(){
      configErrors:errors.join('|'),status:'ok'};
   if(req.arm==='G')options[key]=false;
   if(req.arm==='D'||req.arm==='L')delete options[key];
-  const audit=req.mode==='emitHashes';
+  const standard=req.mode==='standardEmit';
+  const audit=req.mode==='emitHashes'||standard;
   if(audit)Object.assign(options,{noEmit:false,noEmitOnError:false});
+  if(standard)Object.assign(options,{outDir:'/repo/dist',sourceMap:false,inlineSourceMap:false,
+    inlineSources:false,incremental:false,composite:false,emitDeclarationOnly:false,declarationMap:false,declaration:false});
   const program=ts.createProgram(conf.fileNames,options,{
     ...host,getDefaultLibFileName:o=>'/lib/'+ts.getDefaultLibFileName(o),getDirectories:n=>entries(n).directories,
     writeFile:()=>{throw Error('emit')},getCanonicalFileName:n=>n,useCaseSensitiveFileNames:()=>true,getNewLine:()=>'\n',
@@ -169,7 +172,8 @@ function analyze(){
     const outputs=Object.create(null);
     const emission=program.emit(undefined,(name,text,bom)=>{
       const key=path.posix.relative('/repo',norm(name));
-      if(!key.startsWith('dist/')||!key.endsWith('.js')||key in outputs)throw Error('unexpected JS output');
+      if(standard&&key.endsWith('.json'))return;
+      if(!key.startsWith('dist/')||!(/\.jsx?$/).test(key)||key in outputs)throw Error('unexpected JS output');
       outputs[key]=hash((bom?'\uFEFF':'')+text);
     });
     if(emission.emitSkipped||emission.diagnostics.length||!Object.keys(outputs).length)throw Error('incomplete emit');

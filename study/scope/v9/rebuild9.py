@@ -7,6 +7,7 @@ from freeze9 import decide,identify
 from local9 import check_later,dependency,repair
 from factorial9 import subsets
 from emit9 import compare
+from selective9 import selective
 
 def verify(out,files,p=''):
     for name in files:
@@ -16,7 +17,7 @@ def verify(out,files,p=''):
         print('verified',f,len(a),flush=True)
 
 def run_checks(cache,mode):
-    assert mode in ('frame','selection','scores','main','recovered','controls','delayed','subsets','emit','all')
+    assert mode in ('frame','selection','scores','main','recovered','controls','delayed','subsets','emit','selective','all')
     out=cache/'replication'
     out.mkdir(exist_ok=True,parents=True)
     assert out.resolve()!=ROOT.resolve()
@@ -61,5 +62,8 @@ def run_checks(cache,mode):
     if mode in ('all','emit'):
         compare(cache,out)
         verify(out,['emit','javascript'])
+    if mode in ('all','selective'):
+        selective(cache,out)
+        verify(out,['selective','selective-arms','omissions'])
 
 if __name__=='__main__':run_checks(Path(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else 'all')

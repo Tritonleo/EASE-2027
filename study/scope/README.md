@@ -1,5 +1,7 @@
 # 升级后该保留哪种行为？
 
+[V9 首次读取、局部例外与编译输出](v9/README.md) · [真实改动](v9/actual.md) · [按诊断选位](v9/selective.csv)
+
 [V8 真实新增位置、类型引用和依赖敏感性](v8/README.md) · [V8 补充查重与后续实验](v8/related.md)
 
 [V7 TypeScript 全局与局部例外及锁版复核](v7/README.md) · [V7 相近研究与后续实验](v7/related.md)
