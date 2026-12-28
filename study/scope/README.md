@@ -1,5 +1,7 @@
 # 升级后该保留哪种行为？
 
+[V6 从包清单和第一父链追踪升级](v6/README.md) · [V6 相关工作与独立验证方案](v6/related.md)
+
 [V5 升级样本和延迟重排](v5/README.md) · [V5 查重与后续设计](v5/next.md) · [V4 同一升级的两个验收时点](v4/README.md) · [V3 旧需求复核与选例对照](v3/README.md) · [V2 四库结果](v2/README.md)
 
 [与已有工作的重叠](related.md) · [执行前的诊断计划](diagnostic-plan.md) · [下一轮方案](protocol.md) · [原始观察](observations/)
