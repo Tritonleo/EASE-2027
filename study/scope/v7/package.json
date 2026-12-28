@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
+    "next-ts": "npm:typescript@4.4.4",
     "old-ts": "npm:typescript@4.3.5",
-    "next-ts": "npm:typescript@4.4.4"
+    "ts375": "npm:typescript@3.7.5",
+    "ts442": "npm:typescript@4.4.2",
+    "ts443": "npm:typescript@4.4.3",
+    "ts454": "npm:typescript@4.5.4",
+    "ts464": "npm:typescript@4.6.4"
   }
 }
