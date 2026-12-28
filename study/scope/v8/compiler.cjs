@@ -125,6 +125,23 @@ function analyze(){
       if(!a.node||a.kind==='other')continue;
       const clause=a.node.parent;
       a.codes=diag.filter(x=>x.start>=clause.getStart(src)&&x.start<clause.end).map(x=>x.code).sort((a,b)=>a-b);
+      if(req.mode==='forecast'){
+        const imported=new Set();
+        function findImport(node){
+          if(ts.isIdentifier(node)){
+            const s=ts.isShorthandPropertyAssignment(node.parent)&&node.parent.name===node
+              ?checker.getShorthandAssignmentValueSymbol(node.parent):checker.getSymbolAtLocation(node);
+            for(let decl of s?.declarations||[]){
+              if(!ts.isImportSpecifier(decl)&&!ts.isNamespaceImport(decl)&&!ts.isImportClause(decl))continue;
+              while(decl&&!ts.isImportDeclaration(decl))decl=decl.parent;
+              if(decl?.moduleSpecifier?.text)imported.add(decl.moduleSpecifier.text);
+            }
+          }
+          ts.forEachChild(node,findImport);
+        }
+        findImport(clause.block);
+        a.imports=[...imported].sort();
+      }
       if(req.mode!=='references')a.type=checker.typeToString(checker.getTypeAtLocation(a.node.name));
       const sym=checker.getSymbolAtLocation(a.node.name);
       if(sym)symbols.set(sym,a);
@@ -167,6 +184,10 @@ function analyze(){
     results[n.slice(6)]={syntax:src.parseDiagnostics.length,unresolved:diag.filter(x=>[2307,2792,7016].includes(x.code)).length,
       all:diag.length,items:items.map(clean)};
     if(audit)results[n.slice(6)].messages=diag.map(d=>[d.code,hash(ts.flattenDiagnosticMessageText(d.messageText,'\n'))]);
+    if(req.mode==='forecast'){
+      results[n.slice(6)].missing=diag.filter(d=>[2307,2792,7016].includes(d.code))
+        .map(d=>src.text.slice(d.start,d.start+d.length).replace(/^['"]|['"]$/g,'')).sort();
+    }
   }
   if(audit){
     const outputs=Object.create(null);
