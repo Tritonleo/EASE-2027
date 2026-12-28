@@ -1,0 +1,9 @@
+{
+  "name": "scope-v7-catch",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "old-ts": "npm:typescript@4.3.5",
+    "next-ts": "npm:typescript@4.4.4"
+  }
+}

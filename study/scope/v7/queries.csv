@@ -1,0 +1,3 @@
+arm,url,total,page,sha256
+U,https://api.github.com/search/issues?q=is%3Apr+is%3Amerged+%22typescript%22+%224.4%22+in%3Atitle+merged%3A2021-08-26..2021-12-31&sort=created&order=asc&per_page=100,130,100,54c3fba1b51ef05d75ba6a9c0d0cfd74f52accb3c1cd9463c5bf7dabe7f33729
+D,https://api.github.com/search/issues?q=is%3Apr+is%3Amerged+%22useUnknownInCatchVariables%22+in%3Atitle+merged%3A2021-08-26..2023-12-31&sort=created&order=asc&per_page=100,36,36,49e1ee6b5ab5cdbe97c8a47334b3db374fcc2e154fcd12760d1806b1d6a45dcf
