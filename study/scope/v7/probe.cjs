@@ -3,8 +3,9 @@ const fs = require('fs'), path = require('path');
 const [root, mode] = process.argv.slice(2);
 const input = JSON.parse(fs.readFileSync(0, 'utf8'));
 const old = require(path.join(root,'node_modules/old-ts'));
-const next = require(path.join(root,'node_modules/next-ts'));
-if (old.version!=='4.3.5'||next.version!=='4.4.4') throw Error('compiler drift');
+const locked={'4.4.2':'ts442','4.4.3':'ts443'};
+const next = require(path.join(root,'node_modules',locked[mode]||'next-ts'));
+if (old.version!=='4.3.5'||next.version!==(locked[mode]?mode:'4.4.4')) throw Error('compiler drift');
 const key='useUnknownInCatchVariables';
 function parse(text) {
   const p=next.parseConfigFileTextToJson('tsconfig.json',text);

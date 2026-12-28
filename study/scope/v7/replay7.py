@@ -29,7 +29,7 @@ def outcome(r):
         old=len(r['old']['positions']),omit=len(a['positions']),off=len(r['off']['positions']),
         on=len(r['on']['positions']),added=len(new),sites='|'.join(new))
 
-def run_files(cache,files,blobs):
+def run_files(cache,files,blobs,mode='run'):
     units={}; keys={}; result=[]
     for f in files:
         for phase in ('old','new'):
@@ -50,7 +50,7 @@ def run_files(cache,files,blobs):
             units[uid]=dict(source=src,tsx=ext=='tsx')
             keys[len(result)-1]=uid
     if units:
-        scores=node(cache,'run',units)
+        scores=node(cache,mode,units)
         for i,uid in keys.items():result[i].update(outcome(scores[uid]))
     return result
 

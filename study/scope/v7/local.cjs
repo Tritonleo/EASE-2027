@@ -60,6 +60,7 @@ function measure(arm) {
     }
     collect(src);
     const diag=prog.getSemanticDiagnostics(src);
+    stat.annotation1196=diag.filter(x=>x.code===1196).length;
     const target=new Set(diag.filter(x=>x.code===2571).map(x=>x.start));
     function locate(n){
       if(ts.isIdentifier(n)&&target.has(n.getStart(src))){
