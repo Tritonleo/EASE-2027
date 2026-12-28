@@ -1,0 +1,14 @@
+id,step,line,status,reason
+P250,18,140,include,新增成员消息处理。删除的旧处理块均为其他操作
+P250,18,90,include,新增验证路由中的请求失败返回。删除的旧处理块没有对应操作
+P250,18,53,move,原 index.ts 第 251 行的服务监听及错误日志移至 web.ts
+P027,4,152,include,新增图片更新操作。删除位置只处理上传
+P027,4,174,move,原 ImageSection.tsx 第 107 行的上传及清理流程迁入
+P027,4,121,include,新增图片表单校验。删除位置只处理上传
+P027,25,*,rewrite,原创建和编辑页面相同的表单校验合并到 EnrolmentForm
+P027,44,*,move,auth 中同名函数从 authenticate.ts 移至 utils.ts
+P027,96,*,uncertain,创建页面四个处理块消失且创建操作钩子新增四处。不能确认新增
+P027,99,*,uncertain,同一提交内大规模整理事件和登记操作等处理器。缺少可靠的一一对应
+P027,100,89,uncertain,旧 ContactPage 含反馈失败处理。拆分后对应关系不明确
+P027,100,152,uncertain,原联系表单拆分时无法排除操作迁移
+P027,177,*,uncertain,选座和计时器处理移出同时新增两个座位预留操作。无法确认新增

@@ -1,0 +1,24 @@
+{
+  "name": "scope-v9-catch-reads",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "next-ts": "npm:typescript@4.4.4",
+    "old-ts": "npm:typescript@4.3.5",
+    "ts432": "npm:typescript@4.3.2",
+    "ts433": "npm:typescript@4.3.3",
+    "ts434": "npm:typescript@4.3.4",
+    "ts442": "npm:typescript@4.4.2",
+    "ts443": "npm:typescript@4.4.3",
+    "ts452": "npm:typescript@4.5.2",
+    "ts453": "npm:typescript@4.5.3",
+    "ts462": "npm:typescript@4.6.2",
+    "ts463": "npm:typescript@4.6.3",
+    "ts464": "npm:typescript@4.6.4",
+    "ts474": "npm:typescript@4.7.4",
+    "ts484": "npm:typescript@4.8.4",
+    "ts493": "npm:typescript@4.9.3",
+    "ts494": "npm:typescript@4.9.4",
+    "ts495": "npm:typescript@4.9.5"
+  }
+}
