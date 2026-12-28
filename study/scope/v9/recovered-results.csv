@@ -1,0 +1,4 @@
+id,repo,stratum,old_bare,old_types_equal,old_codes_equal,positions,new,read,type_diffs,code_diffs,direct_diffs,A_step,A_days,A_type_diff,A_code_diff,B_step,B_days,B_type_diff,B_code_diff
+P027,City-of-Helsinki/linkedcomponents-ui,recovered,54,1,1,15,15,11,15,0,0,2,14,1,0,2,14,1,0
+P019,neet/masto.js,recovered,2,1,1,0,0,0,0,0,0,,,,,,,,
+P079,d-shaun/CrownBot,recovered,13,1,1,1,1,0,1,0,0,24,14,1,0,,,,

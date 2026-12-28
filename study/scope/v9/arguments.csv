@@ -1,0 +1,7 @@
+id,step,path,source_line,ts,sha,index,kind,declared,file,line
+P213,228,frontend/src/app/login/content/device-register.tsx,34,4.8.4,6927378483ef24ee430ca025a90b0515a5720bc7,0,unknown,unknown,frontend/src/app/login/content/device-register.tsx,14
+P213,228,frontend/src/app/login/content/login.tsx,33,4.8.4,6927378483ef24ee430ca025a90b0515a5720bc7,0,unknown,unknown,frontend/src/app/login/content/login.tsx,11
+P213,228,frontend/src/app/login/content/passcode.tsx,36,4.8.4,6927378483ef24ee430ca025a90b0515a5720bc7,0,unknown,unknown,frontend/src/app/login/content/passcode.tsx,13
+P218,65,src/Camera.tsx,252,4.4.3,d0f4c0abb417942bbd8e072f7d186e3c60c09179,0,unknown,other,src/CameraError.ts,191
+P218,113,src/Camera.tsx,217,4.4.3,13977e1e0c956c79a5f05d5f20a7c9b5e455e5c2,0,unknown,other,src/CameraError.ts,191
+P218,113,src/Camera.tsx,245,4.4.3,13977e1e0c956c79a5f05d5f20a7c9b5e455e5c2,0,unknown,other,src/CameraError.ts,191

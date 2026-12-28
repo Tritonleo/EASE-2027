@@ -1,0 +1,16 @@
+id,step,sha,days,path,order,line,declaration,read,first_A,first_B,usage,condition,ts,uses,source,G_type,G_codes,G_direct,L_type,L_codes,L_direct,D_type,D_codes,D_direct,actual_type,actual_codes,actual_direct,type_diff,code_diff,target_diff
+P250,18,4d65386c9cf90f90fe152aa744a6ce49ea49e2d7,51,src/listeners/member/add.ts,0,140,1,0,1,0,unused,fixed,4.4.2,0,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P250,18,4d65386c9cf90f90fe152aa744a6ce49ea49e2d7,51,src/routes/verify.ts,0,90,1,0,0,0,unused,fixed,4.4.2,0,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P250,18,4d65386c9cf90f90fe152aa744a6ce49ea49e2d7,51,src/listeners/member/add.ts,0,140,1,0,1,0,unused,locked,4.4.3,0,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P250,18,4d65386c9cf90f90fe152aa744a6ce49ea49e2d7,51,src/routes/verify.ts,0,90,1,0,0,0,unused,locked,4.4.3,0,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P213,228,6927378483ef24ee430ca025a90b0515a5720bc7,296,frontend/src/app/login/content/device-register.tsx,0,34,1,1,1,1,call,fixed,4.5.3,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P213,228,6927378483ef24ee430ca025a90b0515a5720bc7,296,frontend/src/app/login/content/login.tsx,0,33,1,1,0,0,call,fixed,4.5.3,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P213,228,6927378483ef24ee430ca025a90b0515a5720bc7,296,frontend/src/app/login/content/passcode.tsx,0,36,1,1,0,0,call,fixed,4.5.3,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P213,228,6927378483ef24ee430ca025a90b0515a5720bc7,296,frontend/src/app/login/content/device-register.tsx,0,34,1,1,1,1,call,locked,4.8.4,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P213,228,6927378483ef24ee430ca025a90b0515a5720bc7,296,frontend/src/app/login/content/login.tsx,0,33,1,1,0,0,call,locked,4.8.4,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P213,228,6927378483ef24ee430ca025a90b0515a5720bc7,296,frontend/src/app/login/content/passcode.tsx,0,36,1,1,0,0,call,locked,4.8.4,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P209,205,87ce3d9d4e96dde2cf15540da2e559543b5ee2c6,63,src/graphql/urql-exchanges/auth.ts,0,63,1,1,1,1,guard,fixed,4.4.2,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P209,205,87ce3d9d4e96dde2cf15540da2e559543b5ee2c6,63,src/graphql/urql-exchanges/auth.ts,0,63,1,1,1,1,guard,locked,4.4.4,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P218,65,d0f4c0abb417942bbd8e072f7d186e3c60c09179,98,src/Camera.tsx,5,252,1,1,1,1,call,both,4.4.3,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P218,113,13977e1e0c956c79a5f05d5f20a7c9b5e455e5c2,180,src/Camera.tsx,3,217,1,1,0,0,call,both,4.4.3,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
+P218,113,13977e1e0c956c79a5f05d5f20a7c9b5e455e5c2,180,src/Camera.tsx,4,245,1,1,0,0,call,both,4.4.3,1,0,any,,0,unknown,,0,unknown,,0,unknown,,0,1,0,0
