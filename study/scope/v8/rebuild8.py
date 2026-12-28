@@ -4,6 +4,7 @@ from extra8 import extension
 from freeze8 import freeze
 from context8 import context
 from controls8 import confirm
+from watch8 import study
 
 def check(out,names,prefix=''):
     for n in names:
@@ -13,7 +14,7 @@ def check(out,names,prefix=''):
         print('verified',f,len(a),flush=True)
 
 def rebuild(cache,mode):
-    assert mode in ('all','outcomes','scores','checks','context','frame','controls')
+    assert mode in ('all','outcomes','scores','checks','context','frame','controls','later')
     out=cache/'rebuild'
     out.mkdir(exist_ok=True,parents=True)
     assert out.resolve()!=HERE.resolve()
@@ -46,6 +47,9 @@ def rebuild(cache,mode):
     if mode in ('all','checks','controls'):
         confirm(cache,out)
         check(out,['controls'])
+    if mode in ('all','checks','later'):
+        study(cache,out)
+        check(out,['later'])
 
 if __name__=='__main__':
     rebuild(Path(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else 'all')

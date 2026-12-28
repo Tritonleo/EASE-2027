@@ -1,0 +1,11 @@
+id,origin,path,first_line,index,sha,days,before,after,old_order,new_order,old_line,line,left,right,status
+P036,44,src/utils/popup/isResistingFingerprinting.ts,9,147,08c6172a4e61235ea21bae78da058c5e9b63f088,77,49f2f10e838b69b72d6d4234d155c37abf671f17,c1dcae0ac649b2f6811580416681faa2bf7845e5,0,0,9,9,1,1,exact
+P036,56,src/apis/fetchDomainInformation.ts,67,100,89f900f219edfa35cd67778f1de7c1b4c463c2b8,30,4d6a34011a0748b40636d6a03739d9cd7a0ca005,e5a4f07858eb3d03c4d17fdb83f77a2d064feb31,0,0,67,70,1,1,exact
+P036,56,src/apis/fetchDomainInformation.ts,67,103,791b9273887ae748d4b7a635c396f4b5d87ab628,30,e5a4f07858eb3d03c4d17fdb83f77a2d064feb31,8cf6123368c469819eb80abfe3c193dcc0235e51,0,0,70,70,1,1,exact
+P036,56,src/apis/fetchDomainInformation.ts,67,159,2ad5bd9710d7f0c92002afbb1bc0c886c08e6330,76,8cf6123368c469819eb80abfe3c193dcc0235e51,fd5a4b8d02ce1a76cef5fe1dc41507c51dfe7be3,0,0,70,70,1,1,exact
+P036,56,src/apis/fetchExtraDomainInformation.ts,37,97,4436eb5c14a642bbe84817a4dcfcdd2142393b7d,28,b103c35ce165e49ea884d78d40f16fdd6d32f6ce,cc50775a8a3861745a1149a59765a631adf4bcc2,0,0,37,37,1,1,exact
+P036,56,src/apis/fetchExtraDomainInformation.ts,37,147,08c6172a4e61235ea21bae78da058c5e9b63f088,71,cc50775a8a3861745a1149a59765a631adf4bcc2,a62de8859b65cbf17b0928df586ce306e60dd559,0,0,37,37,1,1,exact
+P036,115,src/popup/store/actions.ts,73,116,a2c649bf52caf70c50d691630a987106d9266ff6,0,4f1c5f0c8f24f952c749a72d045d442105b3c576,9ed3b2141515e7411c4430040be1230f0ffe2acf,2,-1,73,,3,2,uncertain
+P098,262,packages/circuit-ui/components/ListItemGroup/ListItemGroup.tsx,309,320,e3991dd0f9499d2b3caf5a54ec7dab411e43b550,65,f7c0a9cef19e241babe81d37baaf1afe98a84704,b5de61e9246c5e04004b5ea063a42b0ccda736d1,0,0,309,308,1,1,exact
+P098,262,packages/circuit-ui/components/ListItemGroup/ListItemGroup.tsx,309,352,6542455e756419c71aa54dc0d1dcb7dedb82511d,105,b5de61e9246c5e04004b5ea063a42b0ccda736d1,a035b6e23e28b62b50058cea4107d7f8a23bec81,0,0,308,309,1,1,exact
+P098,262,packages/circuit-ui/components/ListItemGroup/ListItemGroup.tsx,309,360,4eaab3b25dfdc3d4a376aa1954e493fdef533c74,114,a035b6e23e28b62b50058cea4107d7f8a23bec81,822058d8aa3b705700e51296e7b44aee1ab72284,0,0,309,309,1,1,exact

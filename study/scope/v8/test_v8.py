@@ -128,5 +128,20 @@ class Tests(unittest.TestCase):
         self.assertEqual(row('context',phase='upgrade',id='P076',condition='original')['sites'],'1')
         self.assertFalse(any(x['bad_syntax']!='0' or x['unavailable']!='0' for x in both('coverage')))
 
+    def test_positive_and_negative(self):
+        self.assertEqual(len(table('controls')),70)
+        for r in table('controls'):
+            self.assertEqual(r['old_type'],'any')
+            self.assertEqual(int(r['ts2571']),int(r['example']=='direct' and r['arm']=='L'))
+
+    def test_followup(self):
+        self.assertEqual(Counter(r['status'] for r in table('later')),dict(exact=9,uncertain=1))
+        self.assertEqual(row('later',status='uncertain')['origin'],'115')
+        self.assertEqual(row('later',status='uncertain')['index'],'116')
+        known={(x['id'],x['index'],x['path'],x['line']) for x in both('positions')}
+        for r in table('later'):
+            self.assertIn((r['id'],r['origin'],r['path'],r['first_line']),known)
+            self.assertGreater(int(r['index']),int(r['origin']))
+
 if __name__=='__main__':
     unittest.main()
