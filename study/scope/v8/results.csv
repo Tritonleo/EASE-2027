@@ -1,0 +1,9 @@
+id,repo,group,version,bare_before,same_types,both_zero,default2571,default18046,positions,first,first_type_diff,first_2571_diff,first_any_diff,type_diff,diff2571,either_diff
+P064,adrianclay/shopping-list,unexposed,4.4.2,0,1,1,0,0,0,,,,,0,0,0
+P036,Myzel394/domaincountry,exposed,4.4.2,2,1,1,0,0,6,44,1,0,0,6,0,0
+P039,remusao/tldts,unexposed,4.4.2,0,1,1,0,0,0,,,,,0,0,0
+P035,huy-vuong/zenme-xie,unexposed,4.4.2,0,1,1,0,0,0,,,,,0,0,0
+P029,lwojcik/sc2pte-panel-backend,exposed,4.4.2,10,1,1,0,0,0,,,,,0,0,0
+P037,GariBisht/BRAINJET-QUIZ-PORTAL,unexposed,4.4.2,0,1,1,0,0,0,,,,,0,0,0
+P016,ukhsa-collaboration/github-pages-deploy-action,exposed,4.4.3,5,1,1,5,0,0,,,,,0,0,0
+P040,brandon-reed1/Tabasco,unexposed,4.5.5,0,1,1,0,0,0,,,,,0,0,0
