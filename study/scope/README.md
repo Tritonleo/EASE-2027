@@ -1,5 +1,7 @@
 # 升级后该保留哪种行为？
 
+[V11 直接导入、形参和返回类型](v11/README.md) · [逐项目结果](v11/projects.csv) · [方法查重](v11/related.md)
+
 [V10 升级前选位和两个观察终点](v10/README.md) · [逐位置结果](v10/labels.csv) · [项目集中度与重复代码](v10/results.csv)
 
 [V9 首次读取、局部例外与编译输出](v9/README.md) · [真实改动](v9/actual.md) · [按诊断选位](v9/selective.csv)

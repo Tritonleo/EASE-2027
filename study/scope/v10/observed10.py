@@ -2,12 +2,12 @@
 from forecast10 import *
 DAY=86400
 
-def horizon(d,r):
+def horizon(d,r,days=30):
     seq=times(d)
     i=[h for _,h in seq].index(r['upgrade'])
     assert seq[i-1][1]==r['parent'] and not int(r['reversals'])
     start=seq[i][0]
-    return [(t,h) for t,h in seq[i:] if t<=start+30*DAY],int(seq[-1][0]>=start+30*DAY)
+    return [(t,h) for t,h in seq[i:] if t<=start+days*DAY],int(seq[-1][0]>=start+days*DAY)
 
 def tree_index(cache,r,d,initial,delta):
     keys={(posixpath.splitext(n)[1],h) for n,h in initial.items() if source8(n)}
@@ -40,9 +40,9 @@ def clauses(index,m):
 def changed(a,b):
     return b is None or (a['kind'],a['signature'])!=(b['kind'],b['signature'])
 
-def track(cache,r,sites):
+def track(cache,r,sites,days=30):
     k=r['id'];d=bare(cache,k,'window')
-    seq,full=horizon(d,r)
+    seq,full=horizon(d,r,days)
     chain=[r['parent']]+[h for _,h in seq]
     delta=diffs(d,chain);m=tree(d,r['parent'])
     index=tree_index(cache,r,d,m,delta)

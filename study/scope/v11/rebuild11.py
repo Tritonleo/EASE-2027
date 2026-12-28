@@ -3,6 +3,9 @@ from controls11 import *
 from observed10 import observed
 from evaluate11 import evaluate
 from ambient11 import ambient11
+from later11 import later11
+from node11 import node11
+from return11 import output_types
 
 def verify(out,*names):
     for name in names:
@@ -22,7 +25,10 @@ def rebuild(cache,stage):
         'control':[(controls,['controls']),(development,['development'])],
         'observe':[(observed,['windows','settings','edits'])],
         'ambient':[(ambient11,['ambient-packages','ambient'])],
-        'score':[(evaluate,['labels','signatures','projects','results','leave-one-out','actions'])]}
+        'node':[(node11,['node-roots','node-sites'])],
+        'returns':[(output_types,['return-types'])],
+        'score':[(evaluate,['labels','signatures','projects','results','leave-one-out','actions'])],
+        'later':[(later11,['long-windows','long-edits','long-settings','cross-version'])]}
     assert stage=='all' or stage in groups
     for group,tasks in groups.items():
         if stage!='all' and stage!=group:continue

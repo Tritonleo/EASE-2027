@@ -33,7 +33,9 @@ def types(cache,pkg,ver,sri):
         for m in t:
             if not m.isfile():continue
             folder,sep,n=m.name.partition('/')
-            if not sep or (folder!='package' and pkg!='@types/'+folder):continue
+            # Historical DefinitelyTyped tarballs may prefix entries with e.g. "node v14.17/".
+            base=re.sub(r' v\d+(?:\.\d+){0,2}$','',folder)
+            if not sep or (folder!='package' and pkg!='@types/'+base):continue
             if not n.endswith('.d.ts') and n!='package.json':continue
             assert posixpath.normpath(n)==n and not n.startswith('/') and '..' not in n.split('/') and '\\' not in n
             size+=m.size

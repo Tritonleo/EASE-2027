@@ -141,4 +141,49 @@ class Tests(unittest.TestCase):
             self.assertEqual(sum(x[k] for k in ('tp','fp','fn','tn','unknown')),x['n'])
         self.assertEqual(len(data('leave-one-out')),4*len(ids))
 
+    def test_held_out(self):
+        self.assertEqual(len(data('forecast')),98)
+        self.assertEqual(total(data('counts'),'calls'),44)
+        self.assertEqual(total(data('counts'),'parameter_pkgs'),0)
+        self.assertEqual(total(data('counts'),'changes'),0)
+        self.assertEqual([x['id'] for x in data('forecast') if x['D']!=x['R']],['P443'])
+        self.assertEqual(total(data('windows'),'followup'),302)
+        self.assertEqual([x['id'] for x in data('windows') if x['full']=='0'],['P523'])
+        r=next(x for x in data('results') if x['group']=='sites' and x['target']=='day30' and x['rule']=='P')
+        self.assertEqual(tuple(int(r[k]) for k in ('tp','fp','fn','tn','unknown')),(11,3,4,78,2))
+
+    def test_action_distinction(self):
+        f=[x for x in data('labels') if x['P']=='1' and x['day30']=='1']
+        self.assertEqual(len(f),11)
+        self.assertEqual(Counter(x['actions'] for x in f),dict(guard=5,any=5,as_any=1))
+        self.assertEqual(total(f,'first_any'),5)
+        self.assertEqual(next(x for x in f if x['actions']=='as_any')['first_any'],'0')
+
+    def test_ambient(self):
+        self.assertEqual(total(data('ambient'),'unknown_before'),21)
+        self.assertEqual(total(data('ambient'),'unknown_after'),1)
+        self.assertTrue(all(x['before']==x['after'] for x in data('ambient')))
+        self.assertEqual(len(data('node-sites')),98)
+        self.assertEqual(sum(x['state']=='restored' for x in data('node-roots')),13)
+        changed=[x for x in data('node-sites') if x['before']!=x['after']]
+        self.assertEqual([(x['id'],x['strict']) for x in changed],[('P558','2322')]*3)
+
+    def test_later(self):
+        self.assertEqual(total(data('long-windows'),'full'),3)
+        self.assertEqual(len(data('cross-version')),4)
+        self.assertEqual({x['strict'] for x in data('cross-version')},{'2571'})
+        self.assertEqual(len({x['signature'] for x in data('cross-version')}),1)
+        self.assertEqual([x['id'] for x in data('long-edits') if int(x['elapsed'])>30*86400],['P557'])
+
+    def test_return_types(self):
+        records=data('return-types')
+        self.assertEqual(len(records),36)
+        for r in records:
+            if r['method']=='write':
+                active=r['result_type']=='Uint8Array' or (r['result_type']=='Buffer' and r['ambient']=='1')
+                self.assertEqual(int(r['selected']),int(active))
+                self.assertEqual(r['strict'],'2322' if active else '')
+            else:
+                self.assertEqual(int(r['selected']),int(not r['path'].endswith('/custom.ts')))
+
 if __name__=='__main__':unittest.main()
