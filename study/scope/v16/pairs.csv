@@ -1,0 +1,5 @@
+case,call,A,S,H,A_payload,S_payload,H_payload,same_message,callback_diff,message
+no-entry,createHub,rejected,fulfilled,fulfilled,Error,Error,Error,1,1,FileResolver failed - no demo-hub hub entry in config file ./fixture.json
+no-file,createHub,rejected,fulfilled,fulfilled,Error,Error,Error,1,1,"Unable to read config file ./fixture.json due to error Error: ENOENT: no such file or directory, open '<run>\fixture.json'"
+invalid-json,createHub,rejected,fulfilled,fulfilled,Error,Error,Error,1,1,Unable to read config file ./fixture.json due to error SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+valid-record,resolver,resolver-demo-hub,resolver-demo-hub,resolver-demo-hub,record,record,record,1,0,

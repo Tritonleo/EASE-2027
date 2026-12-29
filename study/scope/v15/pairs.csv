@@ -1,0 +1,25 @@
+id,case,group,exit_diff,output_diff,error_diff,prefix_only,stderr_diff,A_eq_S,A_eq_bundle,S_eq_parent,A_errors,S_errors
+P622,workflow-keys,workflow,0,0,0,,0,1,1,1,[],[]
+P622,map,success,0,0,0,,0,1,1,1,[],[]
+P622,missing-map,catch,0,0,1,Error,0,0,1,1,"[""Error: Input required and not supplied: map""]","[""Input required and not supplied: map""]"
+P622,invalid-map-json,catch,0,0,1,SyntaxError,0,0,1,1,"[""SyntaxError: Unexpected end of JSON input""]","[""Unexpected end of JSON input""]"
+P622,multi-key,catch,0,0,1,Error,0,0,1,1,"[""Error: Invalid element in json. Only one attribute is allowed""]","[""Invalid element in json. Only one attribute is allowed""]"
+P622,non-array,catch,0,0,1,TypeError,0,0,1,1,"[""TypeError: elems is not iterable""]","[""elems is not iterable""]"
+P622,missing-secrets,catch,0,0,1,Error,0,0,1,1,"[""Error: Input required and not supplied: secrets""]","[""Input required and not supplied: secrets""]"
+P622,invalid-secrets-json,catch,0,0,1,SyntaxError,0,0,1,1,"[""SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)""]","[""Expected property name or '}' in JSON at position 1 (line 1 column 2)""]"
+P622,unknown-operation,bypass,0,0,0,,0,1,1,1,"[""Invalid operation bad. Only keys or map are accepted.""]","[""Invalid operation bad. Only keys or map are accepted.""]"
+P622,throw-error,injected,0,0,1,Error,0,0,,,"[""Error: probe""]","[""probe""]"
+P622,throw-string,injected,0,0,1,,0,0,,,"[""probe""]","[""""]"
+P622,throw-number,injected,0,0,1,,0,0,,,"[""17""]","[""""]"
+P622,throw-object,injected,0,0,1,,0,0,,,"[""[object Object]""]","[""probe""]"
+P622,throw-null,injected,0,0,1,,1,0,,,"[""null""]",[]
+P743,workflow-patch,workflow,0,0,0,,0,1,1,1,[],[]
+P743,suffix,success,0,0,0,,0,1,1,1,[],[]
+P743,missing-version,catch,0,0,1,Error,0,0,1,1,"[""Error: Input required and not supplied: version""]","[""Input required and not supplied: version""]"
+P743,unknown-increment,bypass,0,0,0,,0,1,1,1,"[""increment type needs to be one of  major,minor,patch""]","[""increment type needs to be one of  major,minor,patch""]"
+P743,missing-component,bypass,0,0,0,,0,1,1,1,"[""version 1 doesn't contain patch component""]","[""version 1 doesn't contain patch component""]"
+P743,throw-error,injected,0,0,1,Error,0,0,,,"[""Error: probe""]","[""probe""]"
+P743,throw-string,injected,0,0,1,,0,0,,,"[""probe""]","[""""]"
+P743,throw-number,injected,0,0,1,,0,0,,,"[""17""]","[""""]"
+P743,throw-object,injected,0,0,1,,0,0,,,"[""[object Object]""]","[""probe""]"
+P743,throw-null,injected,0,0,1,,1,0,,,"[""null""]",[]

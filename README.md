@@ -12,22 +12,26 @@
 |---|---|---|
 | 定位哪些位置 | [V10](study/scope/v10/README.md)、[V11](study/scope/v11/README.md)、[V12](study/scope/v12/README.md) 共 291 处旧位置，271 处能判断 30 天结果。93 处可判定候选中，89 处改过 | 20 处结局未知。两个项目贡献 59 个命中 |
 | 维护者怎样改 | 89 个命中里，18 处首次给捕获参数加了 `any` | 按位置计算为 20.2%，按命中项目等权为 39.1%。实际选择不能代替正确性判断 |
-| 相同诊断遗漏了什么 | [V12 同提交回放](study/scope/v12/alternatives.md)里，9 组的诊断摘要相同，42 处中有 30 处参数类型不同 | 7 组仍有未解析模块，两个 JS 差异来自同一模板，运行时差异待验证 |
+| 相同诊断遗漏了什么 | [V12 同提交回放](study/scope/v12/alternatives.md)里，9 组的诊断摘要相同，42 处中有 30 处参数类型不同 | 7 组仍有未解析模块，两个 JS 差异来自同一模板 |
+| 错误文本会变吗 | [V15](study/scope/v15/README.md) 重跑 P622、P743 的真实入口。14 组无注入输入中，7 组仅差错误类型前缀，退出码与输出命令均相同 | 两库共用模板。另有 10 组人工异常探针，单列报告 |
+| 调用者会走不同分支吗 | [V16](study/scope/v16/README.md) 重跑 P308。两种修法均为零诊断，声明一致。读取空对象时，开发者版进入失败回调，加 any 并保留旧返回语句的版本把 Error 交给成功回调 | 从 V10 已知修改中定向选取的一个案例，未计入 V12。输入为本地构造，不能推断生产故障率 |
 
 ## 优先工作
 
-1. 复核 P622 与 P743 在捕获 Error 和非 Error 值时的实际表现，区分真实代码与构造输入。
+1. 独立复核 [P308 的调用者与结果](study/scope/v16/pairs.csv)，分别判断保留旧行为、满足公开返回类型和复现开发者改法。继续查找独立项目时先固定纳入规则。
 2. 独立复核误选、漏选、弱对应和成批修改。保留未改位置和无法判定的记录。
 3. 在读取[补查候选](paper/topics/inventory.csv)的后续实现前，先确认升级父的分母并冻结比较基线。旧快照中的 68 处只用于评估工作量。
 4. 汇总依赖恢复、时间窗口和项目集中度对结论的影响。当前处于补实验阶段。
 
 ## 本地核验
 
-在仓库根目录执行以下命令。两项检查只读本地记录。
+在仓库根目录执行以下命令。下列检查只读本地记录。完整动态复现见 [V15](study/scope/v15/README.md) 和 [V16](study/scope/v16/README.md)。
 
 ~~~powershell
 py -3.12 -B -S -X utf8 paper/topics/compare.py --check
 py -3.12 -B -S -X utf8 paper/topics/test_compare.py
+py -3.12 -B -S -X utf8 study/scope/v15/test_v15.py
+py -3.12 -B -S -X utf8 study/scope/v16/test_v16.py
 ~~~
 
 [短文征稿](https://conf.researchr.org/track/ease-2027/ease-2027-short-papers-and-emerging-results) · [官方日程](https://conf.researchr.org/dates/ease-2027)　摘要截止 2027 年 2 月 22 日，全文截止 3 月 1 日，均为 AoE。六页包含参考文献。公开开发记录与双匿名评审材料分开维护。

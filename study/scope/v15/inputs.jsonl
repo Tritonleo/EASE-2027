@@ -1,0 +1,24 @@
+{"case": "workflow-keys", "group": "workflow", "id": "P622", "inputs": {"map": "[\n  {\"preffix-dev-var1\":\"var1\"},\n  {\"preffix-dev-var2\":\"var2\"}\n]\n", "operation": "keys"}, "probe": ""}
+{"case": "map", "group": "success", "id": "P622", "inputs": {"map": "[{\"demo\":\"shown\"}]", "operation": "map", "secrets": "{\"demo\":\"synthetic\"}"}, "probe": ""}
+{"case": "missing-map", "group": "catch", "id": "P622", "inputs": {"operation": "keys"}, "probe": ""}
+{"case": "invalid-map-json", "group": "catch", "id": "P622", "inputs": {"map": "[", "operation": "keys"}, "probe": ""}
+{"case": "multi-key", "group": "catch", "id": "P622", "inputs": {"map": "[{\"a\":\"a\",\"b\":\"b\"}]", "operation": "keys"}, "probe": ""}
+{"case": "non-array", "group": "catch", "id": "P622", "inputs": {"map": "{}", "operation": "keys"}, "probe": ""}
+{"case": "missing-secrets", "group": "catch", "id": "P622", "inputs": {"map": "[{\"demo\":\"shown\"}]", "operation": "map"}, "probe": ""}
+{"case": "invalid-secrets-json", "group": "catch", "id": "P622", "inputs": {"map": "[{\"demo\":\"shown\"}]", "operation": "map", "secrets": "{"}, "probe": ""}
+{"case": "unknown-operation", "group": "bypass", "id": "P622", "inputs": {"map": "[]", "operation": "bad"}, "probe": ""}
+{"case": "throw-error", "group": "injected", "id": "P622", "inputs": {"map": "[\n  {\"preffix-dev-var1\":\"var1\"},\n  {\"preffix-dev-var2\":\"var2\"}\n]\n", "operation": "keys"}, "probe": "new Error('probe')"}
+{"case": "throw-string", "group": "injected", "id": "P622", "inputs": {"map": "[\n  {\"preffix-dev-var1\":\"var1\"},\n  {\"preffix-dev-var2\":\"var2\"}\n]\n", "operation": "keys"}, "probe": "'probe'"}
+{"case": "throw-number", "group": "injected", "id": "P622", "inputs": {"map": "[\n  {\"preffix-dev-var1\":\"var1\"},\n  {\"preffix-dev-var2\":\"var2\"}\n]\n", "operation": "keys"}, "probe": "17"}
+{"case": "throw-object", "group": "injected", "id": "P622", "inputs": {"map": "[\n  {\"preffix-dev-var1\":\"var1\"},\n  {\"preffix-dev-var2\":\"var2\"}\n]\n", "operation": "keys"}, "probe": "({message:'probe'})"}
+{"case": "throw-null", "group": "injected", "id": "P622", "inputs": {"map": "[\n  {\"preffix-dev-var1\":\"var1\"},\n  {\"preffix-dev-var2\":\"var2\"}\n]\n", "operation": "keys"}, "probe": "null"}
+{"case": "workflow-patch", "group": "workflow", "id": "P743", "inputs": {"increment": "1", "increment_type": "patch", "version": "1.2.3"}, "probe": ""}
+{"case": "suffix", "group": "success", "id": "P743", "inputs": {"increment": "1", "increment_type": "major", "version": "1.2.3-rc1"}, "probe": ""}
+{"case": "missing-version", "group": "catch", "id": "P743", "inputs": {"increment": "1", "increment_type": "patch"}, "probe": ""}
+{"case": "unknown-increment", "group": "bypass", "id": "P743", "inputs": {"increment": "1", "increment_type": "bad", "version": "1.2.3"}, "probe": ""}
+{"case": "missing-component", "group": "bypass", "id": "P743", "inputs": {"increment": "1", "increment_type": "patch", "version": "1"}, "probe": ""}
+{"case": "throw-error", "group": "injected", "id": "P743", "inputs": {"increment": "1", "increment_type": "patch", "version": "1.2.3"}, "probe": "new Error('probe')"}
+{"case": "throw-string", "group": "injected", "id": "P743", "inputs": {"increment": "1", "increment_type": "patch", "version": "1.2.3"}, "probe": "'probe'"}
+{"case": "throw-number", "group": "injected", "id": "P743", "inputs": {"increment": "1", "increment_type": "patch", "version": "1.2.3"}, "probe": "17"}
+{"case": "throw-object", "group": "injected", "id": "P743", "inputs": {"increment": "1", "increment_type": "patch", "version": "1.2.3"}, "probe": "({message:'probe'})"}
+{"case": "throw-null", "group": "injected", "id": "P743", "inputs": {"increment": "1", "increment_type": "patch", "version": "1.2.3"}, "probe": "null"}

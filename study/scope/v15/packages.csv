@@ -1,0 +1,13 @@
+id,package,version,url,integrity
+P622,@actions/core,1.9.1,https://registry.npmjs.org/@actions/core/-/core-1.9.1.tgz,sha512-5ad+U2YGrmmiw6du20AQW5XuWo7UKN2052FjSV7MX+Wfjf8sCqcsZe62NfgHys4QI4/Y+vQvLKYL8jWtA1ZBTA==
+P622,@actions/http-client,2.0.1,https://registry.npmjs.org/@actions/http-client/-/http-client-2.0.1.tgz,sha512-PIXiMVtz6VvyaRsGY268qvj57hXQEpsYogYOu2nrQhlf+XCGmZstmuZBbAybUl1nQGnvS1k1eEsQ69ZoD7xlSw==
+P622,tunnel,0.0.6,https://registry.npmjs.org/tunnel/-/tunnel-0.0.6.tgz,sha512-1h/Lnq9yajKY2PEbBadPXj3VxsDDu844OnaAo52UVmIzIvwwtBPIuNvkjuzBlTWpfJyUbG3ez0KSBibQkj4ojg==
+P622,uuid,8.3.2,https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz,sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==
+P622,@types/node,15.12.2,https://registry.npmjs.org/@types/node/-/node-15.12.2.tgz,sha512-zjQ69G564OCIWIOHSXyQEEDpdpGl+G348RAKY0XXy9Z5kU9Vzv1GMNnkar/ZJ8dzXB3COzD9Mo9NtRZ4xfgUww==
+P622,typescript,4.7.4,https://registry.npmjs.org/typescript/-/typescript-4.7.4.tgz,sha512-C0WQT0gezHuw6AdY1M2jxUO83Rjf0HP7Sk1DtXj6j1EwkQNZrHAg2XPWlq62oqEhYvONq5pkC2Y9oPljWToLmQ==
+P743,@actions/core,1.9.1,https://registry.npmjs.org/@actions/core/-/core-1.9.1.tgz,sha512-5ad+U2YGrmmiw6du20AQW5XuWo7UKN2052FjSV7MX+Wfjf8sCqcsZe62NfgHys4QI4/Y+vQvLKYL8jWtA1ZBTA==
+P743,@actions/http-client,2.0.1,https://registry.npmjs.org/@actions/http-client/-/http-client-2.0.1.tgz,sha512-PIXiMVtz6VvyaRsGY268qvj57hXQEpsYogYOu2nrQhlf+XCGmZstmuZBbAybUl1nQGnvS1k1eEsQ69ZoD7xlSw==
+P743,tunnel,0.0.6,https://registry.npmjs.org/tunnel/-/tunnel-0.0.6.tgz,sha512-1h/Lnq9yajKY2PEbBadPXj3VxsDDu844OnaAo52UVmIzIvwwtBPIuNvkjuzBlTWpfJyUbG3ez0KSBibQkj4ojg==
+P743,uuid,8.3.2,https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz,sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==
+P743,@types/node,14.17.11,https://registry.npmjs.org/@types/node/-/node-14.17.11.tgz,sha512-n2OQ+0Bz6WEsUjrvcHD1xZ8K+Kgo4cn9/w94s1bJS690QMUWfJPW/m7CCb7gPkA1fcYwL2UpjXP/rq/Eo41m6w==
+P743,typescript,4.7.4,https://registry.npmjs.org/typescript/-/typescript-4.7.4.tgz,sha512-C0WQT0gezHuw6AdY1M2jxUO83Rjf0HP7Sk1DtXj6j1EwkQNZrHAg2XPWlq62oqEhYvONq5pkC2Y9oPljWToLmQ==

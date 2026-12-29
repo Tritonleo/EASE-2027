@@ -1,0 +1,1 @@
+{"arch": "x64", "flags": ["--permission", "--no-global-search-paths", "--unhandled-rejections=strict"], "node": "v26.13.1", "permissions": {"addons": false, "child": false, "ffi": false, "fs.write": false, "net": false, "worker": false}, "platform": "win32", "python": "3.12.10", "tsc": "4.7.4"}

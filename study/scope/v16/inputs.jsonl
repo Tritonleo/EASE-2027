@@ -1,0 +1,4 @@
+{"call": "createHub", "case": "no-entry", "fixture": "{}"}
+{"call": "createHub", "case": "no-file", "fixture": null}
+{"call": "createHub", "case": "invalid-json", "fixture": "{"}
+{"call": "resolver", "case": "valid-record", "fixture": "{\"demo-hub\":{\"user\":\"sample\",\"token\":\"unused\"}}"}
