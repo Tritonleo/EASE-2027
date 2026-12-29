@@ -1,0 +1,21 @@
+site,step,decision,reason
+L022,43,same,新增内层处理块。原 getAllFiles 外层处理块和绑定均未改变
+L033,15,removed,readLocality 移除了 JSON.parse 的 try catch。之后的 Promise.catch 用于请求失败
+L041,41,edit,Sensor.read 仍处理传感器读取失败。改用地址并记录错误状态后重新抛出
+L042,41,removed,Sensor.processData 改为直接返回数值。原绑定消失。剩下的处理块属于 read
+L035,48,edit,保留搜索本地传感器的警告。删除 remoteEnabled 条件下的赋值
+L043,200,edit,提示信息从字符串断言改为 instanceof Error 和 String 转换
+L043,577,edit,原错误提示内容外包一层 escapeHtml
+L045,51,edit,保留原来的日志和分支。将直接抛出字符串改为构造 Error 后抛出
+L049,113,unknown,固定升级编译器无法无语法错误地解析新文件。停止后续对应
+L061,1,edit,日志属性访问由失效的旧名 err 改成当前绑定 error
+L063,82,edit,环境检测失败的调试日志调整为内联判断。删除局部提前返回
+L063,85,same,EnvDetector 被移到 detectors 目录。try 与异常处理块均相同
+L065,28,edit,yupResolver 增加对 e.inner 的检查。缺少时重新抛出
+L064,93,edit,在 computedTypesResolver 增加 isValidationError 类型判断并重新抛出其他异常
+L066,93,edit,zodResolver 改为先判断 isZodError 再生成嵌套错误。其他异常重新抛出
+L064,112,edit,处理块调用由 toNestError 改成 toNestErrors
+L065,112,edit,处理块调用由 toNestError 改成 toNestErrors
+L066,112,edit,处理块调用由 toNestError 改成 toNestErrors
+L067,72,edit,登录控制器处理认证码错误时增加单独分支。其余保留原有失败处理
+L099,72,edit,登录服务中仍处理原有 AxiosError。新增认证码错误时发送验证码的分支

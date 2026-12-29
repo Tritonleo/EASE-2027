@@ -66,6 +66,9 @@ def trace13(cache,r,anchors):
     units=tree_index(cache,r,d,m,delta)
     old=clauses(units,m)
     alive={};starts=[];visits=[];events=[]
+    fixes={(x['site'],int(x['step'])):x for x in rows(V13/'recover.csv')
+           if x['site'] in {a['site'] for a in anchors}}
+    used=set()
     def activate(index,cur):
         t,h=seq[index]
         for x in anchors:
@@ -92,12 +95,20 @@ def trace13(cache,r,anchors):
             for j,(x,t0) in sorted(alive.items()):
                 a=old[j]
                 dest,method=reverse.get(j,(None,'lost'))
+                token=x['site'],step
+                if token in fixes:
+                    fix=fixes[token]
+                    assert method=='lost' and j in lost
+                    dest,=[p for p in added if p[0]==a['path'] and str(cur[p]['line'])==fix['line']]
+                    assert cur[dest]['oid']==fix['oid'] and fix['reason']
+                    method='reviewed'
+                    used.add(token)
                 b=cur.get(dest)
                 if b and not b['syntax'] and b['kind']==x['binding']:
                     assert dest not in carry
                     carry[dest]=(x,t0)
                 if method=='unchanged':continue
-                flag=changed(a,b) or a['path']!=b['path'] or method=='weak' or b.get('syntax',0)
+                flag=changed(a,b) or a['path']!=b['path'] or method in ('weak','reviewed') or b.get('syntax',0)
                 meta=dict(site=x['site'],id=r['id'],step=step,previous=seq[step-1][1],sha=h,
                     age=t-t0,year=int(t-t0<=YEAR),after30=int(t-seq[0][0]>30*DAY),method=method)
                 visits.append(dict(**meta,path=a['path'],old=a['line'],new=b['line'] if b else '',
@@ -108,6 +119,7 @@ def trace13(cache,r,anchors):
             old=cur
         activate(step,old)
     assert m==tree(d,chain[-1]) and len(starts)==len(anchors)
+    assert used==set(fixes)
     report=dict(id=r['id'],batch=r['batch'],repo=r['repo'],ts=r['new_ts'],upgrade=r['upgrade'],tip=r['tip'],
         sites=len(anchors),commits=len(chain)-1,versions=len(units),syntax=sum(bool(u['syntax']) for u in units.values()),
         visits=len(visits),events=len(events),surviving=len(alive))

@@ -1,0 +1,5 @@
+site,step,line,oid,reason
+L022,43,180,0496a5437c269a6b813da67f06779d0328eab868,getAllFiles 的外层 try 从第 167 行开始并包住遍历。第 176 行是此次在回调内新增的相同处理块。沿外层第 180 行追踪
+L041,41,159,530d3a0c7ad133a94aea24e890598539db065718,Sensor.read 保留发出 error 的处理。去掉回调参数并调整错误返回值。另一个方法 processData 的处理不并入
+L063,82,81,d2263d957ffad4ff5a4e5dbd4a34755a85306b0a,EnvResourceDetector 改名为 EnvDetector。detect 中保留环境变量解析失败的调试消息和类型判断
+L066,93,72,53c95bd123918d781487f6dd095915e5865fded6,zodResolver 对 schema 解析失败的处理仍返回嵌套错误。在外层加入 isZodError 判断

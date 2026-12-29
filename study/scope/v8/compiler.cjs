@@ -119,6 +119,7 @@ function analyze(){
     getSourceFile:(n,target)=>contents.has(norm(n))?ts.createSourceFile(n,contents.get(norm(n)),target,true):undefined
   });
   const checker=req.mode==='boundary'||req.mode==='build12'?null:program.getTypeChecker();
+  if(req.mode==='paired13')meta.programSyntax=program.getSyntacticDiagnostics().length;
   const results={};
   for(const src of program.getSourceFiles()){
     const n=src.fileName;
@@ -138,6 +139,14 @@ function analyze(){
       if(req.mode==='calls'||req.mode==='parameters')a.calls=[];
       if(!a.node||a.kind==='other')continue;
       const clause=a.node.parent;
+      if(req.mode==='paired13'){
+        if(a.node.type){
+          a.typeStart=a.node.type.getStart(src);
+          a.typeStop=a.node.type.end;
+        }
+        a.reports=diag.filter(x=>x.start>=clause.getStart(src)&&x.start<clause.end)
+          .map(x=>[x.code,1+src.getLineAndCharacterOfPosition(x.start).line]);
+      }
       a.codes=diag.filter(x=>x.start>=clause.getStart(src)&&x.start<clause.end).map(x=>x.code).sort((a,b)=>a-b);
       if(req.mode==='forecast'||req.mode==='parameters'){
         const imported=new Set();
