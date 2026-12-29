@@ -26,10 +26,13 @@ def transform(text,item,arm):
         text=(raw[:where]+': any'.encode('utf-16-le')+raw[where:]).decode('utf-16-le')
     return text
 
-def comparison(cache,ts,files,path,index,sig,ambient=(),declaration=False):
+def comparison(cache,ts,files,path,index,sig,ambient=(),declaration=False,review_line=None):
     state,unit,a=compile14(cache,ts,files,path,index,ambient,declaration=declaration)
     if state!='ok':return state,[]
     assert a['kind']=='bare' and a['type']=='unknown' and a['assertions']
+    if review_line is not None:
+        assert a['line']==review_line and len(a['refs'])==1 and a['refs'][0]['cast']
+        assert [t['type'] for t in a['assertions']]==['Error']
     assert not sig or a['scanSig']==sig
     data=[]
     for arm in ARMS:

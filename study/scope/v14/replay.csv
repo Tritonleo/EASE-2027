@@ -1,0 +1,13 @@
+id,phase,sha,path,line,compiler,ts,env,state,A,B,C,D,comparable,more_A,more_C,count_delta
+before-upgrade-restored,before,869451eb654a3bff3ed7b530af5c31e5b9204b04,src/lib/Utility/Don'tThrow.ts,25,upgrade,4.4.2,restored,ok,,,,,1,,,0
+before-upgrade-local,before,869451eb654a3bff3ed7b530af5c31e5b9204b04,src/lib/Utility/Don'tThrow.ts,25,upgrade,4.4.2,local,ok,,,,,1,,,0
+before-upgrade-isolated,before,869451eb654a3bff3ed7b530af5c31e5b9204b04,src/lib/Utility/Don'tThrow.ts,25,upgrade,4.4.2,isolated,ok,,,,,1,,,0
+before-locked-restored,before,869451eb654a3bff3ed7b530af5c31e5b9204b04,src/lib/Utility/Don'tThrow.ts,25,locked,4.4.3,restored,ok,,,,,1,,,0
+before-locked-local,before,869451eb654a3bff3ed7b530af5c31e5b9204b04,src/lib/Utility/Don'tThrow.ts,25,locked,4.4.3,local,ok,,,,,1,,,0
+before-locked-isolated,before,869451eb654a3bff3ed7b530af5c31e5b9204b04,src/lib/Utility/Don'tThrow.ts,25,locked,4.4.3,isolated,ok,,,,,1,,,0
+after-upgrade-restored,after,a7cbd1db105c06b690a2a23cac4a5effa3ceee2e,src/lib/Utility/Don'tThrow.ts,23,upgrade,4.4.2,restored,syntax,,,,,,,,
+after-upgrade-local,after,a7cbd1db105c06b690a2a23cac4a5effa3ceee2e,src/lib/Utility/Don'tThrow.ts,23,upgrade,4.4.2,local,syntax,,,,,,,,
+after-upgrade-isolated,after,a7cbd1db105c06b690a2a23cac4a5effa3ceee2e,src/lib/Utility/Don'tThrow.ts,23,upgrade,4.4.2,isolated,ok,,,2322,2322|2322,0,,2322,-1
+after-locked-restored,after,a7cbd1db105c06b690a2a23cac4a5effa3ceee2e,src/lib/Utility/Don'tThrow.ts,23,locked,4.6.3,restored,ok,,,2322,2322|2322,0,,2322,-1
+after-locked-local,after,a7cbd1db105c06b690a2a23cac4a5effa3ceee2e,src/lib/Utility/Don'tThrow.ts,23,locked,4.6.3,local,ok,,,2322,2322|2322,0,,2322,-1
+after-locked-isolated,after,a7cbd1db105c06b690a2a23cac4a5effa3ceee2e,src/lib/Utility/Don'tThrow.ts,23,locked,4.6.3,isolated,ok,,,2322,2322|2322,0,,2322,-1
