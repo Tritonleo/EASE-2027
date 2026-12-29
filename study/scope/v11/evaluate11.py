@@ -4,8 +4,8 @@ from evaluate10 import key,label,score,ratio
 TIMES=('upgrade','day30')
 RULES=('all_sites','read','target','R','D','P','P_complete')
 
-def adjudicate(out):
-    rules=rows(V11/'review.csv')
+def adjudicate(out,review_file=V11/'review.csv'):
+    rules=rows(review_file)
     applied=set()
     events=defaultdict(list)
     for x in rows(out/'edits.csv'):
@@ -37,24 +37,24 @@ def labels(out):
     assert set(events)<={key(x) for x in result}
     return result
 
-def group_sites(data):
+def group_sites(data,rules=RULES):
     groups=defaultdict(list)
     for x in data:groups[x['id'],x['signature']].append(x)
     result=[]
     for (k,signature),items in groups.items():
         row=dict(id=k,signature=signature,n=len(items))
         mixed=[]
-        for name in RULES+TIMES:
+        for name in rules+TIMES:
             values={x[name] for x in items}
             if len(values)>1:mixed.append(name)
             row[name]=next(iter(values)) if len(values)==1 else ''
         result.append(dict(**row,mixed='|'.join(mixed)))
     return result
 
-def summarize(group,data,ids):
+def summarize(group,data,ids,rules=RULES):
     projects=[];overall=[]
     for target in TIMES:
-        for rule in RULES:
+        for rule in rules:
             meta=dict(group=group,target=target,rule=rule)
             parts=[dict(**meta,id=k,**score([x for x in data if x['id']==k],target,rule)) for k in ids]
             projects+=parts
@@ -66,8 +66,8 @@ def summarize(group,data,ids):
             overall.append(dict(**meta,**score(data,target,rule),**macro))
     return projects,overall
 
-def aligned(data):
-    chosen=[x for x in data if x['P']=='1']
+def aligned(data,rule='P'):
+    chosen=[x for x in data if x[rule]=='1']
     hit=[x for x in chosen if x['day30']=='1']
     return dict(sites=len(data),chosen=len(chosen),hit=len(hit),
         changed=sum(x['day30']=='1' for x in data),first_any=sum(x['first_any']=='1' for x in hit),

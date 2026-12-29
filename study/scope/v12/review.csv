@@ -1,0 +1,23 @@
+id,step,path,line,action,judgment,added_any,reason
+P609,0,src/chat.ts,60,as_string,1,0,通知函数的参数改为字符串断言。错误日志保留
+P609,0,src/domain_stats.ts,84,as_string,1,0,通知函数的参数改为字符串断言。错误日志保留
+P622,0,src/main.ts,75,guard,1,0,改为 instanceof Error 分支。其他异常先转为字符串再传给 setFailed
+P640,0,src/main.ts,*,any,1,1,两个处理块未变。参数增加 any
+P655,0,src/lib/tools.ts,*,file_removed,,,完整源文件和对应编译产物同时删除。升级后的 TS 文件里未找到原有翻译错误文本。无法把两处整文件丢失归为局部修改
+P693,0,src/app-installer.ts,71,any,1,1,保留原处理块并给参数标注 any
+P728,0,src/lib/tools.ts,*,any,1,1,两个翻译处理块未变。参数增加 any
+P728,0,src/main.ts,*,as_error,1,0,八处 ReportingError 调用传入 err as Error
+P728,4,src/modules/slideBing.ts,*,as_error,1,0,三处 ReportingError 调用传入 err as Error
+P728,4,src/modules/slideFS.ts,*,as_error,1,0,三处 ReportingError 调用传入 err as Error
+P728,4,src/modules/slideLocal.ts,*,as_error,1,0,两处 ReportingError 调用传入 err as Error
+P728,4,src/modules/slideSynology.ts,42,as_error,1,0,获取图片的错误报告加入 Error 断言
+P728,4,src/modules/slideSynology.ts,62,as_error,1,0,预取图片的错误报告加入 Error 断言
+P728,4,src/modules/slideSynology.ts,72,as_axios_and_error,1,0,检查 502 时断言为 AxiosError。报告时断言为 Error
+P728,4,src/modules/slideSynology.ts,125,as_error,1,0,更新列表的错误报告加入 Error 断言
+P728,4,src/modules/slideSynology.ts,173,as_error,1,0,过滤图片的错误报告加入 Error 断言
+P728,4,src/modules/slideSynology.ts,205,as_error,1,0,检查登录参数的错误报告加入 Error 断言
+P728,4,src/modules/slideSynology.ts,228,as_axios_and_error,1,0,检查 403 和 isAxiosError 前断言为 AxiosError。报告时断言为 Error
+P728,4,src/modules/slideSynology.ts,258,as_axios_and_error,1,0,检查 403 和 isAxiosError 前断言为 AxiosError。报告时断言为 Error
+P733,0,src/main.ts,171,any,1,1,行号提前一行。原 try 和处理块保留。参数增加 any
+P743,0,src/main.ts,39,guard,1,0,改为 instanceof Error 分支。其他异常先转为字符串再传给 setFailed
+P744,0,*,*,any,1,1,五个源文件内八处保留处理块并标注 any

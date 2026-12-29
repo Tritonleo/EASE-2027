@@ -9,11 +9,11 @@ EXAMPLES={
     'cast':('Buffer','return err as Buffer',0,0,''),
     'shadow':('Buffer','function g(err: Buffer) { return err } throw err',0,0,''),
     'alias':('Buffer','const e=err; return e',0,0,'2322'),
-    'nested':('void','function g(): Promise<Buffer | Error> { return err }',1,1,'2322'),
+    'nested':('void','async function g(): Promise<Buffer | Error> { return err }',1,1,'2322'),
     'literal':('"Buffer"','return err',1,0,'2322'),
 }
 def control(cache,version):
-    files={'tsconfig.json':'{"compilerOptions":{"strict":true,"types":[]}}',
+    files={'tsconfig.json':'{"compilerOptions":{"strict":true,"types":[],"target":"es2017"}}',
            'tsconfig.build.json':'{"extends":"./tsconfig.json","include":["src"]}',
            'ignored.ts':'export const x = 1'}
     for name,(ret,stmt,*_) in EXAMPLES.items():

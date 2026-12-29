@@ -5,6 +5,7 @@ from node11 import node11
 from observed10 import observed
 from context12 import context12
 from controls12 import controls12
+from evaluate12 import evaluate12
 
 def compare(out,name):
     a=(out/(name+'.csv')).read_text(encoding='utf-8-sig')
@@ -23,7 +24,8 @@ def rebuild(cache,stages):
                   (node11,['node-roots','node-sites'])],
        'context':[(context12,['entries','scripts','configs','inclusion','context','returns'])],
        'controls':[(controls12,['controls'])],
-       'observe':[(observed,['windows','settings','edits'])]}
+       'observe':[(observed,['windows','settings','edits'])],
+       'score':[(evaluate12,['labels','signatures','projects','results','leave-one-out','actions','subgroups','cross-project'])]}
     for stage in stages or groups:
         for fn,names in groups[stage]:
             fn(cache,out)
