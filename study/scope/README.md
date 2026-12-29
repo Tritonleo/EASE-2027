@@ -1,5 +1,7 @@
 # 升级后该保留哪种行为？
 
+[V12 升级预报、构建入口与实际改法](v12/README.md) · [同提交回放](v12/replay-groups.csv) · [样本集中与未知结果](v12/robustness.csv) · [类型迁移研究](v12/related.md)
+
 [V11 直接导入、形参和返回类型](v11/README.md) · [逐项目结果](v11/projects.csv) · [方法查重](v11/related.md)
 
 [V10 升级前选位和两个观察终点](v10/README.md) · [逐位置结果](v10/labels.csv) · [项目集中度与重复代码](v10/results.csv)

@@ -40,6 +40,7 @@ function clauses(src){
       result.push({order:result.length,line:1+src.getLineAndCharacterOfPosition(n.getStart(src)).line,
         kind,signature:hash((v?.name.getText(src)||'')+'\n'+block),body:hash(block),
         ...contextOf(n,src),...(req.mode==='references'?{rawSig:hash(n.getText(src))}:{}),
+        ...(req.mode==='ranges12'?{start:n.getStart(src),stop:n.end}:{}),
         end:v?.name.end || 0,node:v});
     }
     ts.forEachChild(n,visit);
@@ -253,4 +254,4 @@ function analyze(){
   }
   return {...meta,files:results};
 }
-process.stdout.write(JSON.stringify(req.mode==='scan'?scan(req.files):analyze()));
+process.stdout.write(JSON.stringify(req.mode==='scan'||req.mode==='ranges12'?scan(req.files):analyze()));

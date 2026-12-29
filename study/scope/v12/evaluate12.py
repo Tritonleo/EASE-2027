@@ -52,6 +52,21 @@ def subgroups(data):
                     flips=sum(x['flip']=='1' for x in sample),**score(sample,'day30',rule)))
     return result
 
+def robustness(data,out):
+    # Post-hoc bounds and concentration checks. Preserve original outcomes in labels.csv.
+    named={r['id'] for r in projects(out) if r['repo'].split('/')[-1].lower().startswith('iobroker.')}
+    for name,sample in [('all',data),('ioBroker',[x for x in data if x['id'] in named]),
+                        ('outside_ioBroker',[x for x in data if x['id'] not in named])]:
+        for missing in ('keep','adverse','favorable'):
+            imputed=[]
+            for x in sample:
+                y=x['day30']
+                if not y and missing!='keep':
+                    y=x['N'] if missing=='favorable' else str(1-int(x['N']))
+                imputed.append(dict(x,day30=y))
+            yield dict(sample=name,missing=missing,projects=len({x['id'] for x in sample}),
+                       **score(imputed,'day30','N'))
+
 def evaluate12(cache,out):
     data=labels(out)
     ids=[x['id'] for x in rows(out/'windows.csv')]
@@ -71,6 +86,7 @@ def evaluate12(cache,out):
             sensitivity.extend(dict(omitted=k,**x) for x in t if x['target']=='day30')
     dump(out,'cross-project',cross_project(data),
          ['signature','mixed','id','path','line','order','N','upgrade','day30','first_any'])
+    write(out/'robustness.csv',list(robustness(data,out)))
     for name,table in [('labels',data),('signatures',grouped),('projects',tables),('results',overall),
             ('leave-one-out',sensitivity),('actions',actions),('subgroups',subgroups(data))]:
         write(out/(name+'.csv'),table)

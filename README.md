@@ -6,6 +6,8 @@
 
 ## 当前重点　哪些偏好在升级时需要重新判断
 
+**[V12 定位与改法的区别](study/scope/v12/README.md)**　18 个项目共 126 处，30 天内 108 处可判定。命中 40 处、误选 1 处、漏选 2 处。5 个 ioBroker 项目贡献 35 个命中。40 处命中只有 12 处实际给参数加 any。事后在 9 个提交内回放真实修改和局部放宽，诊断摘要均相同，30 处参数类型不同。两个同账户、同旧签名的项目生成了不同的 JS。[分项目结果](study/scope/v12/projects.csv) · [同提交回放](study/scope/v12/replay-groups.csv) · [查重及下一步](study/scope/v12/related.md)
+
 **[V11 从类型声明到实际修改](study/scope/v11/README.md)**　20 个新项目共 98 处预报，30 天内 96 处可评价。恢复直接导入后命中 11 处、误选 3 处、漏选 4 处，11 处命中里有 5 处实际给参数加 any。额外追踪形参没有引出新包。事后恢复 Node 声明时，同一库内三个返回 Buffer 的漏选位置出现诊断。[实际改法](study/scope/v11/actions.csv) · [相关方法查重](study/scope/v11/related.md)
 
 **[V10 用升级前代码定位真实改动](study/scope/v10/README.md)**　在读取升级后的实现之前，冻结 12 库 67 处预报。补回直接依赖的声明后，30 天内命中 44 处实际改动中的 38 处。一个项目贡献了其中 34 处。按库内相同的旧处理块合并后命中 7/13，排除该项目后为 4/10。命中的 38 处里只有 1 处实际加了 any。[逐库结果](study/scope/v10/projects.csv) · [六处漏选复核](study/scope/v10/misses.md)
@@ -59,6 +61,7 @@ py -3.12 -B -X utf8 validation/audit_v1.py
 py -3.12 -B -X utf8 validation/release_check.py
 py -3.12 -B -X utf8 study/scope/diagnose.py
 py -3.12 -B -X utf8 study/scope/test_design.py
+py -3.12 -B -S -X utf8 study/scope/v12/test_v12.py
 py -3.12 -B -X utf8 study/scope/frame.py
 ```
 
