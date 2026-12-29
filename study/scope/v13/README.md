@@ -49,12 +49,12 @@
 
 ## 方法和审计
 
-1. [4cf9cdc](https://github.com/Tritonleo/EASE-2027/commit/4cf9cdc) 固定窗口和判据。[e09239d](https://github.com/Tritonleo/EASE-2027/commit/e09239d) 封存 101 处首次修改。V10 早期自动对应遗漏的两处从原来的人工复核和探针中恢复。沿用历史项目编号，L 编号是位置。三批共 20 个项目。
+1. [4cf9cdc](https://github.com/Tritonleo/Malleable-Software-Research/commit/4cf9cdc) 固定窗口和判据。[e09239d](https://github.com/Tritonleo/Malleable-Software-Research/commit/e09239d) 封存 101 处首次修改。V10 早期自动对应遗漏的两处从原来的人工复核和探针中恢复。沿用历史项目编号，L 编号是位置。三批共 20 个项目。
 2. 从每库最早起点至固定指针扫描 [4,311 次后续提交和 1,279 份源文件版本](windows.csv)。按位置的起点分别启用追踪。[462 条所在文件变更](visits.csv)中有 [20 条需判读](events.csv)。[恢复表](recover.csv)以提交步骤、源文件对象和行号纠正四处自动失配。P728 新增了相同的内层 catch，沿原外层追踪，内层不计为旧位置。[单人复核表](review.csv)记录 15 次编辑、2 次处理保持、2 次移除、1 次语法不兼容。最后一例在一年窗之外。没有独立评阅。
-3. [e9a4668](https://github.com/Tritonleo/EASE-2027/commit/e9a4668) 锁定待比较编辑。在每个端点只改变一个捕获绑定。对未标注参数补 any，对 any 反向换成 unknown。检查绑定类型、处理块原文和语法签名。P423 的工程内语法树打印结果与独立解析的打印结果不一致，改为核对相同源文件对象、位置和原文，再比对独立解析签名。[测量表](measurements.csv)保留差异标识。
+3. [e9a4668](https://github.com/Tritonleo/Malleable-Software-Research/commit/e9a4668) 锁定待比较编辑。在每个端点只改变一个捕获绑定。对未标注参数补 any，对 any 反向换成 unknown。检查绑定类型、处理块原文和语法签名。P423 的工程内语法树打印结果与独立解析的打印结果不一致，改为核对相同源文件对象、位置和原文，再比对独立解析签名。[测量表](measurements.csv)保留差异标识。
 4. 严格侧诊断码多重集扣去 any 侧已有的次数，再比较编辑前后。某代码次数增加即记新增。只改属性名但诊断码和数量不变可能漏报。[32 条构造探针](controls.csv)和[24 个转移对照](control-transitions.csv)覆盖此限制。构造输入不进入自然统计。主分析用升级编译器和[旧锁可恢复声明](packages.csv)，另列仅用本地文件与标准库的结果。
-5. [61e49f9](https://github.com/Tritonleo/EASE-2027/commit/61e49f9) 登记[补查](sensitivity.md)。核验 [22 个历史快照](locks.csv)的 TypeScript 版本及 SHA512，包括 P348 从 pnpm 的根开发依赖解析的 4 个快照。另把旧子句单独换回编辑提交，两例新增差异仍然出现。L065 两端的编译器版本不同，但固定升级编译器、固定编辑后其他文件的结果也一致。
-6. [05e537b](https://github.com/Tritonleo/EASE-2027/commit/05e537b) 记录补充机制检查。参照 [Hu 等的计数判据](related.md)做[同一事件对照](count-rule.csv)，所有可比事件的选取均与按码比较相同。现有证据仅支持继续验证例外范围，不支持把隐藏未来诊断本身或计数方法作为新贡献。
+5. [61e49f9](https://github.com/Tritonleo/Malleable-Software-Research/commit/61e49f9) 登记[补查](sensitivity.md)。核验 [22 个历史快照](locks.csv)的 TypeScript 版本及 SHA512，包括 P348 从 pnpm 的根开发依赖解析的 4 个快照。另把旧子句单独换回编辑提交，两例新增差异仍然出现。L065 两端的编译器版本不同，但固定升级编译器、固定编辑后其他文件的结果也一致。
+6. [05e537b](https://github.com/Tritonleo/Malleable-Software-Research/commit/05e537b) 记录补充机制检查。参照 [Hu 等的计数判据](related.md)做[同一事件对照](count-rule.csv)，所有可比事件的选取均与按码比较相同。现有证据仅支持继续验证例外范围，不支持把隐藏未来诊断本身或计数方法作为新贡献。
 
 ## 复现
 

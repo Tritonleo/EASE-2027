@@ -10,9 +10,9 @@
 
 这是对历史代码的留出检验。已知要升级的 TypeScript 版本，预报目标为原有无标注 catch 是否发生局部修改。也用到升级元数据和严格模式资格，不能据此预测谁将升级。
 
-1. 在 [52db971](https://github.com/Tritonleo/EASE-2027/commit/52db971) 登记判据。取 V9 检索框中因名额上限未进入筛查的[全部 90 库](selected.csv)。[40 库](screen.csv)满足版本和配置要求。在旧锚点根编译单元中，[13 库有读取，2 库仅声明，25 库无目标变量](baseline.csv)。有旧变量的 15 库都追踪，13 库有[合格跨版](history.csv)，2 库没有。对比 [V8、V9 的 33 份父输入指纹](prior.csv)，P360 与 P218 完全相同，[排除后](identity.csv)为 12 库。
-2. 固定升级锁定的编译器，读跨版直接父的源码、旧依赖和旧配置。严格默认 D 与全局关闭 G 在整个子句内的语义诊断码多重集不同就选中，记为 S。[5372672](https://github.com/Tritonleo/EASE-2027/commit/5372672) 冻结 67 处阳性和阴性预报。另比较全选、全不选、只选读取变量的位置，以及只选变量本身有 TS2571 或 TS18046 的位置。全局关闭和给每个旧位置加 any 在此任务都覆盖所有旧位置，按同一个全选基线计。
-3. 在[看到样本集中度后](declarations.md)登记去掉 P355 的比较。根据 catch 内的直接导入，按旧锁校验并读取 [9 个发行包](packages.csv)的 597 份声明文件。[ca93508](https://github.com/Tritonleo/EASE-2027/commit/ca93508) 冻结这份依赖敏感性预报。仅 P354 的 3 处预测改变。三处原有代码均有 `Axios.isAxiosError`，恢复 Axios 0.21.4 后不再选中，[实际升级](https://github.com/grivkees/homebridge-carrier-infinity/commit/ed6a9c235f14b3ea5cd15d7e1d6d08ceda7f35e5)及随后 30 天也未局部修改。P348 的 3 处内部导入仍未解析。
+1. 在 [52db971](https://github.com/Tritonleo/Malleable-Software-Research/commit/52db971) 登记判据。取 V9 检索框中因名额上限未进入筛查的[全部 90 库](selected.csv)。[40 库](screen.csv)满足版本和配置要求。在旧锚点根编译单元中，[13 库有读取，2 库仅声明，25 库无目标变量](baseline.csv)。有旧变量的 15 库都追踪，13 库有[合格跨版](history.csv)，2 库没有。对比 [V8、V9 的 33 份父输入指纹](prior.csv)，P360 与 P218 完全相同，[排除后](identity.csv)为 12 库。
+2. 固定升级锁定的编译器，读跨版直接父的源码、旧依赖和旧配置。严格默认 D 与全局关闭 G 在整个子句内的语义诊断码多重集不同就选中，记为 S。[5372672](https://github.com/Tritonleo/Malleable-Software-Research/commit/5372672) 冻结 67 处阳性和阴性预报。另比较全选、全不选、只选读取变量的位置，以及只选变量本身有 TS2571 或 TS18046 的位置。全局关闭和给每个旧位置加 any 在此任务都覆盖所有旧位置，按同一个全选基线计。
+3. 在[看到样本集中度后](declarations.md)登记去掉 P355 的比较。根据 catch 内的直接导入，按旧锁校验并读取 [9 个发行包](packages.csv)的 597 份声明文件。[ca93508](https://github.com/Tritonleo/Malleable-Software-Research/commit/ca93508) 冻结这份依赖敏感性预报。仅 P354 的 3 处预测改变。三处原有代码均有 `Axios.isAxiosError`，恢复 Axios 0.21.4 后不再选中，[实际升级](https://github.com/grivkees/homebridge-carrier-infinity/commit/ed6a9c235f14b3ea5cd15d7e1d6d08ceda7f35e5)及随后 30 天也未局部修改。P348 的 3 处内部导入仍未解析。
 4. 两版均入 Git 后，才读取升级及后续实现，按第一父链检查 [203 次后续提交](windows.csv)。终点为升级提交、从升级起 30×24 小时内任一提交，均包含升级当次。12 库都能看到窗口外的后续活动。[配置记录](settings.csv)未见全局关闭。按处理块签名、标注、try 结构及移动关系检查，排除纯格式和注释变化。共 [45 条变动](edits.csv)落在 44 个位置。两处自动匹配失败，经[单次人工判读](review.csv)确认原函数和返回结构，均发生修改。无独立双人标注，判读者已知预报。
 
 ## 定位结果

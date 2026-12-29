@@ -6,9 +6,9 @@
 
 ## 时间顺序与样本
 
-- [8ebf920](https://github.com/Tritonleo/EASE-2027/commit/8ebf920) 固定范围和判据。取 V11 [检索框](../v11/frame.csv)中因名额限制尚未筛查的全部 [145 库](selected.csv)。原检索 8 个窗口有 6 个标为返回不完整。沿用之前的筛法，锁定旧 TypeScript 4.3.x 及严格模式，跟踪首次稳定跨入 4.4 或更高版本的升级。已知目标版本和升级资格。
+- [8ebf920](https://github.com/Tritonleo/Malleable-Software-Research/commit/8ebf920) 固定范围和判据。取 V11 [检索框](../v11/frame.csv)中因名额限制尚未筛查的全部 [145 库](selected.csv)。原检索 8 个窗口有 6 个标为返回不完整。沿用之前的筛法，锁定旧 TypeScript 4.3.x 及严格模式，跟踪首次稳定跨入 4.4 或更高版本的升级。已知目标版本和升级资格。
 - [68 库符合旧输入条件](screen.csv)，22 库引用过捕获变量，3 库只有声明，43 库没有目标位置。[139 处旧位置](old-uses.csv)只用于筛查。跟踪 25 库，5 库未跨版，1 库不活跃，1 库原有设置不符。[18 条升级轨迹](history.csv)进入评价，筛查阶段有 [4 条合入恢复记录](merges.csv)。跨版直接父的[实现、配置和锁文件指纹](identity.csv)与 V8 至 V11 及本批其他输入均不同。指纹不同的项目仍可能共用代码。
-- [51efd04](https://github.com/Tritonleo/EASE-2027/commit/51efd04) 保存轨迹和版本。[c8274e5](https://github.com/Tritonleo/EASE-2027/commit/c8274e5) 封存 126 处的选位和未选位、返回语句和构建范围，之后读取升级提交和后续实现。所有提交先保存在本地 Git，再统一推送。
+- [51efd04](https://github.com/Tritonleo/Malleable-Software-Research/commit/51efd04) 保存轨迹和版本。[c8274e5](https://github.com/Tritonleo/Malleable-Software-Research/commit/c8274e5) 封存 126 处的选位和未选位、返回语句和构建范围，之后读取升级提交和后续实现。所有提交先保存在本地 Git，再统一推送。
 - 升级当次之后共核查 [168 次第一父链提交](windows.csv)，窗口为 30×24 小时。19 条[根配置记录](settings.csv)均维持严格默认。按原变量、处理块、try 和所在上下文追踪，[44 条待核对变化](edits.csv)经[一次判读](review.csv)确认 42 处局部修改。判读时已知预报，缺少独立评阅。P655 有两处随整个源文件删除，按 [V10 的整文件规则](../v10/protocol.md)记未知。P648 升级后历史不足，16 处当次未改，30 天未知。
 
 ## 预测和观察到的编辑
@@ -43,7 +43,7 @@
 
 - [命中处的首次修改](actions.csv)只有 12/40 给参数加了 any。两处漏选也都加了 any。P728 的翻译报错仅用了字符串插值。P733 的日志调用在两种设置下都已有三条 TS2339。唯一误选 P620 在旧处理块中存在属性读取和函数传参的诊断差异，30 天内没观察到局部改动。
 - [跨库对照](cross-project.csv)有四种重复签名。一种翻译错误处理在 P728 被加了 any，在 P733 和 P744 未见修改，在 P655 随文件删除。四处预报均未选中。
-- [5c58c7f](https://github.com/Tritonleo/EASE-2027/commit/5c58c7f) 记录了**看到结果后**的[回放设计](alternatives.md)。对全部 42 处修改，按 8 库的 9 个提交分组。保留组外真实修改，把本组旧处理块换回，再仅对命中处加 any。复用旧声明、升级编译器和标准化输出配置。
+- [5c58c7f](https://github.com/Tritonleo/Malleable-Software-Research/commit/5c58c7f) 记录了**看到结果后**的[回放设计](alternatives.md)。对全部 42 处修改，按 8 库的 9 个提交分组。保留组外真实修改，把本组旧处理块换回，再仅对命中处加 any。复用旧声明、升级编译器和标准化输出配置。
 
 | 回放输入 | 9 组累计语义诊断数 | 与实际诊断摘要相同的组 | 与实际参数类型不同的位置 | 与实际内容不同的 JS 文件 |
 |---|---:|---:|---:|---:|

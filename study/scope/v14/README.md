@@ -31,7 +31,7 @@ P1012 的 [Khafra-Bot 升级](https://github.com/KhafraDev/Khafra-Bot/commit/c9a
 
 ## 从 210 个仓库到两次可比升级
 
-先按 [7f8b387](https://github.com/Tritonleo/EASE-2027/commit/7f8b387) 确定取样和停止规则。GitHub [17 个检索窗口](queries.csv)返回 [1,060 条旧提交记录](frame.csv)，其中 8 个窗口标记为可能不完整，含全部用语窗口。执行历史重复、镜像、账户、标题与生态筛选后，保留 210 库，无剩余候补。[8b3c7b9](https://github.com/Tritonleo/EASE-2027/commit/8b3c7b9) 先提交旧样本，再查后续历史。
+先按 [7f8b387](https://github.com/Tritonleo/Malleable-Software-Research/commit/7f8b387) 确定取样和停止规则。GitHub [17 个检索窗口](queries.csv)返回 [1,060 条旧提交记录](frame.csv)，其中 8 个窗口标记为可能不完整，含全部用语窗口。执行历史重复、镜像、账户、标题与生态筛选后，保留 210 库，无剩余候补。[8b3c7b9](https://github.com/Tritonleo/Malleable-Software-Research/commit/8b3c7b9) 先提交旧样本，再查后续历史。
 
 | 检索组 | 入选仓库 | 通过根配置和锁初筛 | 有效旧工程 | 有未标注捕获变量的仓库 | 未标注位置 | 直接断言仓库 | 直接断言位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -40,7 +40,7 @@ P1012 的 [Khafra-Bot 升级](https://github.com/KhafraDev/Khafra-Bot/commit/c9a
 
 [初筛](screen.csv)后有一库配置报 TS5010。余下 [106 个旧工程](baseline.csv)按源文件、配置、清单和锁文件指纹只有 92 份不同输入，含未标注变量的 34 库有 32 份输入。[命中的 3 库](casts.csv)输入彼此不同，4 处都是 Error 断言。P1166 一库占两处，在规定窗口未检出符合条件的升级。检索偏向特定版本与用语，不能据此估计生态发生率。
 
-- [主样本](history.csv)中两次升级的直接父仍有同一位置，文件对象未变。先按 [312c456](https://github.com/Tritonleo/EASE-2027/commit/312c456) 封存 [A 至 D 的比较](conditions.csv)。仅 D 在 P1102 读取 message 时出现 TS2571。初次恢复声明仍有三个导入未解析。[补查根选择器](sensitivity.md)后核验 [4 项旧锁包](root-packages.csv)，两个文件在 A 和 C 下均无诊断，JS、声明均一致。[d32422b](https://github.com/Tritonleo/EASE-2027/commit/d32422b) 提交[补查结果](root-conditions.csv)后查看升级后实现。
+- [主样本](history.csv)中两次升级的直接父仍有同一位置，文件对象未变。先按 [312c456](https://github.com/Tritonleo/Malleable-Software-Research/commit/312c456) 封存 [A 至 D 的比较](conditions.csv)。仅 D 在 P1102 读取 message 时出现 TS2571。初次恢复声明仍有三个导入未解析。[补查根选择器](sensitivity.md)后核验 [4 项旧锁包](root-packages.csv)，两个文件在 A 和 C 下均无诊断，JS、声明均一致。[d32422b](https://github.com/Tritonleo/Malleable-Software-Research/commit/d32422b) 提交[补查结果](root-conditions.csv)后查看升级后实现。
 - [补查组](extension.md)在旧筛查少于 4 个命中仓库时启动。另 31 库里，8 库未检出跨版，4 库历史止于发布前，2 库无法在第一父链确认起点。[17 次升级](late/history.csv)中 P1184 与 P1069 输入相同，[16 个不同的升级直接父](late/identity.csv)均未检出直接断言。其余没有旧捕获位置的项目仍可能后来新增整个处理块。
 - 升级窗口为 2021-08-26 至 2022-08-25，按根锁第一次从 4.3.x 进入 4.4 至 4.9 的稳定版取样。随访采用第一父提交链和 365×24 小时，两库均有覆盖终点的历史。两次升级和 30 天内均无处理块改动。全年后续提交数分别为 51 和 28。[配置记录](settings.csv)显示严格异常检查一直有效。没有独立评阅或开发者意图标注。
 
