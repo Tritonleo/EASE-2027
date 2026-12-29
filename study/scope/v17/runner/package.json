@@ -1,0 +1,6 @@
+{
+  "name": "p1159-offline-runner",
+  "private": true,
+  "version": "1.0.0",
+  "devDependencies": {"jest": "29.7.0"}
+}

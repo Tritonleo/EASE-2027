@@ -1,0 +1,3 @@
+mode,case,A,A_callbacks,S,S_callbacks,branch_diff
+loopback,success,fulfilled,0,fulfilled,0,0
+loopback,timeout,fulfilled,1,rejected,0,1

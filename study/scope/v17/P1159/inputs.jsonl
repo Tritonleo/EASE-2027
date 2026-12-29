@@ -1,0 +1,8 @@
+{"case": "missing", "content": null, "mode": "normal"}
+{"case": "valid", "content": "{\"someData\":\"hey!\"}", "mode": "normal"}
+{"case": "directory", "content": null, "mode": "normal"}
+{"case": "invalid", "content": "{", "mode": "normal"}
+{"case": "missing", "content": null, "mode": "vm"}
+{"case": "valid", "content": "{\"someData\":\"hey!\"}", "mode": "vm"}
+{"case": "directory", "content": null, "mode": "vm"}
+{"case": "invalid", "content": "{", "mode": "vm"}

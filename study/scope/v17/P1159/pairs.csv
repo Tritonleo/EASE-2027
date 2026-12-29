@@ -1,0 +1,9 @@
+mode,case,A,A_file,S,S_file,H,H_file,branch_diff
+normal,missing,returned,file,returned,file,returned,file,0
+normal,valid,returned,file,returned,file,returned,file,0
+normal,directory,threw,directory,threw,directory,threw,directory,0
+normal,invalid,threw,file,threw,file,threw,file,0
+vm,missing,threw,missing,returned,file,returned,file,1
+vm,valid,returned,file,returned,file,returned,file,0
+vm,directory,threw,directory,threw,directory,threw,directory,0
+vm,invalid,threw,file,threw,file,threw,file,0
