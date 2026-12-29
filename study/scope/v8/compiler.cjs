@@ -215,8 +215,13 @@ function analyze(){
               while(ts.isParenthesizedTypeNode(ann))ann=ann.type;
               const category=ann.kind===ts.SyntaxKind.AnyKeyword?'any':
                 ann.kind===ts.SyntaxKind.UnknownKeyword?'unknown':'specific';
-              row.assertions.push({start:p.getStart(src),end:p.end,at,category,
-                syntax:ts.isAsExpression(p)?'as':'angle',type:p.type.getText(src),operand:expr.getText(src)});
+              const wrapper=ts.isParenthesizedExpression(p.parent)&&
+                !/\/\*|\/\//.test(p.parent.getText(src))?p.parent:p;
+              row.assertions.push({start:wrapper.getStart(src),end:wrapper.end,
+                innerStart:p.getStart(src),innerEnd:p.end,at,category,
+                syntax:ts.isAsExpression(p)?'as':'angle',type:p.type.getText(src),operand:expr.getText(src),
+                padLeft:/[\w$]/.test(src.text[wrapper.getStart(src)-1]||''),
+                padRight:/[\w$]/.test(src.text[wrapper.end]||'')});
             }
           }
           if(req.mode==='context12'){
@@ -297,7 +302,7 @@ function analyze(){
       Object.assign(results[n.slice(6)],{js:js[0],outside:rest.length,otherHash:hash(JSON.stringify(rest))});
     }
     if(audit)results[n.slice(6)].messages=diag.map(d=>[d.code,hash(ts.flattenDiagnosticMessageText(d.messageText,'\n'))]);
-    if(req.mode==='forecast'||req.mode==='parameters'){
+    if(req.mode==='forecast'||req.mode==='parameters'||req.assert14){
       results[n.slice(6)].missing=diag.filter(d=>[2307,2792,7016].includes(d.code))
         .map(d=>src.text.slice(d.start,d.start+d.length).replace(/^['"]|['"]$/g,'')).sort();
     }
