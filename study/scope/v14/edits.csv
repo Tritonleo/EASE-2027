@@ -1,0 +1,2 @@
+id,path,order,line,step,elapsed,previous,sha,method,old_path,old_line,old_kind,old_oid,new_path,new_line,new_kind,new_oid,file_gone,body_changed,signature_changed
+P1012,src/lib/Utility/Don'tThrow.ts,0,25,51,18158025,869451eb654a3bff3ed7b530af5c31e5b9204b04,a7cbd1db105c06b690a2a23cac4a5effa3ceee2e,weak,src/lib/Utility/Don'tThrow.ts,25,bare,cf6ae42e456e2ead92271e3ab35b0908e5ef5218,src/lib/Utility/Don'tThrow.ts,23,bare,ff361a8e5a517b55b24d3d6945020d3211563109,0,1,1
