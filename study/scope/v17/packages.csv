@@ -1,0 +1,8 @@
+id,arm,package,version,integrity,state,dts
+P1041,D,assert,,,unresolved_pin,0
+P1041,D,vscode,1.1.37,sha512-vJNj6IlN7IJPdMavlQa1KoFB3Ihn06q1AiN3ZFI/HfzPNzbKZWPPuiU+XkpNOfGU5k15m4r80nxNPlM7wcc0wg==,restored,3
+P1069,D,chalk,,,unresolved_pin,0
+P1159,D,fs,,,unresolved_pin,0
+P1171,D,electron-log,4.4.1,sha512-nK/DwxPLtwWbggPCm27eMQhYHc3gzoZ+cokBK99diO4WsZJKrv5l44EUW8mRfWpmC8ZubnMyp6GTUIJyTc9AJA==,restored,1
+P1171,D,megalodon,3.6.5,sha512-2zLbtlSrS43EYr/8MHyhTRe+41ftUF3gwfKOWcQ6st45wtHuKdjULl1dpOSaAow3SWavjZLW+PvECxa7o6g7Jg==,restored,165
+P1171,D,~,,,local_or_non_package,0
