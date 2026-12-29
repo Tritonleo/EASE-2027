@@ -115,6 +115,7 @@ function analyze(){
   if(audit||focusedEmit)Object.assign(options,{noEmit:false,noEmitOnError:false});
   if(standard||focusedEmit)Object.assign(options,{outDir:'/repo/dist',sourceMap:false,inlineSourceMap:false,
     inlineSources:false,incremental:false,composite:false,emitDeclarationOnly:false,declarationMap:false,declaration:false});
+  if(focusedEmit&&req.declaration14)options.declaration=true;
   const program=ts.createProgram(conf.fileNames,options,{
     ...host,getDefaultLibFileName:o=>'/lib/'+ts.getDefaultLibFileName(o),getDirectories:n=>entries(n).directories,
     writeFile:()=>{throw Error('emit')},getCanonicalFileName:n=>n,useCaseSensitiveFileNames:()=>true,getNewLine:()=>'\n',
@@ -294,11 +295,16 @@ function analyze(){
       const clause=items[req.ordinal].node.parent;
       const rest=diag.filter(x=>!(x.start>=clause.getStart(src)&&x.start<clause.end))
         .map(x=>x.code+'|'+ts.flattenDiagnosticMessageText(x.messageText,'\n')).sort();
-      const js=[];
+      const js=[],decl=[];
       const report=program.emit(src,(name,text,bom)=>{
         if(/\.jsx?$/.test(name))js.push(hash((bom?'\uFEFF':'')+text));
+        if(/\.d\.ts$/.test(name))decl.push(hash((bom?'\uFEFF':'')+text));
       });
       if(report.emitSkipped||report.diagnostics.length||js.length!==1)throw Error('focus emit incomplete');
+      if(req.declaration14){
+        if(decl.length!==1)throw Error('declaration emit incomplete');
+        results[n.slice(6)].declaration=decl[0];
+      }
       Object.assign(results[n.slice(6)],{js:js[0],outside:rest.length,otherHash:hash(JSON.stringify(rest))});
     }
     if(audit)results[n.slice(6)].messages=diag.map(d=>[d.code,hash(ts.flattenDiagnosticMessageText(d.messageText,'\n'))]);
