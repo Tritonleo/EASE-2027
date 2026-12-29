@@ -4,7 +4,7 @@ from frame8 import *
 LOCKS=('package-lock.json','npm-shrinkwrap.json','yarn.lock','pnpm-lock.yaml')
 
 def bare(cache,k,sub='git'):
-    assert re.fullmatch(r'P\d{3}',k)
+    assert re.fullmatch(r'P(?:\d{3}|1\d{3})',k)
     d=cache/sub/(k+'.git')
     d.mkdir(exist_ok=True,parents=True)
     if not (d/'HEAD').exists():git(d,'init','--quiet','--bare')

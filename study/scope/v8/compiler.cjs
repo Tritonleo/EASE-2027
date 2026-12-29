@@ -131,7 +131,7 @@ function analyze(){
       results[n.slice(6)]={syntax:src.parseDiagnostics.length,items:clauses(src).map(clean)};
       continue;
     }
-    const diag=req.mode==='references'||req.mode==='context12'?[]:program.getSemanticDiagnostics(src);
+    const diag=['references','context12','assert14'].includes(req.mode)?[]:program.getSemanticDiagnostics(src);
     const symbols=new Map(), positions=new Map();
     const items=clauses(src);
     if(req.mode==='paired13'){
@@ -152,6 +152,14 @@ function analyze(){
     for(const a of items){
       a.type='';a.d2571=[];a.d18046=[];a.uses=0;a.casts=0;a.codes=[];
       a.usage=[];
+      if(req.mode==='assert14'||req.assert14){
+        a.assertions=[];a.refs=[];
+        if(a.node){
+          a.name=a.node.name.getText(src);
+          a.start=a.node.parent.getStart(src);a.stop=a.node.parent.end;
+          a.rawBlock=hash(a.node.parent.block.getText(src));
+        }
+      }
       if(req.mode==='context12')a.returns=[];
       if(req.mode==='calls'||req.mode==='parameters')a.calls=[];
       if(!a.node||a.kind==='other')continue;
@@ -165,7 +173,7 @@ function analyze(){
           .map(x=>[x.code,1+src.getLineAndCharacterOfPosition(x.start).line]);
       }
       a.codes=diag.filter(x=>x.start>=clause.getStart(src)&&x.start<clause.end).map(x=>x.code).sort((a,b)=>a-b);
-      if(req.mode==='forecast'||req.mode==='parameters'){
+      if(req.mode==='forecast'||req.mode==='parameters'||req.assert14){
         const imported=new Set();
         function findImport(node){
           if(ts.isIdentifier(node)){
@@ -195,6 +203,22 @@ function analyze(){
         if(row && n!==row.node.name && (req.mode!=='references'||readKind(n)!=='write')){
           row.uses++;
           row.usage.push(readKind(n));
+          if(row.assertions){
+            let expr=n;
+            while(ts.isParenthesizedExpression(expr.parent))expr=expr.parent;
+            const p=expr.parent;
+            const at=1+src.getLineAndCharacterOfPosition(n.getStart(src)).line;
+            const cast=(ts.isAsExpression(p)||ts.isTypeAssertionExpression(p))&&p.expression===expr;
+            row.refs.push({start:n.getStart(src),end:n.end,at,cast,kind:readKind(n)});
+            if(cast){
+              let ann=p.type;
+              while(ts.isParenthesizedTypeNode(ann))ann=ann.type;
+              const category=ann.kind===ts.SyntaxKind.AnyKeyword?'any':
+                ann.kind===ts.SyntaxKind.UnknownKeyword?'unknown':'specific';
+              row.assertions.push({start:p.getStart(src),end:p.end,at,category,
+                syntax:ts.isAsExpression(p)?'as':'angle',type:p.type.getText(src),operand:expr.getText(src)});
+            }
+          }
           if(req.mode==='context12'){
             let expr=n;
             while(ts.isParenthesizedExpression(expr.parent))expr=expr.parent;
