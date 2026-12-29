@@ -1,0 +1,83 @@
+id,match,change,kind,reason
+00d1d4ead3,clear,no,same,读取未读通知失败时仍提交三项默认设置并返回 false
+014aa00bc3,clear,no,same,existsSync 中访问失败仍用下划线绑定并返回 false
+017de564d6,clear,no,same,标签流启动失败时仍记录 err 并向未销毁的发送端回传原错误
+01da4619fd,clear,no,same,initLoad 中监听快捷键失败仍只调用 console.error(err)
+12558fa113,clear,yes,flow,对应 postJson 而非 getJson，新增超时前缀分支并通知处理器后返回错误
+1260d74aa1,clear,no,same,空参数调用的是 user，仍判断 Error 并核对用户不能为空的消息
+14c9addf69,clear,yes,any,解密头部失败仍返回 callback(error)，仅给 error 标注 any
+16030d0fd4,clear,no,same,私信流启动失败时的日志和检查发送端后回传 err 均未变
+17a6d8c579,clear,no,same,由结果数应为十定位测试，仍在 Error 分支中检查消息是否含 429
+19b0038f58,clear,yes,any,启动全部用户流时仅给 err 加 any，构造和发送 StreamingError 不变
+1d52a4bdfd,clear,no,same,makeFunction 匹配出错时仍捕获 e 并返回 false
+20afe78018,clear,yes,cast,删除订单测试中将 error 断言为 AxiosError 并将重试配置断言为 any
+21432bbba9,clear,no,same,读取 spellchecker.enabled 对应 getSpellChecker，失败时仍返回 true
+23fa41f1c7,clear,no,same,laxyFetchBookmarks 对应 LAZY_FETCH_BOOKMARKS，仍清空最大编号后记录 err
+24ac2c041d,clear,no,same,同步公钥失败仍记录获取公钥失败的消息后重抛 error
+2861e105bb,clear,no,same,listAccounts 查询失败仍捕获 err 并返回空数组
+2bd31e3f5c,clear,no,same,parseLua 获取额外包失败仍输出包含 moduleName 的未找到模块提示
+318dacb3f2,clear,no,same,由 socket.end() 定位关闭连接的处理块，错误日志及其 error 实参未变
+3194b15113,clear,yes,cast,getJson 改捕获 exception 并将其断言为含字符串 message 的 ex
+38e671681e,clear,no,same,同名 laxyFetchBookmarks 中仍先将最大编号置空再输出 err
+3a022174b8,clear,no,same,对应同名 fetchBookmarks，解析链接失败时清空最大编号并记录 err 的处理未变
+3add0f68de,clear,no,same,由 test-user 和非空数组断言定位，仍判断 Error 后匹配消息中的 429
+3c1552fbe9,clear,yes,other,发布通知与全部用户流错误事件对应，StreamingError 的域名实参从 account.domain 改为 acct.domain
+3d6abb93c7,clear,no,same,正则配置和传入数字 3 的调用相符，仍把 e 赋给 result
+41d82759f8,clear,no,same,本地时间线获取失败仍分派 disableLocal 并返回空数组
+4482092155,clear,no,same,按 DoubleLock.hold 区分两个回调，失败仍调用 rej(err)
+460d6a77b1,clear,no,same,公共时间线获取失败时仍分派 disablePublic 并返回空数组
+469a526f7b,clear,no,same,由空字符串搜索定位，仍检查 Error 和查询不能为空的消息
+47dcae26c4,lost,unknown,unknown,原请求流作用域消失，TCP、Unix 和默认流中的管道与异常块完全相同，无法唯一对应
+48e7323d4a,clear,no,same,save 写入本地存储失败仍在调试日志中插入 error
+48f18e4f78,clear,yes,other,postJson 的超时分支内调用 handleError 时增加 showErrorModal 实参
+4d45aaac28,clear,yes,guard,打开浏览器失败后新增 instanceof Error，按类型选择是否输出 message
+55dab1e2b6,clear,no,same,搜索 dummy api 时仍在 Error 分支中检查消息是否含 404
+58b1b4f8d5,clear,no,same,由抛出 foo 并用 bar 调用的测试定位，仍将 e 赋给 result
+60c2a1efc2,lost,unknown,unknown,没有候选，邻域仅见时间线设置与内容加载，无法定位未读通知默认值处理
+64df7f72ef,clear,no,same,匹配写入或移除数据的 setItem，仍先警告写入失败再输出 e
+666ec74f02,clear,yes,guard,获取最新提交失败时新增 instanceof Error 检查，非 Error 先重抛
+668d5aa1f0,clear,no,same,由 getFileContents 定位内层处理，断言只在 try 中，仍输出 error
+671cd74027,clear,no,same,令牌解析失败仍以 String(err) 记录错误并返回原 chunk
+68ee12ff15,clear,no,same,由 getDirectoryContents 定位外层处理，目录结果断言未改变捕获和输出 error 的代码
+6b96d18524,lost,unknown,unknown,没有候选，账户设置邻域未展示提交未读通知默认值并返回 false 的后继块
+6dd8122f1c,clear,no,same,公共流启动失败仍记录 err 并在发送端未销毁时发送原错误
+6f62c55da4,clear,no,same,按 sendTaskReceiver 区分三处解析，仍输出 ex 并将该字段置为空数组
+76a447d847,clear,no,same,RecordLock.acquire 中回调出错仍将 err 传给 rej
+789e429dc2,clear,no,same,load 搜索配置出错仍警告 err 后返回空对象
+7948acc06b,clear,yes,cast,postJson 将参数改为 exception 并断言成带字符串 message 的 ex，后续分支未变
+7b4c49b08b,clear,no,same,获取会话时间线失败仍分派 disableDirect 并返回空数组
+7c1ad0f782,clear,no,same,Preferences.load 中获取或合并偏好失败仍记录 err 后返回 Base
+840e458961,clear,no,same,Account.refresh 初次验证失败后检查刷新令牌、重新验证和赋值的处理均未变
+84f4dcd918,clear,no,same,生成补全项失败仍输出 err 并返回空的 CompletionList
+88bf04affa,clear,no,same,fetchExistingKeys 读取证书失败仍把 err 插入同一消息并抛出新 Error
+8f425b9492,lost,unknown,unknown,未提供候选，邻域只有返回 res 的片段，无法追踪遍历账户保存标记时的异常处理
+9988153904,clear,no,same,由 getLanguage 和语言字段定位，仍警告 err 并返回 Language.en.key
+9e418372a8,clear,no,same,构建 Electron 包失败仍用 chalk 输出原提示及 err 并以状态码 1 退出
+a0ae86e0f3,clear,yes,cast,由未调用 createSession 的预期和原报错文本定位，新增将 error 断言为 Error 的 expectedError
+a6cd1ae1ea,clear,no,same,文件存在性检查仍以 _ 捕获访问异常并返回 false
+a8952482c5,clear,no,same,downloadGit 中 degit 克隆失败后仍用相同地址与目录调用 git clone
+a8c878c19f,clear,no,same,按 getItem 确定读取分支，两次警告和返回 null 均未变
+ae6c526933,clear,no,same,isSeedValid 中转换或检查种子长度出错仍捕获 e 后返回 false
+aec2d26198,clear,no,same,getMetricsPaths 测试仍核对 err.message 与相同的 500 服务器错误消息
+b2b5fb0154,clear,no,same,由正文长度判断及 fieldsWhichShouldSend 定位，仍记录 ex 后将该字段清空
+b35f6d6503,clear,no,same,全部用户流启动失败仍捕获 err，以 account.domain 构造并有条件发送 StreamingError
+b3b5b10010,clear,no,same,handleRequestStream.socket 中管道连接失败仍记录解析错误并结束流
+bc25d783b7,clear,no,same,validate 仍输出 err 并显示获取 Bosun 响应失败的提示
+c1f464b74d,clear,no,same,空配置构造函数并传入 foo 的测试匹配，仍赋值 result = e
+c253e6e221,clear,no,same,偏好更新与代理配置调用相符，捕获后仍只记录 err
+c44683078c,clear,no,same,依 DoubleLock.release 定位释放锁的回调，异常仍交给 rej(err)
+c8a8245162,clear,no,same,列表流启动失败仍记录 err 并检查发送端后发送相同错误事件
+c8eaadda17,clear,no,same,SingleLock.acquire 内等待回调失败仍捕获 err 并调用 rej(err)
+ca06fbcf54,clear,yes,guard,读取文件失败时新增 instanceof Error 检查，再经类型断言读取错误码判断 ENOENT
+ccad3cfa02,clear,no,same,fetchBookmarks 对应 FETCH_BOOKMARKS，链接解析失败后仍清空最大编号并输出 err
+d3c3f181f4,clear,no,same,isValidPublicKey 中十六进制转换失败仍捕获 e 并返回 false
+d4b0cb9d47,clear,no,same,由查询 dummy-user 定位，仍判断 Error 并核对消息中的 404
+e417dda194,clear,no,same,同名 lazyFetchFavourites 中仍捕获 err，清空最大编号后输出错误
+e5a77732bd,clear,no,same,由 requiredFieldsNeeded 确定解析块，仍输出 ex 并将该字段置为空数组
+ef76e42a16,clear,no,same,按 accountID 读取未读通知失败时仍提交断言为 UnreadNotification 的三项默认值
+f379052603,clear,no,same,本地流启动失败仍记录 err 并向未销毁的发送端回传该错误
+f727135e61,clear,no,same,遍历账户并调用 saveMarkers 的片段一致，仍只调用 console.error(err)
+f7c074ebb0,clear,no,same,删除订单测试的邻域对应创建一次会话的断言，仍捕获 error 并核对调用次数
+f9bfb79e15,clear,yes,any,getMetricsPaths 的 500 消息断言未变，仅给 err 标注 any
+fd09647661,clear,no,same,按 fetchFavourites 区分两处链接解析，仍清空最大编号再输出 err
+ff93d9033e,clear,yes,flow,同名方法仍校验令牌并记录相同解析错误，处理块删除了返回原 chunk 的语句

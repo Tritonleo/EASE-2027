@@ -1,0 +1,83 @@
+id,match,change,kind,reason
+00f8e8c06e,clear,no,same,空用户名调用对应第二项，异常判断与用户错误提示一致
+0776a2ec91,clear,no,same,同一解析流失败后仍记录错误并结束流
+0ab2ef1621,clear,yes,other,postJson 超时分支的 handleError 新增 showErrorModal 实参
+0b9adb67e8,clear,no,same,空搜索词测试对应第二项，仍检查 Query 为空的错误消息
+0e58d0956d,clear,no,same,existsSync 访问失败时仍以占位参数捕获并返回 false
+105adcff36,clear,yes,cast,getJson 改捕获 exception 并断言为含字符串 message 的 ex
+1870eab571,clear,no,same,initLoad 注册快捷键失败后仍用 console.error 输出 err
+1ac6b84fa7,clear,yes,cast,postJson 新增从 exception 到带 message 字段的 ex 的断言
+1b764f1e50,clear,no,same,两个删除订单测试中邻域指向断言创建会话一次的原块
+2392418b9a,clear,no,same,拼写检查设置对应 getSpellChecker，仍以 true 兜底
+28702c667e,lost,unknown,unknown,无后继候选，邻域仅见时间线设置，无法定位未读通知默认值处理
+3362dc7e15,clear,yes,other,启动全部用户流的报错事件相同，构造 StreamingError 改传 acct.domain
+39a5cd78ba,clear,yes,guard,获取最新提交失败时新增 instanceof Error 判断并重抛其他值
+3a526dd6c4,clear,no,same,downloadGit 中克隆失败仍执行相同的 git clone 命令
+3b2682971f,clear,no,same,列表流启动失败后日志与检查发送方再发送 err 的代码相同
+3bbd2bc098,clear,no,same,本地时间线请求失败仍禁用本地菜单并返回空数组
+3ca6fa51d6,clear,no,same,fetchBookmarks 对应普通 FETCH_BOOKMARKS，清空分页标记与打印异常相同
+3d764a1525,clear,yes,any,解密头部失败时仍回调传入 error，仅捕获参数添 any
+42c69ea191,clear,no,same,同名 fetchBookmarks 的捕获参数与重置最大编号及日志操作一致
+4ff6ee093c,clear,no,same,关闭套接字对应 closeTlsSockets，错误日志模板和参数相同
+50355b23b6,clear,no,same,listAccounts 读取账户失败仍捕获 err 后返回空数组
+50b4f1966c,clear,no,same,parseLua 查找额外包失败仍按模块名打印相同提示
+50e6ea26b4,clear,yes,cast,删除订单重试测试新增 AxiosError 别名并将重试配置断言为 any
+54d4553983,clear,yes,cast,未创建会话测试对应第二项，改从断言为 Error 的 expectedError 读取消息
+55458f441a,clear,no,same,补全查询失败仍记录 err 并构造空的 CompletionList
+61d6554c6c,clear,no,same,按 requiredFieldsNeeded 定位第二项，仍记录异常并将该字段置空数组
+6b1c5e92b5,clear,no,same,文件存在性检查仍捕获下划线参数并返回 false
+6ebe0380b8,clear,no,same,按 sendTaskReceiver 定位第三项，仍打印 ex 后将接收方列表清空
+7107807ecf,clear,no,same,validate 中控制台日志及获取 Bosun 响应失败的提示一致
+71199faf61,clear,no,same,读取语言设置对应 getLanguage，仍警告并返回英文键值
+72b89c6c25,clear,no,same,公共时间线失败时仍派发 disablePublic 并返回空列表
+780262109b,clear,no,same,getMetricsPaths 异常测试仍对 err.message 核对同一条 500 消息
+78bf07a309,clear,yes,any,全部用户流的错误构造与发送一致，仅给 err 添加 any
+79ea4ca08b,clear,no,same,加载未读通知失败仍提交相同的三项默认值及类型断言
+7a6d424185,clear,no,same,启动公共流报错仍记录 err 并在发送方有效时转发同一事件
+7e6d46ab3f,clear,no,same,配置搜索失败仍警告 err 后返回空对象
+80f3719abb,clear,no,same,SingleLock.acquire 回调失败仍将 err 交给 rej
+8896da0120,clear,no,same,isSeedValid 中种子读取异常仍捕获 e 并返回 false
+89ac058515,lost,unknown,unknown,没有候选，邻域的返回语句无法定位按账户保存标记的异常处理
+8ad0a4c24b,clear,no,same,用户流启动错误仍用 account.domain 构造并有条件地发送 StreamingError
+8d08900a01,clear,yes,flow,同名 postJson 新增超时消息前缀分支，调用处理器并返回超时错误
+9135864c12,clear,no,same,按账户调用 saveMarkers 后的异常仍直接用 console.error 输出
+91ee15965c,lost,unknown,unknown,三个新请求流方法的解析与报错片段完全一致，邻域无法区分旧块对应哪一个
+93956e9d53,clear,yes,flow,同一令牌校验方法保留解析失败日志，删去了返回 chunk 的语句
+9774020876,clear,no,same,按 DoubleLock.release 定位第二项，继续将 err 传给 rej
+9a83d09644,clear,no,same,正则配置且以数字 3 调用的测试对应第二项，仍赋值 result 为 e
+9dfef17b81,clear,no,same,按读取目录定位外层捕获块，目录结果断言在 try 内，仍打印 error
+9eaf3a98f1,clear,no,same,获取证书 secret 失败后仍以同一消息包装 err 并抛出
+9f918085b3,clear,yes,any,获取指标路径的 500 消息断言相同，仅给参数 err 加 any
+a0f2bd4c01,clear,no,same,会话时间线请求失败仍派发 disableDirect 并返回空数组
+a385a2e922,clear,no,same,更新会话代理配置失败仍将 err 交给 log.error
+a669a9f0c2,clear,no,same,空配置并传入 foo 的测试对应首项，捕获后仍把 e 赋给 result
+ae088b6a5c,clear,no,same,save 写入本地存储失败时调试日志模板及 error 引用一致
+b413c73623,clear,no,same,按 lazyFetchFavourites 定位第二项，仍清空分页编号并记录 err
+b58faa5d99,clear,yes,guard,启动浏览器失败后新增 instanceof Error 判断，分支决定是否输出消息
+b8986a87cc,clear,no,same,核对十条结果的测试对应第一项，仍判断 Error 并检查消息中的 429
+b8d5a8d8ef,clear,no,same,同名 fetchFavourites 中重置最大编号并打印异常的代码一致
+b9388e4ee4,clear,no,same,makeFunction 校验异常时依然捕获 e 后返回 false
+bcf9311ff3,lost,unknown,unknown,无候选，账户设置邻域未显示提交未读通知默认值并返回 false 的块
+bd0e316c7a,clear,no,same,laxyFetchBookmarks 与 LAZY_FETCH_BOOKMARKS 名称对应，分页重置及日志相同
+bf08bfe826,clear,no,same,Preferences.load 读取合并失败时仍记录错误并返回 Base
+c2a9afd54c,clear,no,same,按原名 laxyFetchBookmarks 定位第二项，仍清空最大编号并输出 err
+c44d9c352a,clear,no,same,按写入或移除操作对应 setItem，仍分别警告写入失败和异常值
+c659b217c2,clear,no,same,本地流启动失败仍记录日志并按发送方状态发送同一报错事件
+c781576807,clear,no,same,RecordLock.acquire 中仍调用 rej 传递捕获的 err
+c84478b43d,clear,no,same,按同步公钥方法定位首项，仍记录获取失败并原样重抛 error
+cb53c0ece2,clear,no,same,按非空内容检查及 fieldsWhichShouldSend 定位首项，仍打印 ex 并清空该字段
+ceb49af77b,clear,no,same,按 DoubleLock.hold 定位第一项，回调失败仍调用 rej 传入 err
+d15d3662f0,clear,no,same,标签流启动失败的日志与检查发送方后转发 err 的代码相同
+d41f7e0fda,clear,no,same,私信流异常仍记录 err 并在发送方未销毁时发出同一事件
+d9f759d62a,clear,no,same,账户验证失败后的令牌检查、刷新、重新验证及结果赋值均一致
+decc832f07,clear,no,same,未读通知加载失败仍构造相同的默认设置并提交后返回 false
+dfc611011e,clear,no,same,抛出 foo 且传入 bar 的测试对应第三项，仍将异常 e 存入 result
+e098f321c9,clear,no,same,公钥十六进制转换失败仍以 e 捕获后返回 false
+ec72718e4f,clear,no,same,按 test-user 查询和非空数组检查定位第二项，异常类型及 429 判断相同
+ee8b8077b3,clear,no,same,令牌解析失败仍记录字符串化的 err 后返回原 chunk
+efd85cf775,clear,no,same,Electron 打包失败时彩色日志及以状态码 1 退出的操作一致
+f87ade6b9e,clear,no,same,按读取文件内容定位内层捕获，新增断言在 try 内，仍打印 error
+f8be8a0ab4,clear,no,same,按本地存储读取方法定位首项，仍两次警告后返回 null
+f9245ad08b,clear,no,same,按 dummy-user 的用户查询定位第二项，仍检查 Error 消息包含 404
+fbd88ecc81,clear,no,same,按 dummy api 搜索调用定位第一项，仍检查 Error 消息包含 404
+fe6ae7c8c1,clear,yes,guard,read 处理 ENOENT 前新增 instanceof Error 检查及错误类型断言
