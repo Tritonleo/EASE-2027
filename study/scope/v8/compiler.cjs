@@ -2,7 +2,8 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const root=process.argv[2], req=JSON.parse(fs.readFileSync(0,'utf8'));
 const version=req.version;
-if(!/^4\.[3-9]\.\d+$/.test(version))throw Error('version range');
+if(!/^4\.[3-9]\.\d+$/.test(version)&&
+   !(req.mode==='paired13'&&['5.0.2','5.1.3','5.1.6'].includes(version)))throw Error('version range');
 const alias=version==='4.3.5'?'old-ts':version==='4.4.4'?'next-ts':'ts'+version.replaceAll('.','');
 const ts=require(path.join(root,'node_modules',alias));
 if(ts.version!==version)throw Error('wrong version');
@@ -132,6 +133,21 @@ function analyze(){
     const diag=req.mode==='references'||req.mode==='context12'?[]:program.getSemanticDiagnostics(src);
     const symbols=new Map(), positions=new Map();
     const items=clauses(src);
+    if(req.mode==='paired13'){
+      // The printer can render a bound tree differently from a fresh syntax-only tree.
+      // Validate both against the very same span before attaching the historical scan key.
+      const parsed=ts.createSourceFile(n,src.text,ts.ScriptTarget.Latest,true);
+      const raw=clauses(parsed);
+      if(raw.length!==items.length)throw Error('different catch count');
+      for(const item of items){
+        if(!item.node)continue;
+        const scan=raw[item.order], clause=item.node.parent, match=scan.node?.parent;
+        if(!match||item.kind!==scan.kind||clause.getStart(src)!==match.getStart(parsed)
+           ||clause.end!==match.end||clause.getText(src)!==match.getText(parsed))throw Error('different clause');
+        item.scanSig=scan.signature;
+        item.rawBlock=hash(clause.block.getText(src));
+      }
+    }
     for(const a of items){
       a.type='';a.d2571=[];a.d18046=[];a.uses=0;a.casts=0;a.codes=[];
       a.usage=[];

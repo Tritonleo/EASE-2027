@@ -60,7 +60,7 @@ def encode(items):
 
 def measure(cache,version,inputs,ambient,path,index,kind,line=None,sig=None,omitted=0):
     info=dict(status='',errors='',syntax='',unresolved='',actual_type='',strict='',relaxed='',
-              extra='',reverse='',strict_at='',relaxed_at='')
+              extra='',reverse='',strict_at='',relaxed_at='',printer_difference='')
     if omitted:return dict(info,status='omitted')
     a=analyze(cache,version,inputs,path,ambient)
     info.update(status=eligible(a,path),errors=a.get('configErrors',''),syntax=a.get('programSyntax',''))
@@ -68,14 +68,16 @@ def measure(cache,version,inputs,ambient,path,index,kind,line=None,sig=None,omit
     unit=a['files'][path]
     orig=unit['items'][index]
     assert orig['kind']==kind and (not line or int(line)==orig['line'])
-    assert not sig or sig==orig['signature']
-    info.update(unresolved=unit['unresolved'],actual_type=orig['type'])
+    assert not sig or sig==orig['scanSig']
+    info.update(unresolved=unit['unresolved'],actual_type=orig['type'],
+                printer_difference=int(orig['signature']!=orig['scanSig']))
     if orig['type']!=('unknown' if kind=='bare' else 'any'):return dict(info,status='unexpected_type')
     other=alternate(inputs[path],orig)
     b=analyze(cache,version,{**inputs,path:other},path,ambient)
     assert eligible(b,path)=='ok'
     alt=b['files'][path]['items'][index]
-    assert orig['signature']==alt['signature'] and orig['tryHash']==alt['tryHash']
+    assert orig['scanSig']==alt['scanSig'] and orig['rawBlock']==alt['rawBlock']
+    assert orig['tryHash']==alt['tryHash']
     strict,relaxed=(orig,alt) if kind=='bare' else (alt,orig)
     assert strict['type']=='unknown' and relaxed['type']=='any'
     left,right=packed(strict['codes']),packed(relaxed['codes'])
