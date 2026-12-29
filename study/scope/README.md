@@ -1,5 +1,7 @@
 # 升级后该保留哪种行为？
 
+[V13 旧例外与后续维护](v13/README.md) · [真实编辑的诊断对照](v13/pairs.csv) · [局部断言与参数放宽](v13/case.csv) · [警告抑制研究查重](v13/related.md)
+
 [V12 升级预报、构建入口与实际改法](v12/README.md) · [同提交回放](v12/replay-groups.csv) · [样本集中与未知结果](v12/robustness.csv) · [类型迁移研究](v12/related.md)
 
 [V11 直接导入、形参和返回类型](v11/README.md) · [逐项目结果](v11/projects.csv) · [方法查重](v11/related.md)

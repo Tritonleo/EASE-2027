@@ -110,9 +110,10 @@ function analyze(){
   if(req.arm==='G')options[key]=false;
   if(req.arm==='D'||req.arm==='L')delete options[key];
   const standard=req.mode==='standardEmit';
+  const focusedEmit=req.mode==='paired13'&&req.emitFocus===true;
   const audit=req.mode==='emitHashes'||standard;
-  if(audit)Object.assign(options,{noEmit:false,noEmitOnError:false});
-  if(standard)Object.assign(options,{outDir:'/repo/dist',sourceMap:false,inlineSourceMap:false,
+  if(audit||focusedEmit)Object.assign(options,{noEmit:false,noEmitOnError:false});
+  if(standard||focusedEmit)Object.assign(options,{outDir:'/repo/dist',sourceMap:false,inlineSourceMap:false,
     inlineSources:false,incremental:false,composite:false,emitDeclarationOnly:false,declarationMap:false,declaration:false});
   const program=ts.createProgram(conf.fileNames,options,{
     ...host,getDefaultLibFileName:o=>'/lib/'+ts.getDefaultLibFileName(o),getDirectories:n=>entries(n).directories,
@@ -260,6 +261,17 @@ function analyze(){
     if(symbols.size)visit(src);
     results[n.slice(6)]={syntax:src.parseDiagnostics.length,unresolved:diag.filter(x=>[2307,2792,7016].includes(x.code)).length,
       all:diag.length,items:items.map(clean)};
+    if(focusedEmit){
+      const clause=items[req.ordinal].node.parent;
+      const rest=diag.filter(x=>!(x.start>=clause.getStart(src)&&x.start<clause.end))
+        .map(x=>x.code+'|'+ts.flattenDiagnosticMessageText(x.messageText,'\n')).sort();
+      const js=[];
+      const report=program.emit(src,(name,text,bom)=>{
+        if(/\.jsx?$/.test(name))js.push(hash((bom?'\uFEFF':'')+text));
+      });
+      if(report.emitSkipped||report.diagnostics.length||js.length!==1)throw Error('focus emit incomplete');
+      Object.assign(results[n.slice(6)],{js:js[0],outside:rest.length,otherHash:hash(JSON.stringify(rest))});
+    }
     if(audit)results[n.slice(6)].messages=diag.map(d=>[d.code,hash(ts.flattenDiagnosticMessageText(d.messageText,'\n'))]);
     if(req.mode==='forecast'||req.mode==='parameters'){
       results[n.slice(6)].missing=diag.filter(d=>[2307,2792,7016].includes(d.code))

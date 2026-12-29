@@ -4,6 +4,8 @@ from controls13 import controls
 from locks13 import locks
 from score13 import score13
 from sensitivity13 import sensitivity
+from case13 import case13
+from counts13 import compare13
 
 def verify(out,names):
     for name in names:
@@ -20,7 +22,9 @@ def rebuild(cache,stages):
             'compare':(paired,['packages','measurements','pairs']),
             'score':(score13,['sites','results','projects']),
             'locks':(locks,['locks']),
-            'sensitivity':(sensitivity,['sensitivity-checks','sensitivity'])}
+            'sensitivity':(sensitivity,['sensitivity-checks','sensitivity']),
+            'case':(case13,['case-lock','case']),
+            'counts':(compare13,['count-rule'])}
     for stage in stages or groups:
         fn,names=groups[stage]
         fn(cache,out)
