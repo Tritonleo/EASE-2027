@@ -4,9 +4,9 @@ from paired13 import eligible,packed,encode,replace_spans
 from predict11 import restore_set
 
 ARMS='ABCD'
-def compile14(cache,version,files,path,index,ambient=(),emit=True,declaration=False):
+def compile14(cache,version,files,path,index,ambient=(),emit=True,declaration=False,flow=False):
     payload=dict(version=version,files=files,focus=[path],mode='paired13',assert14=True,
-                 ordinal=index,emitFocus=emit,ambient=ambient,declaration14=declaration)
+                 ordinal=index,emitFocus=emit,ambient=ambient,declaration14=declaration,flow14=flow)
     p=subprocess.run(['node',str(V8/'compiler.cjs'),str(cache.resolve())],
                      input=json.dumps(payload).encode(),stdout=subprocess.PIPE,check=True,timeout=270)
     obj=json.loads(p.stdout)

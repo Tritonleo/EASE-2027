@@ -7,6 +7,8 @@ from late14 import sample,trace_late,parent_late
 from sensitivity14 import sensitivity14
 from audit14 import audit14
 from replay14 import replay14
+from mechanism14 import mechanism14
+from cli14 import cli14
 
 def verify(out,names,reference=V14):
     for name in names:
@@ -38,7 +40,9 @@ def rebuild(cache,stages):
             'sensitivity':(sensitivity14,['root-packages','root-conditions']),
             'follow':(follow14,['windows','edits','settings']),
             'audit':(audit14,['visits','locks']),
-            'replay':(replay14,['replay','replay-conditions'])}
+            'replay':(replay14,['replay','replay-conditions']),
+            'mechanism':(mechanism14,['mechanism']),
+            'cli':(cli14,['cli'])}
     extra={'late-sample':(sample,['baseline']),'late-history':(trace_late,groups['history'][1]),
            'late-parent':(parent_late,groups['parent'][1]),'late-pre':groups['pre'],'late-follow':groups['follow']}
     for stage in stages or [*groups,*extra]:

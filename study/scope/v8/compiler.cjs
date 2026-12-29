@@ -165,6 +165,20 @@ function analyze(){
       if(req.mode==='calls'||req.mode==='parameters')a.calls=[];
       if(!a.node||a.kind==='other')continue;
       const clause=a.node.parent;
+      if(req.flow14&&a.order===req.ordinal){
+        const typeAt=expr=>checker.typeToString(checker.getTypeAtLocation(expr));
+        const assigns=[],returns=[];
+        for(const st of clause.block.statements){
+          if(ts.isExpressionStatement(st)&&ts.isBinaryExpression(st.expression)&&
+             st.expression.operatorToken.kind===ts.SyntaxKind.EqualsToken)
+            assigns.push(typeAt(st.expression.right));
+          if(ts.isReturnStatement(st)&&st.expression&&ts.isArrayLiteralExpression(st.expression))
+            returns.push(typeAt(st.expression.elements[0]));
+        }
+        a.flow={assigns,returns};
+        a.flowMessages=diag.filter(x=>x.start>=clause.getStart(src)&&x.start<clause.end)
+          .map(x=>ts.flattenDiagnosticMessageText(x.messageText,' '));
+      }
       if(req.mode==='paired13'){
         if(a.node.type){
           a.typeStart=a.node.type.getStart(src);

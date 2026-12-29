@@ -1,5 +1,7 @@
 # 升级后该保留哪种行为？
 
+[V14 保留局部断言与删除断言](v14/README.md) · [一年内的目标文件](v14/visits.csv) · [固定工程与编译器](v14/mechanism.csv) · [最小复现](v14/cli14.py) · [渐进类型与断言查重](v14/related.md)
+
 [V13 旧例外与后续维护](v13/README.md) · [真实编辑的诊断对照](v13/pairs.csv) · [局部断言与参数放宽](v13/case.csv) · [警告抑制研究查重](v13/related.md)
 
 [V12 升级预报、构建入口与实际改法](v12/README.md) · [同提交回放](v12/replay-groups.csv) · [样本集中与未知结果](v12/robustness.csv) · [类型迁移研究](v12/related.md)

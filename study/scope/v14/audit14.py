@@ -27,8 +27,9 @@ def audit14(cache,out):
         assert seq[-1][1]==window['final']
         changes=[e for e in rows(out/'edits.csv') if e['id']==k]
         revisions=[r['parent'],r['upgrade']]+[e[f] for e in changes for f in ('previous','sha')]
-        for h in revisions:pins.append(check_version(d,r,h))
-        assert pins[-len(revisions)+1]['version']==r['new_ts']
+        versions=[check_version(d,r,h) for h in revisions]
+        assert versions[0]['version']==r['old_ts'] and versions[1]['version']==r['new_ts']
+        pins.extend(versions)
         old=x['oid']
         for i,(stamp,h) in enumerate(seq):
             obj=tree(d,h)[path]

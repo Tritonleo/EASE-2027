@@ -42,6 +42,7 @@ def supplement(cache,r,x):
 def sensitivity14(cache,out):
     projects={r['id']:r for r in rows(out/'history.csv')}
     work=rows(out/'parent-casts.csv')
+    assert len({x['id'] for x in work})==len(work), 'this supplement expects one site per project'
     def one(x):return supplement(cache,projects[x['id']],x)
     data=checked(work,lambda x:guarded(one,x),2)
     write(out/'root-packages.csv',[x for a,b in data for x in a])
