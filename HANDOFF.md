@@ -1,6 +1,6 @@
 # 研究交接
 
-2026-12-29 已整理[八个可写的课题](paper/topics/README.md)。当前建议 EASE Short 优先比较“定位实际修改”和“推断具体改法”，双向诊断分歧作备选。选题仍待决定。[三批次事后复算](paper/topics/evidence.md)没有新增独立样本。[补实验顺序](paper/topics/roadmap.md)说明两个长期方向与需要保留的盲评条件。尚未打开补查 16 库的后续实现做新评价。
+2026-12-29 从[八个课题](paper/topics/README.md)中选定 A 作为 EASE 2027 Short 的投稿题目。研究编译诊断对定位改动和选择改法分别能提供多少证据，拟用 P622 的零诊断对照开场。[三批次事后复算](paper/topics/evidence.md)没有新增独立样本。[报告思路和补实验顺序](paper/topics/roadmap.md)列出尚需验证的行为差异与盲评条件。尚未打开补查 16 库的后续实现做新评价。
 
 当前先做[相关研究对照](study/scope/related.md)和[新批次实验设计](study/scope/v2/followup.md)，暂缓写稿。早期 [EASE 2027 短文计划](paper/plan.md)保留作研究记录。摘要和全文的官方截止日分别是 2027 年 2 月 22 日、3 月 1 日，均为 AoE。ICSE 是长期目标。
 

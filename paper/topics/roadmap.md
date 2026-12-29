@@ -8,7 +8,15 @@
 
 [EASE 2027 官方日程](https://conf.researchr.org/dates/ease-2027)列出的短文摘要截止为 **2027 年 2 月 22 日 AoE**，全文截止为 **3 月 1 日 AoE**。[Short Papers and Emerging Results 征稿](https://conf.researchr.org/track/ease-2027/ease-2027-short-papers-and-emerging-results)接受聚焦实证、意外或负结果和方法再评价。选 Short Papers 类别。六页总限含图表、文献、附录。论文和在线补充材料均须匿名。保留 AI 使用记录，提交时按当届 ACM 要求处理。公开开发库和匿名复现材料分开。
 
-**建议选 A 的原因。** 一篇短文可用同一观察单位连接两个问题，真实修改位置和实际采取的改法。现有数据包含未改位置、去重记录、简单基线和对错误解释的反例，能独立成立。Click 有更直接的个人定制场景，但目前仅一项探索性失效，且既有四版本判据可以检出。B 更意外，却对两次改写的对应判断高度敏感。保留 B 作机制论文备选，不把多套取样的比例相加。
+**选定 A，英文暂题为 *What Matching Diagnostics Miss in TypeScript Upgrades*。** 用同一批升级连接两个问题，工具能找到多少实际修改位置，以及命中后能否据诊断选择改法。现有数据包括未改位置、去重记录、简单基线和同提交对照。B 的双向分歧依赖两次后续编辑的对应判断，留给长期研究。
+
+### 如果获得口头报告时段，怎样开场？
+
+[EASE 2026 官方议程](https://conf.researchr.org/track/ease-2026/ease-2026-short-papers-and-emerging-results)曾给多篇短文安排 10 分钟 Talk。[2027 年征稿页](https://conf.researchr.org/track/ease-2027/ease-2027-short-papers-and-emerging-results)要求至少一位作者注册并报告论文。以下按上届时长预演，具体形式、时长与问答以当届安排为准。
+
+1. **开场用一个可检验的问题。** [P622](https://github.com/tspascoal/keyvault-mapper/commit/4ab6877346ad3f249a9418dc15929203c34255ce) 中，开发者增加了类型判断，模拟方案只给参数加 any。[两次回放](../../study/scope/v12/replay-groups.csv)均为零诊断、零未解析模块，却有一个 JS 文件不同。如果捕获的是字符串，两个版本会报告相同的错误信息吗？先做隔离运行测试，得到结果后再演示。仅凭文件差异不能断言行为不同。
+2. **再让听众看到分母。** 93 个可判定候选中 89 处实际修改，命中处有 18 处首次显式标注参数 any。并列给出按位置和项目等权的比例，解释成批改动的影响。
+3. **最后检验诊断摘要这个评价标准。** 在 9 组已知修改的回放中，真实与模拟方案的诊断摘要全部一致，42 处有 30 处绑定类型不同。说明 7 组仍有未解析模块，两个 JS 差异来自同一模板。把位置命中、类型影响和可执行行为分开评价。
 
 ### 论文要回答的两个问题
 
