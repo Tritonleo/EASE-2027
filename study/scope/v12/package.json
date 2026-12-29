@@ -1,0 +1,19 @@
+{
+  "name": "scope-v12-ambient-types",
+  "version": "1.0.0",
+  "dependencies": {
+    "next-ts": "npm:typescript@4.4.4",
+    "old-ts": "npm:typescript@4.3.5",
+    "ts432": "npm:typescript@4.3.2",
+    "ts433": "npm:typescript@4.3.3",
+    "ts434": "npm:typescript@4.3.4",
+    "ts442": "npm:typescript@4.4.2",
+    "ts443": "npm:typescript@4.4.3",
+    "ts454": "npm:typescript@4.5.4",
+    "ts455": "npm:typescript@4.5.5",
+    "ts463": "npm:typescript@4.6.3",
+    "ts464": "npm:typescript@4.6.4",
+    "ts474": "npm:typescript@4.7.4"
+  },
+  "private": true
+}
