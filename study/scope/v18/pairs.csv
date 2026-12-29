@@ -1,0 +1,17 @@
+mode,entry,case,A,S,H,A_state,S_state,A_eq_S,A_eq_H
+main,read,missing,returned,returned,returned,file,file,1,1
+main,read,valid,returned,returned,returned,file,file,1,1
+main,read,invalid,threw,threw,threw,file,file,1,1
+main,read,directory,threw,threw,threw,directory,directory,1,1
+main,factory,missing,returned,returned,returned,file,file,1,1
+main,factory,valid,returned,returned,returned,file,file,1,1
+main,factory,invalid,threw,threw,threw,file,file,1,1
+main,factory,directory,threw,threw,threw,directory,directory,1,1
+renderer,read,missing,returned,returned,returned,file,file,1,1
+renderer,read,valid,returned,returned,returned,file,file,1,1
+renderer,read,invalid,threw,threw,threw,file,file,1,1
+renderer,read,directory,threw,threw,threw,directory,directory,1,1
+renderer,factory,missing,returned,returned,returned,file,file,1,1
+renderer,factory,valid,returned,returned,returned,file,file,1,1
+renderer,factory,invalid,threw,threw,threw,file,file,1,1
+renderer,factory,directory,threw,threw,threw,directory,directory,1,1
