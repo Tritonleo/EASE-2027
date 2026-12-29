@@ -1,0 +1,27 @@
+id,project,script,status,errors,files,references,strict,local,types,typeRoots
+P601,tsconfig.json,0,ok,,4,0,True,unset,null,null
+P607,tsconfig.json,1,ok,,37,0,True,unset,null,null
+P609,tsconfig.json,0,ok,,11,0,True,unset,null,null
+P620,tsconfig.build.json,1,ok,,6,0,True,unset,"[""node"", ""jest""]","[""/repo/node_modules/@types""]"
+P620,tsconfig.cjs.json,1,ok,,6,0,True,unset,"[""node"", ""jest""]","[""/repo/node_modules/@types""]"
+P620,tsconfig.esm.json,1,ok,,6,0,True,unset,"[""node"", ""jest""]","[""/repo/node_modules/@types""]"
+P620,tsconfig.json,0,ok,,6,0,True,unset,"[""node"", ""jest""]","[""/repo/node_modules/@types""]"
+P622,tsconfig.json,1,ok,,2,0,True,unset,null,null
+P630,tsconfig.json,1,ok,,1,0,True,unset,null,"[""/repo/node_modules/@types""]"
+P640,tsconfig.build.json,1,ok,,19,0,True,unset,null,null
+P640,tsconfig.json,0,ok,,27,0,True,unset,null,null
+P645,tsconfig.json,1,ok,,10,0,True,unset,null,null
+P648,tsconfig.json,1,ok,,27,0,True,unset,null,null
+P655,tsconfig.build.json,1,ok,,28,0,True,unset,null,null
+P655,tsconfig.json,0,ok,,55,0,True,unset,null,null
+P671,tsconfig.json,1,ok,,1,0,True,unset,"[""node""]",null
+P674,tsconfig.json,0,ok,,5,0,True,unset,null,null
+P693,tsconfig.json,1,ok,,2,0,True,unset,null,null
+P726,tsconfig.json,1,ok,,1,0,True,unset,null,null
+P728,tsconfig.build.json,1,ok,,8,0,True,unset,null,null
+P728,tsconfig.json,1,ok,,9,0,True,unset,null,null
+P733,tsconfig.build.json,1,ok,,2,0,True,unset,null,null
+P733,tsconfig.json,0,ok,,2,0,True,unset,null,null
+P743,tsconfig.json,1,ok,,1,0,True,unset,null,null
+P744,tsconfig.build.json,1,ok,,9,0,True,unset,null,null
+P744,tsconfig.json,0,ok,,9,0,True,unset,null,null

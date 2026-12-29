@@ -1,0 +1,8 @@
+id,arm,package,version,integrity,state,dts
+P622,D,@actions/core,1.9.1,sha512-5ad+U2YGrmmiw6du20AQW5XuWo7UKN2052FjSV7MX+Wfjf8sCqcsZe62NfgHys4QI4/Y+vQvLKYL8jWtA1ZBTA==,restored,7
+P640,D,node-tradfri-client,3.0.1,sha512-STruvGQi6B9HBWAAjT676hn9fNrZo0ntBd2Wzl1/QY71mtrSC1TjNsVxnjbV3o0aAJpZX40uiuxdXLxo1EIo+w==,restored,28
+P640,D,path,,,unresolved_pin,0
+P648,D,apollo-server-express,2.25.2,sha512-A2gF2e85vvDugPlajbhr0A14cDFDIGX0mteNOJ8P3Z3cIM0D4hwrWxJidI+SzobefDIyIHu1dynFedJVhV0euQ==,restored,4
+P671,D,chalk,4.1.1,sha512-diHzdDKxcU+bAsUboHLPEDQiw0qEe0qd7SYUn3HgcFlWgbDcfLGswOHYeGrHKzG9z6UYf01d9VFMfZxPM1xZSg==,restored,1
+P693,D,@actions/core,1.5.0,sha512-eDOLH1Nq9zh+PJlYLqEMkS/jLQxhksPNmUGNBHfa4G+tQmnIhzpctxmchETtVGyBOvXgOVVpYuE40+eS4cUnwQ==,restored,4
+P743,D,@actions/core,1.9.1,sha512-5ad+U2YGrmmiw6du20AQW5XuWo7UKN2052FjSV7MX+Wfjf8sCqcsZe62NfgHys4QI4/Y+vQvLKYL8jWtA1ZBTA==,restored,7

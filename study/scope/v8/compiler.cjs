@@ -87,7 +87,9 @@ function analyze(){
        dir=>names.some(n=>n.startsWith(norm(dir)+'/'))),
     onUnRecoverableConfigFileDiagnostic:()=>{}
   };
-  const conf=ts.getParsedCommandLineOfConfigFile('/repo/tsconfig.json',{},host);
+  const project=req.project??'tsconfig.json';
+  if(norm(project)!=='/repo/'+project)throw Error('bad project');
+  const conf=ts.getParsedCommandLineOfConfigFile(norm(project),{},host);
   if(!conf)return {status:'bad_config'};
   const options={...conf.options,noEmit:true,skipLibCheck:true,types:[],typeRoots:[]};
   if(req.ambient?.length){
@@ -98,6 +100,11 @@ function analyze(){
   const errors=conf.errors.map(x=>x.code);
   const meta={strict:options.strict===true,local:options[key]===undefined?'unset':String(options[key]),
      configErrors:errors.join('|'),status:'ok'};
+  if(req.mode==='context12'||req.mode==='build12'){
+    meta.types=conf.options.types??null;
+    meta.typeRoots=conf.options.typeRoots??null;
+    meta.references=conf.projectReferences?.length||0;
+  }
   if(req.arm==='G')options[key]=false;
   if(req.arm==='D'||req.arm==='L')delete options[key];
   const standard=req.mode==='standardEmit';
@@ -110,7 +117,7 @@ function analyze(){
     writeFile:()=>{throw Error('emit')},getCanonicalFileName:n=>n,useCaseSensitiveFileNames:()=>true,getNewLine:()=>'\n',
     getSourceFile:(n,target)=>contents.has(norm(n))?ts.createSourceFile(n,contents.get(norm(n)),target,true):undefined
   });
-  const checker=req.mode==='boundary'?null:program.getTypeChecker();
+  const checker=req.mode==='boundary'||req.mode==='build12'?null:program.getTypeChecker();
   const results={};
   for(const src of program.getSourceFiles()){
     const n=src.fileName;
@@ -120,12 +127,13 @@ function analyze(){
       results[n.slice(6)]={syntax:src.parseDiagnostics.length,items:clauses(src).map(clean)};
       continue;
     }
-    const diag=req.mode==='references'?[]:program.getSemanticDiagnostics(src);
+    const diag=req.mode==='references'||req.mode==='context12'?[]:program.getSemanticDiagnostics(src);
     const symbols=new Map(), positions=new Map();
     const items=clauses(src);
     for(const a of items){
       a.type='';a.d2571=[];a.d18046=[];a.uses=0;a.casts=0;a.codes=[];
       a.usage=[];
+      if(req.mode==='context12')a.returns=[];
       if(req.mode==='calls'||req.mode==='parameters')a.calls=[];
       if(!a.node||a.kind==='other')continue;
       const clause=a.node.parent;
@@ -160,6 +168,23 @@ function analyze(){
         if(row && n!==row.node.name && (req.mode!=='references'||readKind(n)!=='write')){
           row.uses++;
           row.usage.push(readKind(n));
+          if(req.mode==='context12'){
+            let expr=n;
+            while(ts.isParenthesizedExpression(expr.parent))expr=expr.parent;
+            if(ts.isReturnStatement(expr.parent)&&expr.parent.expression===expr){
+              let owner=expr.parent.parent;
+              while(owner&&!ts.isFunctionLike(owner))owner=owner.parent;
+              const ann=owner?.type;
+              function bufferType(node){
+                return (ts.isTypeReferenceNode(node)&&ts.isIdentifier(node.typeName)&&node.typeName.text==='Buffer')
+                  ||ts.forEachChild(node,bufferType);
+              }
+              const lineOf=t=>1+src.getLineAndCharacterOfPosition(t.getStart(src)).line;
+              row.returns.push({at:lineOf(n),owner:owner?lineOf(owner):'',
+                annotation:ann?printer.printNode(ts.EmitHint.Unspecified,ann,src).replace(/\s+/g,' '):'',
+                buffer:!!(ann&&bufferType(ann))});
+            }
+          }
           if((req.mode==='calls'||req.mode==='parameters')&&ts.isCallExpression(n.parent)){
             const call=n.parent, j=call.arguments.indexOf(n);
             if(j>=0){
