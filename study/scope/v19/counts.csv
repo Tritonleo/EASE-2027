@@ -1,0 +1,13 @@
+field,alpha,beta,n
+change,no,no,64
+change,unknown,unknown,4
+change,yes,yes,14
+match,clear,clear,78
+match,lost,lost,4
+kind,any,any,3
+kind,cast,cast,4
+kind,flow,flow,2
+kind,guard,guard,3
+kind,other,other,2
+kind,same,same,64
+kind,unknown,unknown,4

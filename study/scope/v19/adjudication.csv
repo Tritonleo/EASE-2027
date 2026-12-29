@@ -1,0 +1,2 @@
+event,id,commit,original,reviewed,isolate,reason
+15,P1163,b05e92501b6023e23066b458ff6c891f672d1cb1,unknown,yes,no,同一方法仍处理校验失败并记录相同日志，旧块末尾的 return chunk 被删。旧参数 chunk 已由 headers 和 authIndex 替代，新文件同名标识符来自 lodash。可判读局部修改，单独恢复旧块不能重建旧数据流。

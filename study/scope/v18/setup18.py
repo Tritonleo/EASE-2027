@@ -1,4 +1,4 @@
-"""Restore exact public sources, signed-digest-pinned distribution and historical npm test dependencies."""
+"""Restore exact public sources, checksum-pinned distribution and historical npm test dependencies."""
 import hashlib
 import json
 import os
