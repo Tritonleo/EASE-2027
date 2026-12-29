@@ -2,7 +2,9 @@
 
 **近期目标为 EASE 2027 Short Paper，长期目标为 ICSE。** 这个项目用真实发布历史研究可塑软件的持续维护。第一阶段研究下面的问题。用户偏好在升级中消失，合并冲突和上游测试能否让维护者发现？
 
-[短文研究计划](paper/plan.md) · [可复算结果表](paper/evidence.md) · [实验审查](研究进展.md) · [复现指南](study/README.md) · [长期研究设计](study/下一轮设计.md)
+[八个论文选题与优先级](paper/topics/README.md) · [三批升级数据复算](paper/topics/evidence.md) · [EASE 补实验与 ICSE 路线](paper/topics/roadmap.md)
+
+[早期 Click 短文计划](paper/plan.md) · [Click 结果表](paper/evidence.md) · [实验审查](研究进展.md) · [复现指南](study/README.md) · [长期研究设计](study/下一轮设计.md)
 
 ## 当前重点　哪些偏好在升级时需要重新判断
 
@@ -68,6 +70,8 @@ py -3.12 -B -X utf8 study/scope/test_design.py
 py -3.12 -B -S -X utf8 study/scope/v12/test_v12.py
 py -3.12 -B -S -X utf8 study/scope/v13/test_v13.py
 py -3.12 -B -S -X utf8 study/scope/v14/test_v14.py
+py -3.12 -B -S -X utf8 paper/topics/compare.py --check
+py -3.12 -B -S -X utf8 paper/topics/test_compare.py
 py -3.12 -B -X utf8 study/scope/frame.py
 ```
 

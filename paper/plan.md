@@ -1,5 +1,7 @@
 # EASE 2027 短文研究计划
 
+> 这里保留 Click 配对实验的早期方案。V14 后的[候选课题比较](topics/README.md)将其列为方向 F，更新后的短文建议与补实验条件见[投稿决策](topics/roadmap.md)。
+
 **投稿类别**　Short Papers and Emerging Results 轨道下的 Short Papers。采用以实证观察为主的小规模研究。已复现机制示例并完成 [V1 新项目验证](../validation/REPORT.md)，需求和评分尚待独立复核。
 
 **暂定问题**　同一项个人定制在起点通过相同验收后，初始写法会如何改变后续失效能否被发现？

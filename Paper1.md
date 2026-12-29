@@ -4,7 +4,7 @@
 
 **英文暂题**　*Will My Changes Survive the Next Update? Maintaining User Customizations Across Software Releases*
 
-**方向**　可塑软件、程序演化与软件测试。本文保留早期研究构想，服务于 ICSE 长期研究。当前投稿范围与时间表以 [EASE 2027 短文计划](paper/plan.md) 为准。新增证据和起点判据修订见[研究进展](研究进展.md)。
+**方向**　可塑软件、程序演化与软件测试。本文保留早期研究构想，服务于 ICSE 长期研究。V14 后的[选题比较](paper/topics/README.md)和[投稿建议](paper/topics/roadmap.md)汇总短期与长期路线。[早期 Click 短文计划](paper/plan.md)和[研究进展](研究进展.md)保留最初的实验依据。
 
 ## 1　按发布时间回放私人版本
 
