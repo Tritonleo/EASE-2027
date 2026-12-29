@@ -1,0 +1,3 @@
+id,arm,package,version,integrity,state,dts
+P1012,node,@types/node,16.7.2,sha512-TbG4TOx9hng8FKxaVrCisdaxKxqEwJ3zwHoCWXZ0Jw6mnvTInpaB99/2Cy4+XxpXtjNv9/TgfGSvZFyfV/t8Fw==,restored,50
+P1102,node,@types/node,,,unresolved_pin,0

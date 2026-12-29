@@ -1,0 +1,5 @@
+id,path,order,line,ts,env,state,comparable,diagnostic_if_removed,direct,category
+P1012,src/lib/Utility/Don'tThrow.ts,0,25,4.4.2,local,ok,1,,1,specific
+P1012,src/lib/Utility/Don'tThrow.ts,0,25,4.4.2,restored,ok,1,,1,specific
+P1102,src/index.ts,0,31,4.4.3,local,ok,1,2571,1,specific
+P1102,src/index.ts,0,31,4.4.3,restored,ok,1,2571,1,specific

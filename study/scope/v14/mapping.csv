@@ -1,0 +1,3 @@
+id,path,order,line,method,parent_path,parent_order,parent_line,eligible
+P1012,src/lib/Utility/Don'tThrow.ts,0,25,unchanged,src/lib/Utility/Don'tThrow.ts,0,25,1
+P1102,src/index.ts,0,31,unchanged,src/index.ts,0,31,1
