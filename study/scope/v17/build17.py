@@ -12,6 +12,7 @@ from forecast17 import V17, bare, cohort, rows, tree
 sys.path.insert(0, str(V17.parent / "v15"))
 from build15 import CLEAN, NODE, digest, ensure, put, read, sha, summary, unpack
 from declarations10 import get
+from objects import fetch, missing
 from alternatives12 import replace_spans, node
 from run15 import dump, command, environment
 
@@ -125,15 +126,25 @@ def prepare(cache, root, k):
     info, = [x for x in cohort() if x["id"] == k]
     v14 = cache.parent / "v14"
     d = bare(v14, k, "window")
+    # A standalone runtime replay needs only the chosen commits and compiler.
+    refs = [ref, event["previous"]] + ([info["parent"]] if k == "P1159" else [])
+    if missing(d, refs):
+        fetch(d, info["repo"], "--depth=3", ref + ":refs/study/v17")
+    assert not missing(d, refs)
     report = []
     files = extract(d, info["repo"], ref, report)
+    ensure(d, info["repo"], [event["old_oid"]])
     before = read(d, [event["old_oid"]])[event["old_oid"]]
     assert tree(d, event["previous"])[path] == event["old_oid"] and tree(d, ref)[path] == event["new_oid"]
-    changes = variants(v14, k, event, files[path], before)
     pkgs = packages(k, files)
     assert pkgs["typescript"]["version"] == version
     with ThreadPoolExecutor(max_workers=5) as pool:
         libs = list(pool.map(lambda item: install(cache, root, item), sorted(pkgs.items())))
+    parser_root = root / "parser"
+    alias = "ts" + version.replace(".", "")
+    archive = cache / "npm" / (digest(pkgs["typescript"]["resolved"].encode()) + ".tgz")
+    unpack(parser_root / "node_modules" / alias, archive.read_bytes(), "typescript", version)
+    changes = variants(parser_root, k, event, files[path], before)
     builds = [compile_arm(root, k, arm, {**files, path: src}, root, version) for arm, src in changes.items()]
     if k == "P1159":
         hist = extract(d, info["repo"], info["parent"], report)
