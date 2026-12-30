@@ -1,0 +1,21 @@
+entry,input,alternative,A,S,H,diverge,same_SH,S_reason,A_value,S_value
+fetchJSON,string,S1,fulfilled,rejected,rejected,1,1,1,undefined,"""navigation"""
+fetchJSON,object,S1,fulfilled,rejected,rejected,1,1,1,undefined,"{""kind"":""navigation""}"
+fetchJSON,ok,S1,fulfilled,fulfilled,fulfilled,0,1,0,"{""ok"":true}","{""ok"":true}"
+fetchJSON,default,S1,rejected,rejected,rejected,0,1,1,This operation was aborted,This operation was aborted
+fetchJSON,broken,S1,rejected,rejected,rejected,0,1,0,Unexpected end of JSON input,Unexpected end of JSON input
+fetchHTML,string,S2,fulfilled,rejected,rejected,1,1,1,undefined,"""navigation"""
+fetchHTML,object,S2,fulfilled,rejected,rejected,1,1,1,undefined,"{""kind"":""navigation""}"
+fetchHTML,ok,S2,fulfilled,fulfilled,fulfilled,0,1,0,"""{\""ok\"":true}""","""{\""ok\"":true}"""
+fetchHTML,default,S2,rejected,rejected,rejected,0,1,1,This operation was aborted,This operation was aborted
+fetchHTML,broken,S2,fulfilled,fulfilled,fulfilled,0,1,0,"""{\""ok\"":""","""{\""ok\"":"""
+fetchPOST,string,S3,fulfilled,rejected,rejected,1,1,1,undefined,"""navigation"""
+fetchPOST,object,S3,fulfilled,rejected,rejected,1,1,1,undefined,"{""kind"":""navigation""}"
+fetchPOST,ok,S3,fulfilled,fulfilled,fulfilled,0,1,0,"{""ok"":true}","{""ok"":true}"
+fetchPOST,default,S3,rejected,rejected,rejected,0,1,1,This operation was aborted,This operation was aborted
+fetchPOST,broken,S3,rejected,rejected,rejected,0,1,0,Unexpected end of JSON input,Unexpected end of JSON input
+fetchDELETE,string,S4,fulfilled,rejected,rejected,1,1,1,undefined,"""navigation"""
+fetchDELETE,object,S4,fulfilled,rejected,rejected,1,1,1,undefined,"{""kind"":""navigation""}"
+fetchDELETE,ok,S4,fulfilled,fulfilled,fulfilled,0,1,0,"{""ok"":true}","{""ok"":true}"
+fetchDELETE,default,S4,rejected,rejected,rejected,0,1,1,This operation was aborted,This operation was aborted
+fetchDELETE,broken,S4,rejected,rejected,rejected,0,1,0,Unexpected end of JSON input,Unexpected end of JSON input
