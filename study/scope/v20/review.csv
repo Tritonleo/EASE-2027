@@ -1,0 +1,31 @@
+review,id,decision,evidence
+1,D002,report,两支都调用 core.setFailed。替换错误消息
+2,D004,unreached,组件新增非 Error 重抛。未确认有真实输入能在离线的校验路径产生非 Error
+3,D006,report,两条日志改为读取 message。两版都调用 exit(1)。其余多为断言
+4,D007,report,包装异常消息与测试报告改变。文件读取失败仍抛出
+5,D014,throw,五处 API 请求改用辅助函数创建错误。两边都抛出
+6,D015,replayed,锁从 4.3.5 跨至 4.4.2。四个请求函数可传原生取消信号。另有一个返回路径文本的助手
+7,D021,test,本次匹配位于工作流示例测试。主要改变抛出的异常类型
+8,D026,structure,同步 try 块改 Promise.catch。旧处理块不能单独放回同一位置
+9,D032,report,认证表单为非 Error 增加回退消息。仍返回表单错误
+10,D033,no_lock,常量表达式从比较名字改为 instanceof。该提交的根目录只有依赖版本范围。未找到确定的原锁
+11,D042,throw,AuthenticationError 改用 message 构造。两边均抛出
+12,D043,structure,迁移和新增文件并存。三个文件的处理块结构变化。无可独立配对的同级执行改动
+13,D046,report,记录错误前增加包装。失败仍返回空对象
+14,D047,report,两支都调用 setFailed。仅提供备用消息
+15,D052,report,两处拼接读取失败的消息前检查异常类型
+16,D055,unreached,非 Error 会跳过 setFailed。实际调用依赖 GitHub 服务与命令执行。未确认离线可达的非 Error
+17,D056,unreached,主入口会将非 Error 继续抛出。下载阶段可能抛出字符串。但版本查询先经 fetchVersions 检查令牌。缺令牌在此提前得到 Error
+18,D057,report,编辑器与校验中的错误展示和断言。未找到调用者成败改变的本地输入
+19,D058,duplicate,五个纳入文件前后对象与 D057 全同
+20,D059,report,可能略去警告。最终失败处理两支均为 setFailed
+21,D060,unreached,requireSearchRaw 可能吞掉非 Error。未确认有自然模块输入满足条件。发布分支依赖 GitHub。不造模块抛错
+22,D062,duplicate,九个纳入文件前后对象与 D060 全同
+23,D065,report,用类型判断选择消息内容。未发现成败改变
+24,D066,throw,多数是参数 any。其余改写异常属性或提示后抛错
+25,D075,unreached,公开方法内部构造请求选项。未见将调用者的取消信号传给 fetch 的路径。常规错误两侧均走 Either.left
+26,D012,erased,两处显式 any。标准化转译一致
+27,D013,binding,主要为参数标注。少量删除未用绑定和测试断言改写。未找到可执行成败差异
+28,D016,erased,参数标注 any。标准化转译一致
+29,D018,throw,两个媒体设备函数改用 Exception。仍拒绝 Promise。其他包含测试标注
+30,D027,alias,重试中改用局部变量和类型断言。文件异常从可选链改成先检查真值。未找到不同的真实分支输入

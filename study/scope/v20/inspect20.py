@@ -64,6 +64,14 @@ def parse(root,results):
     assert next(it,None) is None
     (root/'clauses.json').write_text(json.dumps(details,ensure_ascii=False),encoding='utf8')
     write(D/'compare.csv',table)
+    target,=[x for x in table if x['id']=='D015']
+    left,right=details[target['seq']]
+    assert len(left)==len(right)==5
+    assert all(x['scope']==y['scope'] and x['binding']=='bare' and y['binding']=='unknown'
+               for x,y in zip(left,right))
+    write(D/'positions.csv',[dict(site=x['scope'] or 'buildPath',old_line=x['line'],new_line=y['line'],
+        old_start=x['start'],old_end=x['end'],old_bind=x['bind'],new_start=y['start'],new_end=y['end'],
+        old_text=digest(x['text'].encode()),new_text=digest(y['text'].encode())) for x,y in zip(left,right)])
     print(Counter(r['status'] for r in table))
 if __name__=='__main__':
     root=Path(sys.argv[1])

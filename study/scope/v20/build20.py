@@ -5,24 +5,22 @@ from restore20 import snapshot,TARGET
 from frame20 import *
 
 SITES=['fetchJSON','fetchHTML','fetchPOST','fetchDELETE']
-def variants(root,data):
-    item,=[x for x in read(D/'compare.csv') if x['id']=='D015']
-    old,new=json.loads((root/'clauses.json').read_bytes())[item['seq']]
+def variants(data):
+    offsets=read(D/'positions.csv')
     h=data['H'][TARGET];a=data['A'][TARGET]
-    assert len(old)==len(new)==5
+    assert [x['site'] for x in offsets]==SITES+['buildPath']
     assert h.isascii() and a.isascii()
     result={'A':a,'H':h}
     full=a
-    for n,(left,right) in reversed(list(enumerate(zip(old,new)))):
-        assert left['binding']=='bare' and right['binding']=='unknown'
-        assert left['scope']==right['scope']==(SITES+[''])[n]
-        i,j=right['start'],right['end']
-        assert a[i:j]==right['text'].encode()
-        orig=left['text'].encode()
-        assert orig==h[left['start']:left['end']]
+    for n,item in reversed(list(enumerate(offsets))):
+        i,j=int(item['new_start']),int(item['new_end'])
+        orig=h[int(item['old_start']):int(item['old_end'])]
+        assert digest(a[i:j])==item['new_text'] and digest(orig)==item['old_text']
         full=full[:i]+orig+full[j:]
         if n==4:continue  # buildPath produces a string, not a request
-        k=left['bind']-left['start']
+        assert orig.startswith(b'catch(err)') and a[i:j].startswith(b'catch(err:unknown)')
+        k=int(item['old_bind'])-int(item['old_start'])
+        assert orig[:k]==b'catch(err'
         result['U'+str(n+1)]=a[:i]+orig+a[j:]
         result['S'+str(n+1)]=a[:i]+orig[:k]+b': any'+orig[k:]+a[j:]
     # buildPath also acquired a return annotation, outside every request helper.
@@ -64,6 +62,6 @@ def build(root,data,arm,buf):
 if __name__=='__main__':
     root=Path(sys.argv[1]).resolve()
     data=snapshot(root)
-    inputs=variants(root,data)
+    inputs=variants(data)
     with ThreadPoolExecutor(2) as ex:results=list(ex.map(lambda arm:build(root,data,arm,inputs[arm]),sorted(inputs)))
     write(D/'build.csv',results)

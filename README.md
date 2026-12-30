@@ -18,17 +18,18 @@
 | 在预先固定的新样本中能复现吗 | [V17](study/scope/v17/README.md) 的 14 个新账号项目里，P1159 在跨上下文加载下出现返回建文件与抛错的分歧，Jest 也复现。P1026 在 153 天后的维护中改变 Promise 成败及回调 | 普通 Node 加载 P1159 未见差异。P1026 不计为 30 天升级修复。两个共账号项目单列 |
 | P1159 在原生 Electron 下也会分歧吗 | [V18](study/scope/v18/README.md) 还原 Windows Electron 13.2.3。两个方案各两轮通过 37 项原测试，主进程与隔离渲染预加载脚本共 16 组对照均未见分歧 | 两个环境的缺文件异常均通过当前的 `instanceof Error`。只对已测入口和输入成立 |
 | 盲评会改变定位结果吗 | [V19](study/scope/v19/README.md) 两份 AI 盲评覆盖 70 处、82 对片段。14 个新账号项目的 30 天结果不变，选中 7 处、命中 5 处、漏选 1 处、观察不足 1 处 | 两位评阅者使用同一模型。P1163 第 126 天的修改使一年窗口多 1 处漏选 |
+| 单一上下文中还有其他控制流分歧吗 | [V20](study/scope/v20/README.md) 的 D015 在升级同一提交修改 fetchJSON。两版均为零诊断，53 份声明一致。以对象为原因取消请求时，开发者版成功返回 undefined，保留旧逻辑的版本拒绝 Promise。三个运行时均复现 | 定向检索，独立于 V17。四个函数只计一个项目。使用现代运行时与本地输入，未验证 2021 年实际部署 |
 
 ## 优先工作
 
-1. 独立复核 [P308 的调用者与结果](study/scope/v16/pairs.csv)，分别判断保留旧行为、满足公开返回类型和复现开发者改法。继续查找独立项目时先固定纳入规则。
+1. 独立复核 [P308](study/scope/v16/pairs.csv) 与 [D015](study/scope/v20/cross.csv) 的回调分歧，分别判断保留旧行为、满足公开返回类型和复现开发者改法。D015 进一步查实际调用方如何处理取消与成功值。
 2. 安排独立的人类评阅者复核误选、漏选、弱对应和成批修改。保留未改位置和无法判定的记录。
 3. 继续检查 [V17 的逐事件记录](study/scope/v17/review.csv)中尚未触达的异常路径。将 P1159 的跨上下文分歧和原生测试结果并列报告。
 4. 汇总依赖恢复、时间窗口和项目集中度对结论的影响。当前处于补实验阶段。
 
 ## 本地核验
 
-在仓库根目录执行以下命令。下列检查只读本地记录。完整动态复现见 [V15](study/scope/v15/README.md)、[V16](study/scope/v16/README.md)、[V17](study/scope/v17/reproduce.md) 和 [V18](study/scope/v18/README.md)。
+在仓库根目录执行以下命令。下列检查只读本地记录。完整动态复现见 [V15](study/scope/v15/README.md)、[V16](study/scope/v16/README.md)、[V17](study/scope/v17/reproduce.md)、[V18](study/scope/v18/README.md) 和 [V20](study/scope/v20/reproduce.md)。
 
 ~~~powershell
 py -3.12 -B -S -X utf8 paper/topics/compare.py --check
@@ -38,6 +39,7 @@ py -3.12 -B -S -X utf8 study/scope/v16/test_v16.py
 py -3.12 -B -S -X utf8 study/scope/v17/test_v17.py
 py -3.12 -B -S -X utf8 study/scope/v18/test_v18.py
 py -3.12 -B -S -X utf8 study/scope/v19/test_v19.py
+py -3.12 -B -S -X utf8 study/scope/v20/test_v20.py
 ~~~
 
 [短文征稿](https://conf.researchr.org/track/ease-2027/ease-2027-short-papers-and-emerging-results) · [官方日程](https://conf.researchr.org/dates/ease-2027)　摘要截止 2027 年 2 月 22 日，全文截止 3 月 1 日，均为 AoE。六页包含参考文献。公开开发记录与双匿名评审材料分开维护。
