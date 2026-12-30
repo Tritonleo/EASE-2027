@@ -22,7 +22,7 @@
 
 ## 优先工作
 
-1. 独立复核 [P308](study/scope/v16/pairs.csv) 与 [D015](study/scope/v20/cross.csv) 的回调分歧，分别判断保留旧行为、满足公开返回类型和复现开发者改法。D015 进一步查实际调用方如何处理取消与成功值。
+1. 独立复核 [P308](study/scope/v16/pairs.csv) 与 [D015](study/scope/v20/cross.csv) 的回调分歧，分别判断保留旧行为、满足公开返回类型和复现开发者改法。[V21 下游检查](study/scope/v21/README.md)显示商品搜索按原有方式取消会保留旧列表。额外传入对象时，依赖版本会影响列表状态。尚未证实实际业务错误。
 2. 安排独立的人类评阅者复核误选、漏选、弱对应和成批修改。保留未改位置和无法判定的记录。
 3. 继续检查 [V17 的逐事件记录](study/scope/v17/review.csv)中尚未触达的异常路径。将 P1159 的跨上下文分歧和原生测试结果并列报告。
 4. 汇总依赖恢复、时间窗口和项目集中度对结论的影响。当前处于补实验阶段。
@@ -40,6 +40,7 @@ py -3.12 -B -S -X utf8 study/scope/v17/test_v17.py
 py -3.12 -B -S -X utf8 study/scope/v18/test_v18.py
 py -3.12 -B -S -X utf8 study/scope/v19/test_v19.py
 py -3.12 -B -S -X utf8 study/scope/v20/test_v20.py
+py -3.12 -B -S -X utf8 study/scope/v21/test_v21.py
 ~~~
 
 [短文征稿](https://conf.researchr.org/track/ease-2027/ease-2027-short-papers-and-emerging-results) · [官方日程](https://conf.researchr.org/dates/ease-2027)　摘要截止 2027 年 2 月 22 日，全文截止 3 月 1 日，均为 AoE。六页包含参考文献。公开开发记录与双匿名评审材料分开维护。

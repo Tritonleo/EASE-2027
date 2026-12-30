@@ -64,8 +64,8 @@ def run(root):
         str(root/'run/node_modules/typescript')],input=json.dumps(inputs).encode(),timeout=80))
     (root/'caller-source.json').write_text(json.dumps(inputs),encoding='utf8')
     write(D/'calls.csv',data)
-    counter=Counter(x['blob'] for x in data)
-    signals=Counter(x['blob'] for x in data if x['options']=='signal')
+    counter=Counter((x['repo'],x['blob']) for x in data)
+    signals=Counter((x['repo'],x['blob']) for x in data if x['options']=='signal')
     versions=[];ds=bare(root,source)
     # Read the fetch implementation *in the locked dist*, regardless of TS source edits.
     available=set(git(ds,'rev-list',source['tip']).decode().splitlines())
@@ -84,9 +84,9 @@ def run(root):
     for app,groups in histories:
         for (pin_name,src),entries in groups.items():
             sha,t,lk=entries[0]
-            hits=[(p,k) for p,k in src if counter[k]]
+            hits=[(p,k) for p,k in src if counter[app,k]]
             snapshots.append(dict(repo=app,commit=sha,lock=lk,pin=pin_name,occurrences=len(entries),files=len(hits),
-                calls=sum(counter[k] for p,k in hits),signals=sum(signals[k] for p,k in hits)))
+                calls=sum(counter[app,k] for p,k in hits),signals=sum(signals[app,k] for p,k in hits)))
             for path,k in hits:paths.append(dict(repo=app,commit=sha,pin=pin_name,path=path,blob=k))
     write(D/'snapshots.csv',snapshots)
     write(D/'paths.csv',paths)
