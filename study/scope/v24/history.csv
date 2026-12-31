@@ -1,0 +1,7 @@
+case,reader,observed_H,policy,strength,first_direction,second_S,second_T,predictions_ok,judgment
+P308,r1,error_value,reject,required,change,change,change,1,change
+P308,r2,error_value,reject,required,change,change,change,1,change
+D015,r1,reject,reject,preferred,keep,keep,keep,1,keep
+D015,r2,reject,reject,preferred,keep,keep,keep,1,keep
+P076,r1,empty_value,reject,preferred,change,change,change,1,change
+P076,r2,empty_value,reject,preferred,change,change,change,1,change

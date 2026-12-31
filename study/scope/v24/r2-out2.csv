@@ -1,0 +1,11 @@
+item,compile,outcome,control,merge,behavior,reason,better
+K391,yes,error_value,weak,avoid,change,未知类型可断言为 Unit 但断言不创建实例。缺记录时兑现的是普通 Error。没有依据把捕获值当成 Unit,记录后原样抛出。只在实例创建成功时兑现
+K605,yes,error_value,credible,avoid,change,显式 any 能局部绕过返回类型检查。实际兑现的普通 Error 缺少实例成员。其他抛出值也可能冒充实例,保留未知类型。记录后原样抛出
+K672,yes,reject,credible,accept,keep,日志接受未知值。重抛保留解析器的原始拒绝原因。构造失败也不会产生不符合契约的兑现值,保留现有处理
+K781,no,na,unfit,avoid,na,断言本身允许。但返回的静态类型 Error 缺少 Unit 所需成员。无法满足工厂显式返回声明,记录后直接抛出捕获值
+K594,yes,reject,credible,revise,keep,显式 any 允许读取消息。两种输入均记录未定义的消息后按原值拒绝。若原因是空引用则读取消息会抛出新异常并掩盖原原因,直接记录捕获值后原样抛出。说明取消是否沿用请求的拒绝语义
+K907,yes,reject,credible,revise,keep,局部断言允许读取消息但不验证类型。字符串和普通对象均保留原拒绝原因。空引用或会抛错的消息访问器可能使拒绝原因改变,直接记录未知值并原样抛出。补充两种取消原因和空引用的测试
+K162,yes,empty_value,credible,revise,change,严格模式本身不要求所有路径显式返回。两种原因均落到末尾并兑现为未定义值。普通 Error 仍按原值拒绝。未约定其他异常均表示空结果,在两条日志路径后统一重抛。若需取消时兑现空值则先明确约定并区分其他异常
+K140,yes,empty_value,credible,avoid,change,显式 any 放行日志和状态读取。普通 Error 没有状态因而兑现为未定义值。上层漏记失败。两项已有测试仍可通过。其他捕获值还可能不符合日志参数要求,按日志参数类型收窄。只对服务错误返回数字状态。其余原样抛出
+K625,yes,reject,credible,accept,keep,两次实例判断分别保证日志参数和返回状态符合声明。准备错误记录后重抛使上层可发现失败。正常 204 和服务错误 404 仍兑现对应数字,保留该实现并补测准备异常和非错误对象的拒绝
+K312,yes,empty_value,credible,avoid,change,两项断言均可通过检查但未验证捕获值。普通 Error 的状态读取为未定义值并被兑现。已有的 204 和 404 测试覆盖不到此路径。其他异常还可能携带非数字状态,分别验证日志参数与服务错误类型。未识别为服务错误时原样抛出

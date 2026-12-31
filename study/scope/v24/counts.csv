@@ -1,0 +1,15 @@
+group,field,n,agree,r1_counts,r2_counts,r1_match_archive,r2_match_archive
+target,policy,3,3,"{""reject"": 3}","{""reject"": 3}",,
+target,strength,3,3,"{""preferred"": 2, ""required"": 1}","{""preferred"": 2, ""required"": 1}",,
+reference,policy,3,3,"{""fulfill"": 2, ""reject"": 1}","{""fulfill"": 2, ""reject"": 1}",,
+reference,strength,3,3,"{""preferred"": 1, ""required"": 2}","{""preferred"": 1, ""required"": 2}",,
+main,compile,9,9,"{""yes"": 9}","{""yes"": 9}",9,9
+main,outcome,9,9,"{""empty_value"": 3, ""error_value"": 2, ""reject"": 4}","{""empty_value"": 3, ""error_value"": 2, ""reject"": 4}",9,9
+main,control,9,9,"{""credible"": 8, ""weak"": 1}","{""credible"": 8, ""weak"": 1}",,
+main,merge,9,9,"{""accept"": 2, ""avoid"": 4, ""revise"": 3}","{""accept"": 2, ""avoid"": 4, ""revise"": 3}",,
+main,behavior,9,9,"{""change"": 5, ""keep"": 4}","{""change"": 5, ""keep"": 4}",,
+negative,compile,1,1,"{""no"": 1}","{""no"": 1}",1,1
+negative,outcome,1,1,"{""na"": 1}","{""na"": 1}",1,1
+negative,control,1,1,"{""unfit"": 1}","{""unfit"": 1}",,
+negative,merge,1,1,"{""avoid"": 1}","{""avoid"": 1}",,
+negative,behavior,1,1,"{""na"": 1}","{""na"": 1}",,
