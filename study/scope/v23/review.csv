@@ -1,0 +1,24 @@
+origin,id,decision,note
+V20,D031,no_pair,大量修改。TS 和 TSX 补丁未找到可定位的 catch 处理块
+V20,D034,alias,两处先断言 HTTPResponseError 再读取 response。无成败分支改动
+V20,D036,annotation,三个参数直接加 any
+V20,D038,annotation,Directus 模板主要为参数标注。另有测试解构调整
+V20,D040,copy,从首个 diff 开始与 D038 相同
+V20,D048,copy,从首个 diff 开始与 D038 相同
+V20,D050,unrelated,改名和状态类型及初始状态变化。未见可独立替换的异常成败处理
+V20,D053,test,测试文件的捕获参数加 any
+V20,D054,unconfirmed,新增 Axios 条件。未找到无服务且无需伪造异常即可触发改道的独立输入。没有按项目复建
+V20,D061,annotation,捕获参数标注
+V20,D063,copy,从首个 diff 开始与 D038 相同
+V20,D068,logging,删除控制台日志
+V20,D071,debugger,删除调试语句
+V8,P016,logging,改变错误消息提取和测试断言。保留失败处理
+V8,P076,measured,单独选择环境函数中的返回与抛错。工作流入口不执行
+V9,P213,confounded,客户端接口和数据结构同时迁移。没有选择可独立归因的离线位置
+V9,P218,logging,移动端保存失败提示消息改变
+V9,P219,copy,筛查 diff 与 P218 相同
+V9,P225,copy,筛查 diff 与 P218 相同
+V9,P228,copy,筛查 diff 与 P218 相同
+V9,P230,copy,筛查 diff 与 P218 相同
+V9,P079,confounded,既有参数标注又有命令处理结构改写。不执行机器人入口
+V9,P027,missing,缓存缺对象。无法判断

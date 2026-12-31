@@ -1,0 +1,18 @@
+{
+  "node": "v26.13.1",
+  "permissions": {
+    "net": false,
+    "fs.write": false,
+    "child": false,
+    "worker": false,
+    "addons": false,
+    "ffi": false
+  },
+  "plan": "66e24c9487c9bf32be38e96da107b6c1d830aba856a44807ef47533a628ae823",
+  "flags": [
+    "--permission",
+    "--no-global-search-paths",
+    "--unhandled-rejections=strict"
+  ],
+  "caller": "06dbbf4cbcda4df9feae85ab1e157882055ff9ff499c81a0fe5d8264c26e79e1"
+}

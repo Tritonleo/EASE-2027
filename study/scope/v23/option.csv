@@ -1,0 +1,5 @@
+arm,ts,useUnknownInCatchVariables,exit,diagnostic_count,codes,messages
+U,4.5.2,true,2,2,2345|2571,"[""src/environment.ts(22,18): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | Error'."", ""  Type 'unknown' is not assignable to type 'Error'."", ""src/environment.ts(23,12): error TS2571: Object is of type 'unknown'.""]"
+U,4.5.2,false,0,0,,[]
+Hnew,4.5.2,true,1,6,2571|2571|2345|2571|2571|2571,"[""src/entries/push.ts(22,20): error TS2571: Object is of type 'unknown'."", ""src/entries/teardown.ts(30,20): error TS2571: Object is of type 'unknown'."", ""src/environment.ts(21,18): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | Error'."", ""  Type 'unknown' is not assignable to type 'Error'."", ""src/environment.ts(22,12): error TS2571: Object is of type 'unknown'."", ""src/prerelease.ts(20,20): error TS2571: Object is of type 'unknown'."", ""src/release.ts(21,20): error TS2571: Object is of type 'unknown'.""]"
+Hnew,4.5.2,false,0,0,,[]

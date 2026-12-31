@@ -1,0 +1,20 @@
+{
+  "node": "v26.13.1",
+  "platform": "win32",
+  "permissions": {
+    "net": false,
+    "fs.write": false,
+    "child": false,
+    "worker": false,
+    "addons": false,
+    "ffi": false
+  },
+  "protocol": "13409aff80b2997fea4c7b5e5e8461a5ea88ae0aa7567d7328e11390a6858eed",
+  "flags": [
+    "--permission",
+    "--no-global-search-paths",
+    "--unhandled-rejections=strict"
+  ],
+  "caller": "cf722b372424aa7d7e65c5356bcc7a5125fe154300d7682825a19ff8ba059d19",
+  "invoke": "2712b49c54e56cd606a0226d85bde6ab98e1fbf99714c8058d2d2f7177013473"
+}

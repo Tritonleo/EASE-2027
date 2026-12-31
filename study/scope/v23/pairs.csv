@@ -1,0 +1,3 @@
+fixture,A,S,T,H,A_kind,S_kind,T_kind,H_kind
+missing,rejected,fulfilled,fulfilled,fulfilled,Error,undefined,undefined,undefined
+empty,rejected,rejected,rejected,rejected,Error,Error,Error,Error
