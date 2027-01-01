@@ -1,0 +1,5 @@
+version,loader,case,observed
+1.0.0,import,e03,"{""error"": ""ConstantEvaluateError"", ""message"": ""cannot constant evaluate""}"
+1.0.0,require,e03,"{""error"": ""ConstantEvaluateError"", ""message"": ""cannot constant evaluate""}"
+1.0.1,import,e03,"{""result"": [""a"", ""c""]}"
+1.0.1,require,e03,"{""result"": [""a"", ""c""]}"
