@@ -1,0 +1,27 @@
+id,status,ts,catch_files,normalized,duplicate,review
+X001,ok,4,4,ecb4ec54401717aecdf1cf82dc3f8f6fc8be7836d1bd2cff4eea83d831c13645,,probe JSON.parse in migration script
+X002,502,,,,,missing
+X004,ok,0,0,ccdd076458d5ea49bf6805593341034b25f001321d911ba68c75ce124d2df1c3,,no qualifying TS
+X006,ok,1,0,703b77fbe2bc2e5d77e92e447217b636cd48d472eef2d6d8cbb77968cdf2854f,,no catch in changed TS context
+X009,ok,3,1,66f012f003c1daf9e3b723c90bc3bb9a283b7da9d8e303515b6e9123b105b1f1,,full project and ajax
+X010,ok,0,0,59d651b68f38275b23a67f153460de7c66a10b0540e6638a034e35b50d693b50,,no qualifying TS
+X012,ok,3,3,432d6fec79fe5ca5720656ea1743164c770f3c7d5ee2babfc3da5a23c3fa0a0e,,no version pair in patch
+X014,ok,1,1,bc38291b8134bd3cb592f588cc30a0c9721e4354dbbaa41bf61162b6d235154c,,only catch annotation in sign-in code
+X015,ok,16,15,ae90cb55c299e5555401920d736462c0d13e664f9169f7b73528d5e1a8ba2d0d,,"casts and related rewrites including credential handling, not run"
+X016,ok,2,2,d7457f8773705ffd4120fecd483c337195dacd29db047ec65982d6898af0bc7f,,"probe full function and same-project type-only control, version ranges"
+X020,ok,3,2,69ab80bbde979228559f238fbeee93bc016cd6f0289c18d3dbb5289142acd7c3,,no version pair in patch
+X025,ok,2,2,e28b50de1e6612049003499a9ef6181feddde9b7009345d3750e88c7e8a1d7b4,,probe generator error assignment
+X028,ok,2,2,f44d1dde24e3668c53fdbf9ea77aea01bbf30ca08a50aa58b303dfa12f93eb99,,no version pair in patch
+X029,ok,1,1,a2b8497bd5b5a8c8e0e05a420f3f4c26a7146564dabff48e8ee4f4529d458b13,,no version pair in patch
+X030,ok,0,0,f15061a849b21737e3867fcb580fe4e0a9e24f8030945b57077a94f6ead0f3b2,,no qualifying TS
+X031,ok,1,0,86fc2d13c723e030b37c4a8a0d01375fe2bca3b2d392049890a047b3c32a40d3,,type of error field only
+X032,ok,0,0,3f0478714b2bcbaf7356a52e33e569aeaa5a81b693a504a5d133a70ebac5003f,,no qualifying TS
+X033,ok,0,0,1bab9adc262fababed4f137aade09fdd845c6b43f2aea08e68f9b201557ad3f3,,"config change, no TS implementation"
+X034,ok,1,1,6591388c7557e12d5878afdcf3cc0de4d97ddf531243d803ebc279c06bcf2177,,"already on 4.4, no changed catch"
+X040,ok,3,3,b4b005802fb0946f96f1eb423a28fe4fcf236c9cec425fed254ac8ec5788a874,,target 4.2.4
+X042,ok,2,2,d2bee989c2311e299174cdec59aff8b1b13404f1d429c96e316ce141c79367a1,,no version pair in patch
+X043,ok,18,0,00fa914de45ae2ea216c83a288dc8e0084dfd1a607e7b87630f0e7750eccd770,,"no catch in changed TS context, helper changes not traced"
+X044,ok,7,5,788e7e866205ac69681982b96c1c660f856882b140bb382b52eda72f25ae43f2,,probe JSON result callback
+X046,ok,6,4,2a7415f9d41335e5b749ceff86964870ac0b9a5bb5b25a1c9c497f35e8b613dc,,"no version pair in patch, catch annotations"
+X047,ok,7,5,788e7e866205ac69681982b96c1c660f856882b140bb382b52eda72f25ae43f2,X044,duplicate
+X048,ok,8,6,6207e2afe326aa1f53bcc44d793089b612bc4b7d301bf1b6e1687340868719d4,,service and identity integrations not run

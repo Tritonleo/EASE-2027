@@ -1,0 +1,10 @@
+{
+  "node": "v26.13.1",
+  "files": {
+    "inputs.md": "8cc2069ea2dfede9759a9617e019d45c23c3d7b13339eee08949c0d7eb548564",
+    "protocol.md": "a33b3a0d98fce4058ba68275c8dc72c49486ff7a1f3cc0dcbf02068aaf31fa5d",
+    "observe.mjs": "8788e71b5051aa99d700ae42fbec965107685de2937784f94ab267c91b2644f5",
+    "build.py": "80b6f70b231179cee61c24832894119532dfcae22b1f4c3aab5f7a490ad1cf98",
+    "run.py": "5ed0915ca9642803e1783b1bb37b6dbdb3ee4692949cf4262594e88adcfce1f1"
+  }
+}

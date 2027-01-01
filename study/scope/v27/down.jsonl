@@ -1,0 +1,16 @@
+{"arm": "A", "repeat": 1, "sample": "ok", "result": "completed", "logs": []}
+{"arm": "S", "repeat": 1, "sample": "ok", "result": "completed", "logs": []}
+{"arm": "S", "repeat": 2, "sample": "ok", "result": "completed", "logs": []}
+{"arm": "A", "repeat": 2, "sample": "ok", "result": "completed", "logs": []}
+{"arm": "A", "repeat": 1, "sample": "gateway", "result": "completed", "logs": [{"level": "WARN", "code": "NETWORK_FAILURE", "message": "Gateway error (502)", "origin": ""}]}
+{"arm": "S", "repeat": 1, "sample": "gateway", "result": "completed", "logs": [{"level": "WARN", "code": "NETWORK_FAILURE", "message": "Failed to connect: /fixture", "origin": "Gateway error (502)"}]}
+{"arm": "S", "repeat": 2, "sample": "gateway", "result": "completed", "logs": [{"level": "WARN", "code": "NETWORK_FAILURE", "message": "Failed to connect: /fixture", "origin": "Gateway error (502)"}]}
+{"arm": "A", "repeat": 2, "sample": "gateway", "result": "completed", "logs": [{"level": "WARN", "code": "NETWORK_FAILURE", "message": "Gateway error (502)", "origin": ""}]}
+{"arm": "A", "repeat": 1, "sample": "timeout", "result": "completed", "logs": [{"level": "WARN", "code": "NETWORK_FAILURE", "message": "Gateway error (504)", "origin": ""}]}
+{"arm": "S", "repeat": 1, "sample": "timeout", "result": "completed", "logs": [{"level": "WARN", "code": "NETWORK_FAILURE", "message": "Failed to connect: /fixture", "origin": "Gateway error (504)"}]}
+{"arm": "S", "repeat": 2, "sample": "timeout", "result": "completed", "logs": [{"level": "WARN", "code": "NETWORK_FAILURE", "message": "Failed to connect: /fixture", "origin": "Gateway error (504)"}]}
+{"arm": "A", "repeat": 2, "sample": "timeout", "result": "completed", "logs": [{"level": "WARN", "code": "NETWORK_FAILURE", "message": "Gateway error (504)", "origin": ""}]}
+{"arm": "A", "repeat": 1, "sample": "identified", "result": "propagated", "logs": []}
+{"arm": "S", "repeat": 1, "sample": "identified", "result": "propagated", "logs": []}
+{"arm": "S", "repeat": 2, "sample": "identified", "result": "propagated", "logs": []}
+{"arm": "A", "repeat": 2, "sample": "identified", "result": "propagated", "logs": []}

@@ -1,0 +1,6 @@
+id,path,blob,lines,search,direct_hits
+X009,test/hooks.test.ts,cf63bc7a68bf369eb653c3fc32ac79de71dcc393,242,ajax|installHooks|NetworkConnectionException|getCircleConfigRaw|Gateway error|originalErrorMessage,0
+X009,test/typed-saga.test.ts,6d88db710e8da7f93f936565037460cf6dd1306f,156,ajax|installHooks|NetworkConnectionException|getCircleConfigRaw|Gateway error|originalErrorMessage,0
+X009,test/util/json.test.ts,a5b2e029270f6a9835a03722d955bd4e2e491723,55,ajax|installHooks|NetworkConnectionException|getCircleConfigRaw|Gateway error|originalErrorMessage,0
+X009,test/util/network.test.ts,08b4ab128559f1327f7a794fa34e95c4f94910f5,28,ajax|installHooks|NetworkConnectionException|getCircleConfigRaw|Gateway error|originalErrorMessage,0
+X016,packages/cli/test/index.test.ts,48813b943063a41bf7cc4edadb5a9363f3ddaa96,81,ajax|installHooks|NetworkConnectionException|getCircleConfigRaw|Gateway error|originalErrorMessage,0
