@@ -1,0 +1,5 @@
+arm,default_matches_L,controls_match_A,match_H_15,reject_12,same_reason_12,keep_4,keep_without_typeerror_4,transparent_and_keep
+A,1,1,0,0,0,1,0,0
+S1,1,1,1,1,0,0,0,0
+T1,1,1,1,1,0,0,0,0
+F1,1,1,0,1,1,0,0,0

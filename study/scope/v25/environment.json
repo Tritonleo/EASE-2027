@@ -1,0 +1,18 @@
+{
+  "node": "v26.13.1",
+  "os": "win32",
+  "arch": "x64",
+  "permissions": {
+    "net": false,
+    "fs.write": false,
+    "child": false,
+    "worker": false,
+    "addons": false,
+    "ffi": false
+  },
+  "files": {
+    "protocol.md": "5eb03c59ffb04da96dc5778ea8383c06d1ed7efeb65a2e2c87e4cbd6260e7710",
+    "observe.mjs": "a4272aa7bcb8391018088299a095d37526d64ef859f1bd570da57082b056b633",
+    "handler.txt": "44d183f43118aa6959851fbd7aae35794d8720163c349fbe5e24c4677cb1726e"
+  }
+}

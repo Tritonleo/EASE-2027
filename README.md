@@ -22,10 +22,11 @@
 | 换成局部断言还能复现吗 | [V22](study/scope/v22/README.md) 在 P308 和 D015 共 24 个条件下复验。通过编译的局部断言版与参数 any 版的回调、载荷一致。两例的主要分歧都保留 | 断言和 any 发出的 JS 相同。P308 更保守的 Error 断言不能编译，D015 的 fetchHTML 声明有差异。新一轮只测 Node 26 |
 | 第三个项目是否有同类现象 | [V23](study/scope/v23/README.md) 在 P076 缺仓库上下文时，三种修法均为零诊断，警告文本相同。开发者版拒绝，两个备选版都成功返回 undefined | 8 份声明是额外导出的。只执行本地函数，不代表托管工作流的结果 |
 | 旧行为应当保留吗 | [V24 两轮 AI 盲评](study/scope/v24/README.md) 中，两位评阅者均建议纠正 P308 和 P076 的成功值，倾向保留 D015 非 Error 取消时的拒绝语义。D015 三种写法都需要改动 | 使用同模型的两个独立上下文。D015 的取消策略仍需业务契约支持 |
+| 拒绝并保留原因就够了吗 | [V25 第四种修法](study/scope/v25/README.md) 在 fetchJSON 的 12 项取消下都原样拒绝。传 null 时，上层却把它处理为成功的空列表。只看列表又会漏掉其他方案的次生异常 | 已找到的真实用法为无参取消，各版都保留列表。自定义原因是额外条件，未证实线上故障 |
 
 ## 优先工作
 
-1. 结合 [V24 的逐项建议](study/scope/v24/decisions.csv)，独立核实 D015 的取消契约，区分取消和其他非 Error 异常。[V21 下游检查](study/scope/v21/README.md)显示商品搜索按原有方式取消会保留旧列表。额外传入对象时，依赖版本会影响列表状态。尚未证实实际业务错误。
+1. 在新项目独立验证 [V25 的修复评价方法](study/scope/v25/method.md)。先固定适用版本、来源明确的要求和可达输入，再分别检查声明、回调、载荷与调用者状态。无明确要求时保留未决。
 2. 安排独立的人类评阅者复核误选、漏选、弱对应和成批修改。保留未改位置和无法判定的记录。
 3. 继续检查 [V17 的逐事件记录](study/scope/v17/review.csv)中尚未触达的异常路径。将 P1159 的跨上下文分歧和原生测试结果并列报告。
 4. 汇总依赖恢复、时间窗口和项目集中度对结论的影响。当前处于补实验阶段。
@@ -47,6 +48,7 @@ py -3.12 -B -S -X utf8 study/scope/v21/test_v21.py
 py -3.12 -I -B -S -X utf8 study/scope/v22/check.py
 py -3.12 -I -B -S -X utf8 study/scope/v23/check.py
 py -3.12 -I -B -S -X utf8 study/scope/v24/score.py
+py -3.12 -I -B -S -X utf8 study/scope/v25/score.py
 ~~~
 
 [短文征稿](https://conf.researchr.org/track/ease-2027/ease-2027-short-papers-and-emerging-results) · [官方日程](https://conf.researchr.org/dates/ease-2027)　摘要截止 2027 年 2 月 22 日，全文截止 3 月 1 日，均为 AoE。六页包含参考文献。公开开发记录与双匿名评审材料分开维护。

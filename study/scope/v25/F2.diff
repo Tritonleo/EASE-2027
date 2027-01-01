@@ -1,0 +1,20 @@
+--- A/src/utils/fetch.ts
++++ F2/src/utils/fetch.ts
+@@ -78,12 +78,13 @@
+             return Promise.reject(new Error(text));
+         }
+         return await res.text();
+-    } catch(err:unknown) {
++    } catch (err: unknown) {
+         if (err instanceof Error) {
+-            console.log("fetchHTML()", err.message);
+-            return Promise.reject(err);
++            console.error(err.message);
++        } else {
++            console.error(err);
+         }
+-        console.error("fetchHTML()", err)
++        throw err;
+     }
+ }
+ 

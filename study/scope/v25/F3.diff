@@ -1,0 +1,20 @@
+--- A/src/utils/fetch.ts
++++ F3/src/utils/fetch.ts
+@@ -91,12 +91,13 @@
+     try {
+         const res = await fetch(url, fetchOptions.PostJSON(body, options));
+         return await handleJSONResponse(res);
+-    } catch(err:unknown) {
++    } catch (err: unknown) {
+         if (err instanceof Error) {
+-            console.log("fetchPOST()", err.message);
+-            return Promise.reject(err);
++            console.error(err.message);
++        } else {
++            console.error(err);
+         }
+-        console.error('fetchPOST()', err);
++        throw err;
+     }
+ }
+ 

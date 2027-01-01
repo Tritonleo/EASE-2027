@@ -1,0 +1,6 @@
+arm,P308,P076,D015_string,D015_null
+A,rejected:Error,rejected:Error,fulfilled:undefined,fulfilled:undefined
+S,fulfilled:Error,fulfilled:undefined,rejected:string:same,rejected:TypeError
+T,fulfilled:Error,fulfilled:undefined,rejected:string:same,rejected:TypeError
+H,fulfilled:Error,fulfilled:undefined,rejected:string:same,rejected:TypeError
+F,untested,untested,rejected:string:same,rejected:null:same

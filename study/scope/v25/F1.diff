@@ -1,0 +1,20 @@
+--- A/src/utils/fetch.ts
++++ F1/src/utils/fetch.ts
+@@ -61,12 +61,13 @@
+     try {
+         const res = await fetch(url, {credentials: 'same-origin', ...options});
+         return await handleJSONResponse(res);
+-    } catch(err:unknown) {
++    } catch (err: unknown) {
+         if (err instanceof Error) {
+-            console.log("fetchJSON()", err.message);
+-            return Promise.reject(err);
++            console.error(err.message);
++        } else {
++            console.error(err);
+         }
+-        console.error("fetchJSON()", err);
++        throw err;
+     }
+ }
+ 

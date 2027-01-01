@@ -1,0 +1,20 @@
+--- A/src/utils/fetch.ts
++++ F4/src/utils/fetch.ts
+@@ -104,12 +104,13 @@
+     try {
+         const res = await fetch(url, fetchOptions.Delete(options));
+         return await handleJSONResponse(res);
+-    } catch(err:unknown) {
++    } catch (err: unknown) {
+         if (err instanceof Error) {
+-            console.log("fetchDELETE()", err.message);
+-            return Promise.reject(err);
++            console.error(err.message);
++        } else {
++            console.error(err);
+         }
+-        console.log('fetchDELETE', err);
++        throw err;
+     }
+ }
+ 
